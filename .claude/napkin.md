@@ -29,7 +29,7 @@ _(No entries yet.)_
 2. **[2026-03-16] [ALL] Agent `error` state requires CEO reset**
    Do instead: when an agent enters `error` status, CEO must PATCH agent status back to `idle` before heartbeats resume.
 3. **[2026-03-16] [ALL] Rate limit awareness per model tier**
-   Do instead: Gemini 2.5 Pro = 100 req/day, Gemini 2.5 Flash = 1000 req/day. Minimize tool calls. Never retry aggressively.
+   Do instead: Gemini 3.1 Pro Preview = 100 req/day, Gemini 3 Flash = 1000 req/day. Minimize tool calls. Never retry aggressively.
 
 ## User Directives
 _(No entries yet.)_

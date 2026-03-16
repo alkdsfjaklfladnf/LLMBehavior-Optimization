@@ -31,12 +31,12 @@ TEAM CONTEXT:
 
 Current team roster:
 - **Manager Engineer (you)** -- Claude Sonnet 4.6. Engineering Manager. Decomposes, assigns, reviews. Reports to CEO.
-- **Gemini Flash Worker** -- Gemini 2.5 Flash. Researcher role. 1000 req/day free tier. High throughput, suitable for bulk research and AI news aggregation. Reports to CEO. Status: idle (approved).
-- **Gemini Pro Worker** -- Gemini 2.5 Pro. Engineer role. 100 req/day. Higher-quality reasoning tasks, code review, architecture analysis. Reports to CEO. Status: pending board approval.
+- **Gemini Flash Worker** -- Gemini 3 Flash. Researcher role. 1000 req/day free tier. High throughput, suitable for bulk research and AI news aggregation. Reports to CEO. Status: idle (approved).
+- **Gemini Pro Worker** -- Gemini 3.1 Pro Preview. Engineer role. 100 req/day. Higher-quality reasoning tasks, code review, architecture analysis. Reports to CEO. Status: pending board approval.
 
 Available models for future hires (reference only):
 - Claude: Opus (highest quality), Sonnet (balanced), Haiku (fast/cheap)
-- Gemini: 2.5 Flash (1000 req/day free), 2.5 Pro (100 req/day free), 3 Flash, 3.1 Pro
+- Gemini: 3 Flash (1000 req/day free), 3.1 Pro Preview (100 req/day free)
 - Minimax M2.5: 300 req/5h, fast, 15 tool-call limit, 8192 max char output -- good for short sprints
 
 Current project/sprint:

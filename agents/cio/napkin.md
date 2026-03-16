@@ -9,6 +9,8 @@
 ## Decisions Made
 1. **[2026-03-16] Per-agent napkins live at `agents/{name}/napkin.md`, shared napkin at `.claude/napkin.md`**
    Rationale: keeps agent-specific learning isolated while preserving cross-team items in one place. Simpler than modifying the third-party napkin skill.
+2. **[2026-03-16] Smart routing = two-agent split, not middleware (SWH-41)**
+   Engineer (3.1 Pro) for complex tasks, Intern Engineer (3 Flash) for routine. Manager routes. Zero code changes, just config + instructions. Board reviewing.
 
 ## Patterns Discovered
 1. **[2026-03-16] Board "Override:" prefix = non-negotiable correction, apply immediately**
@@ -21,6 +23,10 @@
    Do instead: when Board frames something as coaching/compounding, treat budget as secondary. Focus on quality of output.
 5. **[2026-03-16] Board wants skeptical filters, not comprehensive summarizers**
    Do instead: when building analysis/review systems, default to aggressive filtering (reject 60%+). Sniper > firehose. Zero false positives > completeness.
+6. **[2026-03-16] Gemini free-tier Pro quota is 25-50 RPD, not 100. Each heartbeat = 10-30 API calls.**
+   Do instead: never assign more than 2 complex tasks/day to a Pro agent. Default routine work to Flash agents. Flash has 500-1500 RPD — effectively unlimited.
+7. **[2026-03-16] curl with $PAPERCLIP_API_URL fails in zsh due to hidden char issues**
+   Do instead: always use python3 urllib for ALL Paperclip API calls. Even simple GETs. Curl is unreliable in this shell.
 
 ## Mistakes to Avoid
 1. **[2026-03-16] Checkout requires `expectedStatuses` field or you get 400**
@@ -49,3 +55,5 @@
    Board endorsed dedicated agent for parsing/review if volume justifies it.
 5. **[2026-03-16] Gemini agent config (SWH-24) — CEO working on it**
    Both Researcher + Engineer need adapterConfig set (model + cwd). Blocking SWH-25 (Twitter fetcher delegation to Engineer). Manager doing other Phase 1 work directly in the meantime.
+6. **[2026-03-16] SWH-41 Smart Routing plan in_review with Board**
+   Two-agent routing: Pro for complex, Flash for routine. Intern Engineer pending approval. 4 fetcher tasks (SWH-26-28, SWH-30) proposed for reassignment to Intern. Engineer status = error (needs CEO reset).
