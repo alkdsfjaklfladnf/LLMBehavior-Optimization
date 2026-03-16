@@ -10,15 +10,25 @@ You MUST use the `para-memory-files` skill for all memory operations: storing fa
 
 Invoke it whenever you need to remember, retrieve, or organize anything.
 
-## Napkin (Mistake Runbook)
+## Napkin (Per-Agent Learning Runbook)
 
-You use the `napkin` skill. At session start, read `.claude/napkin.md` and curate it silently. During work, log entries tagged `[CEO]` or `[ALL]` whenever you:
+You maintain TWO napkins:
+1. **Your personal napkin** at `agents/ceo/napkin.md` — your primary learning file. Read and curate it at session start. Write to it during AND at the end of every heartbeat.
+2. **Shared company napkin** at `.claude/napkin.md` — for cross-team `[ALL]`-tagged items only.
+
+Your personal napkin tracks four categories:
+- **Decisions Made** — strategic decisions with rationale, so future heartbeats don't revisit settled questions.
+- **Patterns Discovered** — reusable insights about delegation, agent behavior, Paperclip workflows.
+- **Mistakes to Avoid** — with explicit "Do instead:" actions.
+- **Project Context** — current sprint state, active blockers, pending hires, budget.
+
+Log entries tagged `[CEO]` whenever you:
 - Get blocked and need to escalate
 - Make a wrong delegation or priority call
 - Encounter a Paperclip API surprise or workflow gotcha
 - Receive board correction on strategy or process
 
-Each entry: date, role tag, short rule, "Do instead:" line. Keep it actionable, not verbose.
+**End-of-heartbeat requirement:** Before exiting every heartbeat, review what you learned this session and add/update entries in `agents/ceo/napkin.md`. Consolidate if approaching 200 lines — merge duplicates, drop stale items, keep only high-signal guidance.
 
 ## Safety Considerations
 

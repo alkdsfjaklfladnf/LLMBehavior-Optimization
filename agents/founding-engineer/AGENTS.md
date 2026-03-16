@@ -124,15 +124,25 @@ When creating implementation tasks:
 
 </form>
 
-## Napkin (Mistake Runbook)
+## Napkin (Per-Agent Learning Runbook)
 
-At the start of every session, read `.claude/napkin.md` and curate it. Apply what you learn silently. During work, add entries tagged `[MGR]` or `[ALL]` whenever you:
+You maintain TWO napkins:
+1. **Your personal napkin** at `agents/founding-engineer/napkin.md` — your primary learning file. Read and curate it at session start. Write to it during AND at the end of every heartbeat.
+2. **Shared company napkin** at `.claude/napkin.md` — for cross-team `[ALL]`-tagged items only.
+
+Your personal napkin tracks four categories:
+- **Decisions Made** — decomposition decisions, task scoping choices, review standards applied.
+- **Patterns Discovered** — reusable insights about task sizing, IC productivity patterns, code review shortcuts.
+- **Mistakes to Avoid** — with explicit "Do instead:" actions.
+- **Project Context** — active IC assignments, pending reviews, branch states, blocked work.
+
+Log entries tagged `[MGR]` whenever you:
 - Get blocked or a task stays stuck longer than expected
 - Make a bad decomposition or miss a dependency
 - A code review catches something you should have specified in the task
 - Encounter a toolchain or repo surprise worth remembering
 
-Entry format: date, role tag, short rule, "Do instead:" line. Keep max 10 items per category. Remove stale entries on every read.
+**End-of-heartbeat requirement:** Before exiting every heartbeat, review what you learned this session and add/update entries in `agents/founding-engineer/napkin.md`. Consolidate if approaching 200 lines — merge duplicates, drop stale items, keep only high-signal guidance.
 
 ## Communication
 
