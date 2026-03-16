@@ -1,0 +1,75 @@
+import { XMLParser } from "fast-xml-parser";
+import { ResearchItem } from "../types";
+import { categorize, extractTags, flagForOps } from "../categorizer";
+import { fetchUrl } from "../http";
+
+interface AtomEntry {
+  id: string | { "#text": string };
+  title: string | { "#text": string };
+  summary: string | { "#text": string };
+  published: string;
+  author?: Array<{ name: string }> | { name: string };
+}
+
+interface AtomFeed {
+  feed?: {
+    entry?: AtomEntry | AtomEntry[];
+  };
+}
+
+function str(v: string | { "#text": string } | undefined): string {
+  if (!v) return "";
+  return typeof v === "string" ? v : v["#text"] ?? "";
+}
+
+/**
+ * Fetches recent papers from arXiv for cs.AI and cs.LG categories.
+ * Uses the arXiv Atom API.
+ */
+export async function fetchArxivPapers(limit = 20): Promise<ResearchItem[]> {
+  const query = encodeURIComponent("cat:cs.AI OR cat:cs.LG");
+  const url = `https://export.arxiv.org/api/query?search_query=${query}&sortBy=submittedDate&sortOrder=descending&max_results=${limit}`;
+
+  const xml = await fetchUrl(url);
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    isArray: (name) => name === "entry" || name === "author",
+  });
+  const feed = parser.parse(xml) as AtomFeed;
+  const entries = feed?.feed?.entry;
+  if (!entries) return [];
+
+  const items = Array.isArray(entries) ? entries : [entries];
+  const now = new Date().toISOString();
+
+  return items.map((entry) => {
+    const rawId = str(entry.id);
+    // arXiv IDs look like http://arxiv.org/abs/2312.12345v1
+    const arxivId = rawId.replace(/^.*\/abs\//, "").replace(/v\d+$/, "");
+
+    const title = str(entry.title).replace(/\s+/g, " ").trim();
+    const summary = str(entry.summary).replace(/\s+/g, " ").trim().slice(0, 500);
+
+    const rawAuthors = entry.author;
+    let authors: string[] = [];
+    if (Array.isArray(rawAuthors)) {
+      authors = rawAuthors.map((a) => a.name ?? "");
+    } else if (rawAuthors) {
+      authors = [(rawAuthors as { name: string }).name ?? ""];
+    }
+
+    return {
+      id: `arxiv_${arxivId}`,
+      source: "arxiv" as const,
+      title,
+      summary,
+      url: `https://arxiv.org/abs/${arxivId}`,
+      authors,
+      publishedAt: entry.published ?? now,
+      category: categorize(title, summary),
+      tags: extractTags(title),
+      flaggedForOps: flagForOps(title, summary),
+      fetchedAt: now,
+    };
+  });
+}
