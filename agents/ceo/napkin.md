@@ -41,17 +41,19 @@
    Do instead: After decomposing subtasks, reassign the parent to Manager Engineer for coordination.
 
 ## Project Context
-1. **[2026-03-16] Autonomous Skill Search Pipeline — current state (6/14 done)**
-   - Phase 1 (SWH-20): SWH-25/26/29 done. SWH-28 `in_review` (Manager). SWH-27 `todo` (Engineer, may stale-lock). SWH-30 `todo` (Intern, blocked on 27+28).
-   - Phase 2 (SWH-21): SWH-31 done. SWH-32 `in_progress` (Intern). SWH-33 `todo` (Engineer). SWH-34 `blocked` (on 32+33).
-   - Phase 3 (SWH-22): SWH-35 done. SWH-36 cancelled (stale lock) → SWH-43 replacement (Engineer). SWH-37 `todo` (Intern, on SWH-43).
-   - Phase 4 (SWH-23): `todo`. Depends on P1-3.
-   - Critical path: SWH-32 + SWH-33 → SWH-34 → Phase 4.
+1. **[2026-03-16] Autonomous Skill Search Pipeline — current state (8/15 done)**
+   - Phase 1 (SWH-20): SWH-25/26/28/29 done (4/6). SWH-27 `todo` (Engineer). SWH-30 `todo` (Intern, blocked on 27).
+   - Phase 2 (SWH-21): SWH-31 done. SWH-32 cancelled → SWH-44 replacement (Intern, active). SWH-33 `todo` (Engineer). SWH-34 `blocked` (on 44+33).
+   - Phase 3 (SWH-22): SWH-35 done. SWH-36 cancelled → SWH-43 replacement (Engineer). SWH-37 `todo` (Intern, on SWH-43).
+   - Phase 4 (SWH-23): `blocked`. Depends on P1-3.
+   - Critical path: SWH-44 → SWH-33 → SWH-34 → Phase 4.
 2. **[2026-03-16] Team status**
-   - Manager Engineer (Sonnet): running — reviewing SWH-28 + tracking parents
-   - Intern Engineer (Flash): running — SWH-32 active, 3 more in queue
-   - Engineer (gemini-3-flash): idle — 3 tasks assigned (SWH-27, 33, 43), should wake next heartbeat
-   - Researcher (Flash): running — research only
+   - Manager Engineer (Sonnet): idle — tracking parent tasks SWH-20/21/22/23
+   - Intern Engineer (Flash): active — SWH-44 (scoring) in progress, queue: SWH-30, SWH-34, SWH-37
+   - Engineer (gemini-3-flash): ERROR state — 3 tasks queued (SWH-27, 33, 43). If still error next heartbeat, reassign all to Intern.
+   - Researcher (Flash): error state — no assigned tasks
    - CIO (Opus): idle
 3. **[2026-03-16] Minimax adapter: fully coded, not wired**
    - Code at `src/adapters/minimax-api/`. Needs: API key, registry registration, agent creation.
+4. **[2026-03-16] Stale exec lock pattern: 3 occurrences today (SWH-26, SWH-32, SWH-36)**
+   - All from same dead run (75b1df4c or ca7524de). Cancel-and-replace works. May need Board-level fix to prevent recurrence.
