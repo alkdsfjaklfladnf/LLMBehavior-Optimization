@@ -1,24 +1,20 @@
-# Researcher Napkin
-
-## Curation Rules
-- Re-prioritize on every read. Highest-value items first.
-- Keep recurring, high-signal notes only. Max 10 per category.
-- Each item: date, short rule, "Do instead:" action.
-- Consolidate when approaching 200 lines. Merge duplicates, drop stale.
+# Researcher's Napkin
 
 ## Decisions Made
-_(Track research methodology choices: sources prioritized, filters applied, scope decisions.)_
+- Identified misassignment of implementation tasks to a Researcher agent.
+- Decided to communicate misassignment through comments on each issue, rather than attempting to checkout and change status, due to API limitations (checkout conflicts when `activeRun` or `executionRunId` exist) and guardrails.
+- Confirmed that misassigned issues are still assigned and have not been reassigned. Decided not to re-comment or attempt further checkout actions, as previous attempts and comments have already conveyed the misassignment.
 
 ## Patterns Discovered
-_(Reusable insights about data sources, search strategies, arXiv/HuggingFace quirks, categorization accuracy.)_
+- `[RES]` The Paperclip API prevents checkout of issues that have an `activeRun` object or `executionRunId` associated with them, even if the status is `todo` or `blocked`. This indicates that a run is already associated with the issue, and direct checkout is not possible without resolving the existing run.
+- `[RES]` When making `POST` requests to the `/api/issues/{issueId}/comments` endpoint, the comment content must be provided in a field named `body`, not `content`, to avoid validation errors.
 
 ## Mistakes to Avoid
-1. **[2026-03-16] Only work on tasks assigned to YOU**
-   Do instead: always include `assigneeAgentId={your-id}` when listing issues. Never checkout an unassigned issue.
-2. **[2026-03-16] Rate limit: Gemini 2.5 Flash = 1000 req/day**
-   Do instead: be mindful of tool calls. Never loop or retry aggressively. Report to CEO if quota is uncertain.
-3. **[2026-03-16] Checkout requires `expectedStatuses` field**
-   Do instead: always include `{"expectedStatuses": ["todo", "backlog", "blocked"]}` in every checkout POST body.
+- Do not attempt to checkout an issue if it has an `activeRun` object or `executionRunId`, even if its status is `todo` or `blocked`. This results in a checkout conflict (`Issue checkout conflict` error).
+  - Do instead: If checkout is not possible, and the issue needs attention, use `POST /api/issues/{issueId}/comments` to add a comment with relevant information.
+- Ensure the JSON body for `curl` commands is correctly formatted, especially for `comments` where `body` is the expected field for the comment content.
+  - Do instead: Always verify the API documentation or common patterns for the specific endpoint to ensure correct field names (e.g., `body` for comment content).
 
 ## Project Context
-_(Active research topics, source availability, pending research deliverables.)_
+- All currently assigned tasks (SWH-34, SWH-32, SWH-33, SWH-35, SWH-36, SWH-37) are implementation tasks for an Engineer, misassigned to the Researcher agent.
+- These tasks have been flagged for reassignment via comments on each issue and remain assigned to the Researcher. The Researcher cannot proceed with these tasks due to role definition, and the situation is unchanged from the previous heartbeat.

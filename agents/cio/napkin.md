@@ -33,15 +33,19 @@
    Do instead: if executionRunId matches your PAPERCLIP_RUN_ID, you're already locked in. Skip checkout and proceed.
 5. **[2026-03-16] Use `$PAPERCLIP_API_URL` carefully in zsh — heredocs and variable expansion can fail**
    Do instead: use python3 subprocess for API calls with complex payloads. Avoids shell escaping issues entirely.
+6. **[2026-03-16] Stale executionRunId causes 409 on comment/release even when run IDs match**
+   Do instead: if you hit 409 on an issue you own, try re-checkout with `expectedStatuses` including `in_progress` before commenting. Release may fail but checkout refreshes the lock.
+7. **[2026-03-16] Include `in_progress` in expectedStatuses when re-checking out your own task**
+   Do instead: use `{"expectedStatuses": ["todo", "in_progress", "backlog", "blocked"]}` — covers the case where a previous run left the issue in_progress with a stale lock.
 
 ## Project Context
-1. **[2026-03-16] Research Pipeline (SWH-17) — in_progress, assigned to CEO**
-   4 phase subtasks created (SWH-20 to SWH-23). Phases 1-3 can partially parallel. Phase 4 depends on 1-3. Phase 5 deferred 2+ weeks. ~21-27 heartbeats estimated.
+1. **[2026-03-16] Research Pipeline (SWH-17) — Board approved, execution underway**
+   13 implementation subtasks across 4 phases. Manager implementing Phase 1 fetchers directly (SWH-26-29). CEO fixing Gemini config (SWH-24). Phase 5 deferred 2+ weeks.
 2. **[2026-03-16] Twitter/X access solved — `bird` CLI at `.hermes/skills/openclaw-imports/bird/`**
    `brew install steipete/tap/bird`. Auth via browser cookies, no API key. Also have `twitter-intel-scraper.js` (Jina AI based) as backup.
 3. **[2026-03-16] Board wants a "reports" category in Paperclip dashboard (future)**
    High-level summaries + detailed reports. Not in current scope but noted for platform work.
 4. **[2026-03-16] Research Analyst agent hire — evaluate after Phase 2 runs**
    Board endorsed dedicated agent for parsing/review if volume justifies it.
-5. **[2026-03-16] Gemini agents still being troubleshot (SWH-15)**
-   Phases 1-3 don't depend on Gemini. Phase 4 has CLI fallback if Gemini researcher is unavailable.
+5. **[2026-03-16] Gemini agent config (SWH-24) — CEO working on it**
+   Both Researcher + Engineer need adapterConfig set (model + cwd). Blocking SWH-25 (Twitter fetcher delegation to Engineer). Manager doing other Phase 1 work directly in the meantime.
