@@ -69,6 +69,8 @@ export async function fetchArxivPapers(limit = 20): Promise<ResearchItem[]> {
       category: categorize(title, summary),
       tags: extractTags(title),
       flaggedForOps: flagForOps(title, summary),
+      relevanceScore: 0, // Default to 0, will be scored later
+      deepAnalysis: undefined, // Optional, will be analyzed later
       fetchedAt: now,
     };
   });

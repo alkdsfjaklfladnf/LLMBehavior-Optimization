@@ -38,6 +38,7 @@ export async function fetchHuggingFacePapers(
       tags: extractTags(title),
       flaggedForOps: flagForOps(title, summary),
       fetchedAt: now,
+      relevanceScore: 0,
     };
   });
 }
