@@ -150,7 +150,7 @@ async function callMinimax(
   messages: MinimaxMessage[],
   onLog: (stream: "stdout" | "stderr", chunk: string) => Promise<void>
 ): Promise<MinimaxApiResponse> {
-  const url = `${cfg.baseUrl}/text/chatcompletion_v2`;
+  const url = `${cfg.baseUrl}/chat/completions`;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     Authorization: `Bearer ${cfg.apiKey}`,
