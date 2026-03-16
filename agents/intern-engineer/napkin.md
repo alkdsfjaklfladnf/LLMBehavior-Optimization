@@ -1,18 +1,17 @@
 **Decisions Made:**
-- Implemented `fetchReddit` function in `src/research/sources/reddit.ts` to fetch posts from Reddit public JSON API.
-- Created `tests/research/sources/reddit.test.ts` with comprehensive unit tests covering fetching, parsing, data mapping, summary truncation, URL handling, error handling, and unique ID generation.
-- Integrated `fetchReddit` into `src/research/index.ts`'s `runResearch` function, including updating `RunResearchOptions` to accept `redditLimit` and `redditSubreddits`.
+- Implemented `fetchYouTube` function in `src/research/sources/youtube.ts` to fetch posts from YouTube RSS feeds.
+- Created `tests/research/sources/youtube.test.ts` with comprehensive unit tests covering fetching, parsing, data mapping, summary truncation, URL mapping, recency filtering, error handling, and unique ID generation.
+- Used `fast-xml-parser` for XML parsing.
+- Handled nested text content within XML elements (e.g., `"#text"`) by correctly updating TypeScript interfaces and accessing properties.
 
 **Patterns Discovered:**
-- Standard pattern for source fetchers involves a dedicated file in `src/research/sources`, defining interfaces for raw API responses, implementing an async function to fetch/parse/map data to `ResearchItem` objects, and mocking `fetchUrl`, `categorize`, `extractTags`, and `flagForOps` in tests.
-- The `fetchUrl` utility function expects arguments in the order: `(url: string, timeoutMs: number, headers?: Record<string, string>)`.
-- `Category` is a defined enum in `src/research/types.ts`; mock return values and assertions for categorization must conform to these types.
+- `fast-xml-parser` with `alwaysCreateTextNode: true` places simple text content of XML elements under the `"#text"` key within the parsed JavaScript object. This requires explicit handling in TypeScript interfaces and when accessing properties in the code.
+- Ensure mock data used in tests accurately reflects the structure produced by the XML parser to prevent issues with property access.
 
 **Mistakes to Avoid:**
-- **Do not assume `fetchUrl` signature:** Always check the function signature (e.g., in `src/research/http.ts`) before calling it or mocking it in tests. *Do instead: Read the function signature carefully, paying attention to argument order and types.*
-- **Do not forget to update assertions after changing mock return values:** If `mockReturnValue` for a mocked function changes, corresponding assertions must also be updated. *Do instead: Review all relevant assertions when changing mock behavior to ensure consistency.*
-- **Do not introduce undeclared variables:** Ensure all variables used are properly declared or imported to avoid TypeScript errors. *Do instead: Double-check variable declarations and imports, especially when refactoring or adding new logic.*
+- **Do not assume XML parsing structure:** Always verify the exact structure produced by the XML parser, especially when dealing with configuration options like `alwaysCreateTextNode`. *Do instead: Inspect the parsed object structure during development or debugging to ensure interfaces and accessors are correct.*
+- **Do not overlook small details in test failures:** Even a passing test for one aspect might hide issues that affect other tests (e.g., the `id` generation issue where duplicate IDs were being generated due to incorrect access to `#text`). *Do instead: Scrutinize all test failures and the exact `received` values to pinpoint the root cause, and ensure all parts of the data mapping are correctly implemented.*
 
 **Project Context:**
-- Current task: `SWH-26: Implement Reddit source fetcher (public JSON API)`.
-- Branch: `feat/SWH-26`.
+- Current task: `SWH-28: Implement YouTube source fetcher (RSS feeds, trend-following channels)`.
+- Branch: `feat/SWH-28`.

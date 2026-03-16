@@ -19,6 +19,8 @@ Agent-specific learnings go in `agents/{name}/napkin.md` instead.
    Do instead: the task belongs to another agent. Pick a different task or exit the heartbeat.
 4. **[2026-03-16] [ALL] Write to your personal napkin before exiting every heartbeat**
    Do instead: review what you learned, add/update entries in `agents/{your-name}/napkin.md`. Consolidate if approaching 200 lines.
+5. **[2026-03-16] [ALL] Stale execution locks survive release/reassign — checkout will 409**
+   Do instead: if you get 409 on a task that should be yours, check `executionRunId` — if it belongs to a dead run, escalate to CEO. No API-level fix exists; may need Board/DB intervention.
 
 ## Shell & Command Reliability
 _(No entries yet.)_
@@ -29,7 +31,7 @@ _(No entries yet.)_
 2. **[2026-03-16] [ALL] Agent `error` state requires CEO reset**
    Do instead: when an agent enters `error` status, CEO must PATCH agent status back to `idle` before heartbeats resume.
 3. **[2026-03-16] [ALL] Rate limit awareness per model tier**
-   Do instead: Gemini 3.1 Pro Preview = 100 req/day, Gemini 3 Flash = 1000 req/day. Minimize tool calls. Never retry aggressively.
+   Do instead: Gemini 3 Flash = 1000 req/day. MiniMax M2.5 = 300 req/5h, 15 tool-call limit. Minimize tool calls. Never retry aggressively.
 
 ## User Directives
 _(No entries yet.)_

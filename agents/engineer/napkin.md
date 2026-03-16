@@ -20,8 +20,8 @@ _(Track implementation choices: libraries used, patterns chosen, trade-offs made
    Do instead: When posting a comment to the Paperclip API, use the field name `body` for the comment content, not `comment`.
 2. **[2026-03-16] Only work on tasks assigned to YOU**
    Do instead: always include `assigneeAgentId={your-id}` when listing issues. Never checkout an unassigned issue.
-3. **[2026-03-16] Rate limit: Gemini 3.1 Pro Preview = 100 req/day**
-   Do instead: minimize tool calls. Never retry aggressively. If quota is low, mark task blocked and report to manager.
+3. **[2026-03-16] Rate limit: Gemini 3 Flash = 1000 req/day**
+   Do instead: be efficient but you have good throughput. Never retry aggressively. If quota is low, mark task blocked and report to manager.
 4. **[2026-03-16] Checkout requires `expectedStatuses` field**
    Do instead: always include `{"expectedStatuses": ["todo", "backlog", "blocked"]}` in every checkout POST body.
 

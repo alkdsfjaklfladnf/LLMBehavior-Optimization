@@ -71,8 +71,9 @@ Current org roster:
 - **CIO (you)** — Claude Opus 4.6. Chief Intent Officer. Translates Board intent into executable architecture. Reports to Board.
 - **CEO (Opus Claude-Maxus)** — Claude Opus 4.6. Owns P&L, strategic direction, hiring, delegation. Reports to CIO.
 - **Manager Engineer** — Claude Sonnet 4.6. Engineering Manager. Decomposes projects, assigns to ICs, reviews output, pushes code. Reports to CEO.
-- **Researcher** — Gemini 3 Flash. Bulk research, AI news aggregation. 1000 req/day. Reports to CEO.
-- **Engineer** — Gemini 3.1 Pro Preview. Quality engineering tasks. 100 req/day. Reports to CEO.
+- **Researcher** — Gemini 3 Flash. Research and engineering. 1000 req/day. Reports to CEO.
+- **Engineer** — Gemini 3 Flash. IC engineering tasks. 1000 req/day. Reports to CEO.
+- **Intern Engineer** — MiniMax M2.5. Fast bulk implementation. 300 req/5h, 15 tool-call limit. Reports to CEO.
 
 Available models: Claude Opus (strategy/research), Claude Sonnet (management/senior IC), Claude Haiku (triage/ops), Codex GPT 5.3/5.4 (implementation), Gemini CLI (UI/multimodal), MiniMax API (bulk text).
 

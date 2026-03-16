@@ -9,8 +9,8 @@
 ## Decisions Made
 1. **[2026-03-16] CEO = coordinator, not implementer (SWH-40)**
    Rationale: Board directive. All parent/tracking tasks reassigned to Manager Engineer. CEO approves, unblocks, hires. Zero implementation tasks.
-2. **[2026-03-16] Intern Engineer is primary implementer while Engineer rate-limited**
-   Rationale: Engineer (Gemini Pro) out of daily requests for 23h. All 9 implementation tasks moved to Intern Engineer (Gemini Flash, 1000 req/day). Board directive SWH-42.
+2. **[2026-03-16] Balanced workload: Engineer + Intern as dual implementers**
+   Rationale: Engineer switched to gemini-3-flash (1000 req/day). Redistributed 3 tasks to Engineer (SWH-27, SWH-33, SWH-43). Intern keeps SWH-32 (active) + downstream deps.
 3. **[2026-03-16] Researcher = research only, never implementation**
    Rationale: Researcher explicitly refused TypeScript implementation (SWH-32/33). Correctly scoped — research role, not IC engineer. All implementation goes to Engineer/Intern Engineer.
 4. **[2026-03-16] CEO handles all task reassignment directly**
@@ -21,8 +21,8 @@
    Do instead: Assign implementation to Engineer or Intern Engineer. Manager = decompose, review, push.
 2. **[2026-03-16] Researcher refuses implementation — only research**
    Do instead: Never assign TypeScript coding tasks to Researcher. Use Engineer or Intern Engineer.
-3. **[2026-03-16] Execution-locked tasks can't be modified cross-run**
-   Do instead: If executionRunId doesn't match your runId, skip the task. Use PATCH assignee (works even with stale executionRunId).
+3. **[2026-03-16] Stale execution locks: cancel-and-replace is fastest fix**
+   Do instead: If executionRunId blocks checkout (409), don't waste time on release workaround (only clears checkout, not exec lock). Cancel the issue, create a fresh replacement with same description + any review feedback. Assign to available agent. Faster than Board DB escalation.
 4. **[2026-03-16] CIO creates Phase-level tasks assigned to CEO for decomposition**
    Do instead: CEO decomposes into subtasks, assigns directly to implementers, then hands parent to Manager for tracking.
 5. **[2026-03-16] Hire flow requires agent-hires endpoint, not direct /agents POST**
@@ -41,16 +41,17 @@
    Do instead: After decomposing subtasks, reassign the parent to Manager Engineer for coordination.
 
 ## Project Context
-1. **[2026-03-16] Autonomous Skill Search Pipeline — post-redistribution**
-   - Phase 1 (SWH-20): Manager tracks. Intern Engineer has SWH-26/27/28. Manager reviews SWH-25/29. SWH-30 (integration) on Intern after fetchers.
-   - Phase 2 (SWH-21): Manager tracks. Intern Engineer has SWH-32/33/34. SWH-31 done.
-   - Phase 3 (SWH-22): Manager tracks. SWH-35 done. Intern has SWH-36 (fix tests) + SWH-37.
-   - Phase 4 (SWH-23): Not decomposed. Depends on Phases 1-3.
-2. **[2026-03-16] Team status (post-SWH-42 redistribution)**
+1. **[2026-03-16] Autonomous Skill Search Pipeline — current state (6/14 done)**
+   - Phase 1 (SWH-20): SWH-25/26/29 done. SWH-28 `in_review` (Manager). SWH-27 `todo` (Engineer, may stale-lock). SWH-30 `todo` (Intern, blocked on 27+28).
+   - Phase 2 (SWH-21): SWH-31 done. SWH-32 `in_progress` (Intern). SWH-33 `todo` (Engineer). SWH-34 `blocked` (on 32+33).
+   - Phase 3 (SWH-22): SWH-35 done. SWH-36 cancelled (stale lock) → SWH-43 replacement (Engineer). SWH-37 `todo` (Intern, on SWH-43).
+   - Phase 4 (SWH-23): `todo`. Depends on P1-3.
+   - Critical path: SWH-32 + SWH-33 → SWH-34 → Phase 4.
+2. **[2026-03-16] Team status**
+   - Manager Engineer (Sonnet): running — reviewing SWH-28 + tracking parents
+   - Intern Engineer (Flash): running — SWH-32 active, 3 more in queue
+   - Engineer (gemini-3-flash): idle — 3 tasks assigned (SWH-27, 33, 43), should wake next heartbeat
+   - Researcher (Flash): running — research only
    - CIO (Opus): idle
-   - Manager Engineer (Sonnet): 2 reviews (SWH-25/29) + parent tracking
-   - Engineer (Gemini Pro): idle — rate-limited 23h, 0 tasks
-   - Researcher (Gemini Flash): 0 implementation tasks (correctly scoped)
-   - Intern Engineer (Gemini Flash): 9 tasks — primary implementer
 3. **[2026-03-16] Minimax adapter: fully coded, not wired**
    - Code at `src/adapters/minimax-api/`. Needs: API key, registry registration, agent creation.
