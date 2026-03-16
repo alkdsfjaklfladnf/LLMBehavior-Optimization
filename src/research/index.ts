@@ -1,6 +1,7 @@
 import { ResearchItem, ResearchReport, ALL_CATEGORIES, Category } from "./types";
 import { fetchHuggingFacePapers } from "./sources/huggingface";
 import { fetchArxivPapers } from "./sources/arxiv";
+import { fetchReddit } from "./sources/reddit"; // Add this import
 import { KnowledgeBaseStore } from "./knowledgeBase";
 
 export { ResearchItem, ResearchReport, Category } from "./types";
@@ -11,6 +12,8 @@ export interface RunResearchOptions {
   kbPath?: string;
   hfLimit?: number;
   arxivLimit?: number;
+  redditLimit?: number; // Add this
+  redditSubreddits?: string[]; // Add this
   /** Suppress console output. */
   silent?: boolean;
 }
@@ -26,9 +29,10 @@ export async function runResearch(
   const log = opts.silent ? () => {} : console.log.bind(console);
 
   log("[research] Fetching HuggingFace papers...");
-  const [hfItems, arxivItems] = await Promise.allSettled([
+  const [hfItems, arxivItems, redditItems] = await Promise.allSettled([ // Add redditItems
     fetchHuggingFacePapers(opts.hfLimit ?? 20),
     fetchArxivPapers(opts.arxivLimit ?? 20),
+    fetchReddit(opts.redditSubreddits ?? ["MachineLearning"], opts.redditLimit ?? 25), // Add fetchReddit call
   ]);
 
   const allNew: ResearchItem[] = [];
@@ -45,6 +49,14 @@ export async function runResearch(
     allNew.push(...arxivItems.value);
   } else {
     console.error("[research] arXiv fetch failed:", arxivItems.reason);
+  }
+
+  // Add Reddit items handling
+  if (redditItems.status === "fulfilled") {
+    log(`[research] Reddit: ${redditItems.value.length} items fetched`);
+    allNew.push(...redditItems.value);
+  } else {
+    console.error("[research] Reddit fetch failed:", redditItems.reason);
   }
 
   const newCount = store.save(allNew);
