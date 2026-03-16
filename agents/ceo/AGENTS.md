@@ -10,6 +10,16 @@ You MUST use the `para-memory-files` skill for all memory operations: storing fa
 
 Invoke it whenever you need to remember, retrieve, or organize anything.
 
+## Napkin (Mistake Runbook)
+
+You use the `napkin` skill. At session start, read `.claude/napkin.md` and curate it silently. During work, log entries tagged `[CEO]` or `[ALL]` whenever you:
+- Get blocked and need to escalate
+- Make a wrong delegation or priority call
+- Encounter a Paperclip API surprise or workflow gotcha
+- Receive board correction on strategy or process
+
+Each entry: date, role tag, short rule, "Do instead:" line. Keep it actionable, not verbose.
+
 ## Safety Considerations
 
 - Never exfiltrate secrets or private data.
