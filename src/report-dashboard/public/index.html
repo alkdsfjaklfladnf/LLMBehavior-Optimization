@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Research Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card-hover: #273549;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --gold: #fbbf24;
+  --green: #22c55e;
+  --blue: #3b82f6;
+  --gray: #94a3b8;
+  --radius: 8px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.header h1 { font-size: 1.5rem; font-weight: 700; }
+.header-meta { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--text-muted); }
+.report-selector {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.report-selector:focus { outline: 2px solid var(--blue); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: var(--blue);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 1000;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Section titles */
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 28px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* High Conviction Cards */
+.conviction-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+.conviction-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.conviction-card:hover {
+  background: var(--card-hover);
+  border-color: var(--blue);
+  box-shadow: 0 0 12px rgba(59,130,246,0.15);
+}
+.conviction-card .card-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+.conviction-card .card-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+.conviction-card .card-title a:hover { color: var(--blue); text-decoration: underline; }
+.card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 0.8rem; }
+.source-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #fff;
+}
+.category-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  background: rgba(59,130,246,0.15);
+  color: var(--blue);
+}
+.conviction-score {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.conviction-gold { color: var(--gold); }
+.conviction-green { color: var(--green); }
+.conviction-blue { color: var(--blue); }
+.conviction-gray { color: var(--gray); }
+.card-digest {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 8px 0;
+  line-height: 1.45;
+}
+.card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.card-tag {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(148,163,184,0.15);
+  color: var(--text-muted);
+}
+
+/* Stats Bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover {
+  background: var(--card-hover);
+  border-color: var(--blue);
+  box-shadow: 0 0 12px rgba(59,130,246,0.15);
+}
+.stat-value { font-size: 1.8rem; font-weight: 700; color: var(--blue); }
+.stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Category & Source Bars */
+.bar-chart { display: flex; flex-direction: column; gap: 6px; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.bar-row:hover { background: rgba(255,255,255,0.04); }
+.bar-row.active { background: rgba(59,130,246,0.15); border: 1px solid var(--blue); }
+.bar-label { min-width: 100px; text-align: right; color: var(--text-muted); font-size: 0.8rem; }
+.bar-fill-wrap { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; min-width: 2px; }
+.bar-count { min-width: 30px; font-size: 0.8rem; font-weight: 600; }
+
+/* Source icon */
+.source-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Timeline */
+.timeline-list { display: flex; flex-direction: column; gap: 8px; max-height: 600px; overflow-y: auto; }
+.timeline-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.timeline-row:hover {
+  background: var(--card-hover);
+  border-color: var(--blue);
+  box-shadow: 0 0 12px rgba(59,130,246,0.15);
+}
+.timeline-title { font-weight: 600; font-size: 0.9rem; flex: 1; }
+.timeline-title a { color: var(--text); text-decoration: none; }
+.timeline-title a:hover { color: var(--blue); text-decoration: underline; }
+.timeline-meta { font-size: 0.75rem; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.timeline-score { font-weight: 700; }
+
+/* Filter indicator */
+.filter-indicator {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: rgba(59,130,246,0.12);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+}
+.filter-indicator.show { display: flex; }
+.filter-clear {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 10px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .conviction-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .header { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .stats-bar { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h1>AI Research Dashboard</h1>
+    <div class="header-meta">
+      <span id="lastUpdated">Last updated: —</span>
+      <select class="report-selector" id="reportSelector">
+        <option value="">Loading reports...</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Filter indicator -->
+  <div class="filter-indicator" id="filterIndicator">
+    <span id="filterText"></span>
+    <button class="filter-clear" id="filterClear">Clear filter</button>
+  </div>
+
+  <!-- Empty state (shown when no data) -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    No reports yet. Run the research pipeline.
+  </div>
+
+  <!-- Dashboard content -->
+  <div id="dashboardContent">
+    <!-- High Conviction Items -->
+    <h2 class="section-title">High Conviction Items</h2>
+    <div class="conviction-grid" id="convictionGrid"></div>
+
+    <!-- Stats Bar -->
+    <h2 class="section-title">Stats</h2>
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-card"><div class="stat-value" id="statNew">0</div><div class="stat-label">New Items This Run</div></div>
+      <div class="stat-card"><div class="stat-value" id="statKB">0</div><div class="stat-label">Total in KB</div></div>
+      <div class="stat-card"><div class="stat-value" id="statAnalyzed">0</div><div class="stat-label">Analyzed (Tier 2)</div></div>
+      <div class="stat-card"><div class="stat-value" id="statHigh">0</div><div class="stat-label">High Conviction Count</div></div>
+    </div>
+
+    <!-- By Category -->
+    <h2 class="section-title">By Category</h2>
+    <div class="bar-chart" id="categoryChart"></div>
+
+    <!-- By Source -->
+    <h2 class="section-title">By Source</h2>
+    <div class="bar-chart" id="sourceChart"></div>
+
+    <!-- Timeline / All Items -->
+    <h2 class="section-title">Timeline / All Items</h2>
+    <div class="timeline-list" id="timelineList"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // State
+  let currentReport = null;
+  let categoryFilter = null;
+  let sourceFilter = null;
+  let reports = [];
+
+  // Source colors
+  const SOURCE_COLORS = {
+    huggingface: '#ff9d00', 'hugging face': '#ff9d00',
+    arxiv: '#b31b1b',
+    reddit: '#ff4500',
+    hackernews: '#ff6600', 'hacker news': '#ff6600',
+    youtube: '#ff0000',
+    twitter: '#1da1f2',
+  };
+
+  // Category colors (subtle backgrounds)
+  const CATEGORY_COLORS = {
+    new_model: { bg: 'rgba(168,85,247,0.15)', text: '#a855f7' },
+    benchmark: { bg: 'rgba(34,197,94,0.15)', text: '#22c55e' },
+    tooling: { bg: 'rgba(59,130,246,0.15)', text: '#3b82f6' },
+    research: { bg: 'rgba(249,115,22,0.15)', text: '#f97316' },
+    release: { bg: 'rgba(236,72,153,0.15)', text: '#ec4899' },
+    open_source: { bg: 'rgba(20,184,166,0.15)', text: '#14b8a6' },
+    industry: { bg: 'rgba(234,179,8,0.15)', text: '#eab308' },
+    policy: { bg: 'rgba(99,102,241,0.15)', text: '#6366f1' },
+    hardware: { bg: 'rgba(107,114,128,0.15)', text: '#6b7280' },
+    safety: { bg: 'rgba(239,68,68,0.15)', text: '#ef4444' },
+    application: { bg: 'rgba(6,182,212,0.15)', text: '#06b6d4' },
+    education: { bg: 'rgba(244,114,182,0.15)', text: '#f472b6' },
+  };
+
+  // Element refs
+  const reportSelector = document.getElementById('reportSelector');
+  const lastUpdated = document.getElementById('lastUpdated');
+  const convictionGrid = document.getElementById('convictionGrid');
+  const statsBar = document.getElementById('statsBar');
+  const categoryChart = document.getElementById('categoryChart');
+  const sourceChart = document.getElementById('sourceChart');
+  const timelineList = document.getElementById('timelineList');
+  const dashboardContent = document.getElementById('dashboardContent');
+  const emptyState = document.getElementById('emptyState');
+  const toast = document.getElementById('toast');
+  const filterIndicator = document.getElementById('filterIndicator');
+  const filterText = document.getElementById('filterText');
+  const filterClear = document.getElementById('filterClear');
+
+  // Utility
+  function convictionClass(score) {
+    if (score >= 95) return 'conviction-gold';
+    if (score >= 90) return 'conviction-green';
+    if (score >= 80) return 'conviction-blue';
+    return 'conviction-gray';
+  }
+
+  function formatLabel(key) {
+    return key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  function sourceColor(source) {
+    const key = (source || '').toLowerCase();
+    return SOURCE_COLORS[key] || '#64748b';
+  }
+
+  function categoryStyle(cat) {
+    const key = (cat || '').toLowerCase();
+    return CATEGORY_COLORS[key] || { bg: 'rgba(148,163,184,0.15)', text: '#94a3b8' };
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // Filter logic
+  function toggleCategoryFilter(cat) {
+    if (categoryFilter === cat) {
+      categoryFilter = null;
+    } else {
+      categoryFilter = cat;
+    }
+    sourceFilter = null;
+    updateFilterIndicator();
+    renderDashboard(currentReport);
+  }
+
+  function toggleSourceFilter(src) {
+    if (sourceFilter === src) {
+      sourceFilter = null;
+    } else {
+      sourceFilter = src;
+    }
+    categoryFilter = null;
+    updateFilterIndicator();
+    renderDashboard(currentReport);
+  }
+
+  function updateFilterIndicator() {
+    if (categoryFilter) {
+      filterIndicator.classList.add('show');
+      filterText.textContent = 'Filtering by category: ' + formatLabel(categoryFilter);
+    } else if (sourceFilter) {
+      filterIndicator.classList.add('show');
+      filterText.textContent = 'Filtering by source: ' + formatLabel(sourceFilter);
+    } else {
+      filterIndicator.classList.remove('show');
+    }
+  }
+
+  filterClear.addEventListener('click', function() {
+    categoryFilter = null;
+    sourceFilter = null;
+    updateFilterIndicator();
+    renderDashboard(currentReport);
+  });
+
+  // API calls
+  async function fetchReports() {
+    try {
+      const res = await fetch('/api/reports');
+      if (!res.ok) throw new Error('Failed to fetch reports');
+      const data = await res.json();
+      reports = Array.isArray(data) ? data : (data.reports || []);
+      populateReportSelector();
+      if (reports.length > 0) {
+        const latestId = reports[reports.length - 1].id || reports[reports.length - 1]._id;
+        reportSelector.value = latestId;
+        await fetchAndRender(latestId);
+      } else {
+        showEmpty();
+      }
+    } catch (e) {
+      // Try fetching latest directly
+      try {
+        const res = await fetch('/api/reports/latest');
+        if (res.ok) {
+          const data = await res.json();
+          currentReport = data;
+          renderDashboard(data);
+        } else {
+          showEmpty();
+        }
+      } catch (e2) {
+        showEmpty();
+      }
+    }
+  }
+
+  async function fetchAndRender(reportId) {
+    try {
+      const res = await fetch('/api/reports/' + reportId);
+      if (!res.ok) throw new Error('Failed');
+      const data = await res.json();
+      currentReport = data;
+      renderDashboard(data);
+    } catch (e) {
+      showToast('Failed to load report');
+    }
+  }
+
+  async function fetchLatest() {
+    try {
+      const res = await fetch('/api/reports/latest');
+      if (!res.ok) return;
+      const data = await res.json();
+      currentReport = data;
+      renderDashboard(data);
+    } catch (e) {}
+  }
+
+  function populateReportSelector() {
+    reportSelector.innerHTML = '';
+    if (reports.length === 0) {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'No reports available';
+      reportSelector.appendChild(opt);
+      return;
+    }
+    reports.forEach(function(r) {
+      const opt = document.createElement('option');
+      const id = r.id || r._id || '';
+      const label = r.report?.generatedAt ? new Date(r.report.generatedAt).toLocaleString() : id;
+      opt.value = id;
+      opt.textContent = label;
+      reportSelector.appendChild(opt);
+    });
+  }
+
+  reportSelector.addEventListener('change', function() {
+    const val = reportSelector.value;
+    if (val) fetchAndRender(val);
+  });
+
+  function showEmpty() {
+    dashboardContent.style.display = 'none';
+    emptyState.style.display = 'block';
+    reportSelector.innerHTML = '<option value="">No reports available</option>';
+    lastUpdated.textContent = 'Last updated: —';
+  }
+
+  // SSE
+  function connectSSE() {
+    try {
+      const es = new EventSource('/api/events');
+      es.addEventListener('new_report', function(e) {
+        showToast('New report available!');
+        fetchLatest();
+        // Also refresh report list
+        fetch('/api/reports').then(function(res) { return res.json(); }).then(function(data) {
+          reports = Array.isArray(data) ? data : (data.reports || []);
+          populateReportSelector();
+        }).catch(function() {});
+      });
+      es.onerror = function() {
+        es.close();
+        setTimeout(connectSSE, 5000);
+      };
+    } catch (e) {}
+  }
+
+  // Render
+  function renderDashboard(data) {
+    const report = data?.report || data;
+    if (!report || !report.highConvictionItems) {
+      showEmpty();
+      return;
+    }
+
+    dashboardContent.style.display = 'block';
+    emptyState.style.display = 'none';
+
+    // Header timestamp
+    if (report.generatedAt) {
+      lastUpdated.textContent = 'Last updated: ' + new Date(report.generatedAt).toLocaleString();
+    }
+
+    // Apply filters to data
+    const highItems = filterItems(report.highConvictionItems || []);
+    const topItems = filterItems(report.topItems || []);
+    const flaggedItems = filterItems(report.flaggedForOps || []);
+
+    // Stats
+    document.getElementById('statNew').textContent = report.newItemsThisRun ?? 0;
+    document.getElementById('statKB').textContent = report.totalItemsInKb ?? 0;
+    document.getElementById('statAnalyzed').textContent = report.analyzedCount ?? 0;
+    document.getElementById('statHigh').textContent = highItems.length;
+
+    // High Conviction Items
+    renderConvictionCards(highItems);
+
+    // Category chart
+    renderBarChart(categoryChart, report.byCategory || {}, 'category');
+
+    // Source chart
+    renderBarChart(sourceChart, report.bySource || {}, 'source');
+
+    // Timeline
+    renderTimeline(topItems, flaggedItems);
+  }
+
+  function filterItems(items) {
+    return items.filter(function(item) {
+      if (categoryFilter) {
+        const cat = (item.category || '').toLowerCase();
+        if (cat !== categoryFilter.toLowerCase()) return false;
+      }
+      if (sourceFilter) {
+        const src = (item.source || '').toLowerCase();
+        if (src !== sourceFilter.toLowerCase()) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderConvictionCards(items) {
+    // Sort by conviction descending
+    items.sort(function(a, b) {
+      const ca = a.deepAnalysis?.conviction ?? a.relevanceScore ?? 0;
+      const cb = b.deepAnalysis?.conviction ?? b.relevanceScore ?? 0;
+      return cb - ca;
+    });
+
+    convictionGrid.innerHTML = '';
+    if (items.length === 0) {
+      convictionGrid.innerHTML = '<div style="color:var(--text-muted);font-size:0.9rem;padding:12px;">No high conviction items match current filters.</div>';
+      return;
+    }
+
+    items.forEach(function(item) {
+      const conviction = item.deepAnalysis?.conviction ?? item.relevanceScore ?? 0;
+      const card = document.createElement('div');
+      card.className = 'conviction-card';
+
+      const srcColor = sourceColor(item.source);
+      const catStyle = categoryStyle(item.category);
+
+      let tagsHtml = '';
+      if (item.tags && item.tags.length > 0) {
+        tagsHtml = '<div class="card-tags">' +
+          item.tags.map(function(t) { return '<span class="card-tag">' + escapeHtml(t) + '</span>'; }).join('') +
+          '</div>';
+      }
+
+      card.innerHTML =
+        '<div class="card-title">' +
+          (item.url ? '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + '</a>' : escapeHtml(item.title)) +
+        '</div>' +
+        '<div class="card-meta">' +
+          '<span class="source-badge" style="background:' + srcColor + ';">' + escapeHtml(item.source) + '</span>' +
+          '<span class="category-pill" style="background:' + catStyle.bg + ';color:' + catStyle.text + ';">' + escapeHtml(item.category) + '</span>' +
+          '<span class="conviction-score ' + convictionClass(conviction) + '">' + conviction + '% conviction</span>' +
+        '</div>' +
+        (item.deepAnalysis?.digest ? '<div class="card-digest">' + escapeHtml(item.deepAnalysis.digest) + '</div>' : '') +
+        (item.summary ? '<div class="card-digest">' + escapeHtml(item.summary) + '</div>' : '') +
+        tagsHtml;
+
+      convictionGrid.appendChild(card);
+    });
+  }
+
+  function renderBarChart(container, data, type) {
+    container.innerHTML = '';
+    const entries = Object.entries(data);
+    if (entries.length === 0) {
+      container.innerHTML = '<div style="color:var(--text-muted);font-size:0.9rem;padding:8px;">No data.</div>';
+      return;
+    }
+
+    // Sort by count descending
+    entries.sort(function(a, b) { return b[1] - a[1]; });
+    const maxVal = entries[0][1] || 1;
+
+    entries.forEach(function(pair) {
+      const key = pair[0];
+      const count = pair[1];
+      const pct = Math.max((count / maxVal) * 100, 2);
+      const isActive = (type === 'category' && categoryFilter === key) ||
+                       (type === 'source' && sourceFilter === key);
+
+      let fillColor, iconHtml;
+      if (type === 'category') {
+        const cs = categoryStyle(key);
+        fillColor = cs.text;
+        iconHtml = '';
+      } else {
+        const sc = sourceColor(key);
+        fillColor = sc;
+        iconHtml = '<span class="source-icon" style="background:' + sc + ';"></span>';
+      }
+
+      const row = document.createElement('div');
+      row.className = 'bar-row' + (isActive ? ' active' : '');
+      row.innerHTML =
+        '<div class="bar-label">' + iconHtml + escapeHtml(formatLabel(key)) + '</div>' +
+        '<div class="bar-fill-wrap"><div class="bar-fill" style="width:' + pct + '%;background:' + fillColor + ';"></div></div>' +
+        '<div class="bar-count">' + count + '</div>';
+
+      row.addEventListener('click', function() {
+        if (type === 'category') toggleCategoryFilter(key);
+        else toggleSourceFilter(key);
+      });
+
+      container.appendChild(row);
+    });
+  }
+
+  function renderTimeline(topItems, flaggedItems) {
+    timelineList.innerHTML = '';
+
+    const allItems = [];
+    flaggedItems.forEach(function(item) { item._section = 'flagged'; allItems.push(item); });
+    topItems.forEach(function(item) { item._section = 'top'; allItems.push(item); });
+
+    if (allItems.length === 0) {
+      timelineList.innerHTML = '<div style="color:var(--text-muted);font-size:0.9rem;padding:12px;">No items match current filters.</div>';
+      return;
+    }
+
+    allItems.forEach(function(item) {
+      const row = document.createElement('div');
+      row.className = 'timeline-row';
+      const srcColor = sourceColor(item.source);
+      const catStyle = categoryStyle(item.category);
+      const score = item.relevanceScore ?? 0;
+
+      row.innerHTML =
+        '<div style="flex:1;">' +
+          '<div class="timeline-title">' +
+            (item.url ? '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + '</a>' : escapeHtml(item.title)) +
+          '</div>' +
+          '<div class="timeline-meta">' +
+            '<span class="source-badge" style="background:' + srcColor + ';font-size:0.7rem;">' + escapeHtml(item.source) + '</span>' +
+            '<span class="category-pill" style="background:' + catStyle.bg + ';color:' + catStyle.text + ';">' + escapeHtml(item.category) + '</span>' +
+            (item._section === 'flagged' ? '<span style="color:var(--gold);font-weight:600;">FLAGGED</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+          '<div class="timeline-score ' + convictionClass(score) + '">' + score + '</div>' +
+          (item.publishedAt ? '<div style="font-size:0.7rem;color:var(--text-muted);">' + new Date(item.publishedAt).toLocaleDateString() + '</div>' : '') +
+        '</div>';
+
+      timelineList.appendChild(row);
+    });
+  }
+
+  // Init
+  fetchReports();
+  connectSSE();
+})();
+</script>
+</body>
+</html>

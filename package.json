@@ -11,12 +11,14 @@
     "test:watch": "jest --watch",
     "lint": "eslint src tests --ext .ts",
     "typecheck": "tsc --noEmit",
-    "research": "ts-node scripts/runResearch.ts"
+    "research": "ts-node scripts/runResearch.ts",
+    "dashboard": "ts-node src/report-dashboard/server.ts"
   },
   "keywords": [],
   "license": "UNLICENSED",
   "private": true,
   "devDependencies": {
+    "@types/express": "^4.17.0",
     "@types/jest": "^29.5.0",
     "@types/node": "^20.0.0",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
@@ -29,6 +31,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.79.0",
+    "express": "^4.18.0",
     "fast-xml-parser": "^5.5.6"
   }
 }
