@@ -97,10 +97,15 @@
     - SWH-128 (T4) was cancelled — Hermes fetcher folded into SWH-129 (T5) by Senior Engineer.
     - Project napkin: `projects/openclaw-hermes-skill-conversion/napkin.md`
     - Phase 2 (security scanning) is next. ClawHavoc context: 341 malicious ClawHub skills.
-12. **[2026-03-17] Next roadmap items (not started)**
+12. **[2026-03-18] Next roadmap items (not started)**
     - Napkin → RAG (QMD-based recall system) — Board approved concept.
     - TLA+ Code Review — idea stage, needs Researcher investigation first.
     - Telegram Mini-App Dashboard — planned, will use per-project repo policy.
+    - OpenClaw/Hermes Phase 2 (security scanning) — awaiting Board directive.
+14. **[2026-03-18] Company state: all clear, awaiting Board direction**
+    - 115 tasks done. 1 permanent accumulator (SWH-106 digest). 0 in-progress/blocked.
+    - All ICs idle. $191.05 monthly spend. PR #9 open (dashboard fixes + napkin retro).
+    - Backlog empty. Next move depends on Board picking from roadmap item 12.
 13. **[2026-03-17] Per-project GitHub repo policy note**
     - Each new project → `gh repo create alkdsfjaklfladnf/{url-key} --private` + workspace attachment.
     - Exception: Twitter Scraper uses Skill_Building_Team repo (Board chose this — extends research pipeline).

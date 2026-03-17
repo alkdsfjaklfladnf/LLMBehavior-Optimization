@@ -67,9 +67,7 @@
 6. **[2026-03-17] POST /release clears assigneeAgentId on epics — NEVER call /release on epics.**
 7. **[2026-03-17] Use Python urllib (not curl) for payloads with quotes/special chars.**
 8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
-9. **[2026-03-17] SWH-118 DONE. feat/SWH-118 pushed — extractor API key guard fix (f80a757).**
-   Fixes skill extractor crash for OAuth agents without ANTHROPIC_API_KEY. Ready to merge → main.
-10. **[2026-03-17] SWH-120 COMPLETE. PR #8 open → main. 324 tests. CEO to merge.**
-    T1 ✅ T2 ✅ T3 ✅ T4 🚫 cancelled (hermes built in T5) T5 ✅ done/approved.
-    Branch: feat/SWH-129. SWH-120 status: in_review. SWH-128 cancelled.
-    SWH-106 (digest) still queued for CEO. PR #7 still open (SWH-121+122+123).
+9. **[2026-03-17] ALL PRs MERGED. PR #7 + PR #8 merged to main (origin/main = 97b477a).**
+   SWH-118, SWH-120/SWH-129 all done. SWH-106 (digest) = permanent accumulator, unassigned.
+   PR #9 open: chore/dashboard-napkin-followup — dashboard bug fixes + napkin retrospectives.
+   Phase 2 (security scanner) awaiting Board directive. All ICs idle. Backlog empty.
