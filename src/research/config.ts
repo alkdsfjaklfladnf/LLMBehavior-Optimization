@@ -16,7 +16,7 @@ export interface SourceConfig {
   twitter?: { engine: string; resultsPerQuery: number };
   twitter_profiles?: {
     profiles: string[];
-    adapterType: 'socialdata';
+    adapterType: 'jina' | 'socialdata';
     resultsPerProfile: number;
   };
   youtube?: { channelIds: string[]; maxAgeDays: number };

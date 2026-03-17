@@ -18,7 +18,7 @@ interface SocialDataResponse {
 
 interface TwitterProfilesConfig {
   profiles: string[];
-  adapterType: 'socialdata';
+  adapterType: 'jina' | 'socialdata';
   resultsPerProfile: number;
 }
 
@@ -85,11 +85,94 @@ export class SocialDataAdapter implements TwitterProfileAdapter {
   }
 }
 
+function parseTweetsFromMarkdown(
+  markdown: string,
+  handle: string,
+  now: string
+): ResearchItem[] {
+  const items: ResearchItem[] = [];
+  const seen = new Set<string>();
+  const lines = markdown.split('\n');
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const statusMatch = /https?:\/\/(?:twitter|x)\.com\/\w+\/status\/(\d+)/.exec(line);
+    if (!statusMatch) continue;
+
+    const tweetId = statusMatch[1];
+    if (seen.has(tweetId)) continue;
+    seen.add(tweetId);
+
+    // Find tweet text: scan backwards for last non-empty, non-URL, non-header line
+    let tweetText = '';
+    for (let j = i - 1; j >= Math.max(0, i - 8); j--) {
+      const candidate = lines[j]
+        .trim()
+        .replace(/\*\*/g, '')
+        .replace(/\*/g, '')
+        .replace(/^#+\s+/, '')
+        .trim();
+      if (candidate && !candidate.startsWith('http') && candidate.length > 5) {
+        tweetText = candidate;
+        break;
+      }
+    }
+
+    if (!tweetText) continue;
+
+    const title = tweetText.length > 80 ? tweetText.slice(0, 80) : tweetText;
+    items.push({
+      id: `twitter_profile_${handle}_${tweetId}`,
+      source: 'twitter_profiles' as const,
+      title,
+      summary: tweetText,
+      url: `https://twitter.com/${handle}/status/${tweetId}`,
+      authors: [handle],
+      publishedAt: now,
+      category: categorize(title, tweetText),
+      tags: extractTags(title),
+      flaggedForOps: flagForOps(title, tweetText),
+      relevanceScore: 0,
+      fetchedAt: now,
+    });
+  }
+
+  return items;
+}
+
+export class JinaProfileAdapter implements TwitterProfileAdapter {
+  async fetchProfileTweets(
+    handle: string,
+    _options?: { limit?: number }
+  ): Promise<{ tweets: ResearchItem[] }> {
+    const url = `https://r.jina.ai/https://twitter.com/${encodeURIComponent(handle)}`;
+    const now = new Date().toISOString();
+
+    let markdown: string;
+    try {
+      markdown = await fetchUrl(url, 30_000);
+    } catch (err) {
+      console.error(`Failed to fetch Jina profile for @${handle}:`, err);
+      return { tweets: [] };
+    }
+
+    try {
+      return { tweets: parseTweetsFromMarkdown(markdown, handle, now) };
+    } catch (err) {
+      console.error(`Failed to parse Jina response for @${handle}:`, err);
+      return { tweets: [] };
+    }
+  }
+}
+
 export async function fetchTwitterProfiles(
   _dateFilter?: string
 ): Promise<ResearchItem[]> {
   const config = getSourceConfig<TwitterProfilesConfig>('twitter_profiles');
-  const adapter = new SocialDataAdapter();
+  const adapter: TwitterProfileAdapter =
+    config.adapterType === 'socialdata'
+      ? new SocialDataAdapter()
+      : new JinaProfileAdapter();
   const seen = new Set<string>();
   const all: ResearchItem[] = [];
 

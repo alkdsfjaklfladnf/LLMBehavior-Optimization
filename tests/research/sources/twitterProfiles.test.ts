@@ -1,4 +1,8 @@
-import { fetchTwitterProfiles, SocialDataAdapter } from '../../../src/research/sources/twitterProfiles';
+import {
+  fetchTwitterProfiles,
+  SocialDataAdapter,
+  JinaProfileAdapter,
+} from '../../../src/research/sources/twitterProfiles';
 import * as httpModule from '../../../src/research/http';
 import * as configModule from '../../../src/research/config';
 
@@ -7,6 +11,8 @@ jest.mock('../../../src/research/config');
 
 const mockFetchUrl = httpModule.fetchUrl as jest.MockedFunction<typeof httpModule.fetchUrl>;
 const mockGetSourceConfig = configModule.getSourceConfig as jest.MockedFunction<typeof configModule.getSourceConfig>;
+
+// ─── SocialDataAdapter (legacy, kept for backward compat) ───────────────────
 
 const MOCK_SOCIALDATA_RESPONSE = JSON.stringify({
   tweets: [
@@ -52,8 +58,6 @@ describe('SocialDataAdapter', () => {
     const { tweets } = await adapter.fetchProfileTweets('testuser');
 
     expect(tweets).toHaveLength(2);
-
-    // id format: twitter_profile_{handle}_{id_str}
     expect(tweets[0].id).toBe('twitter_profile_testuser_111111111');
     expect(tweets[0].source).toBe('twitter_profiles');
     expect(tweets[0].authors).toEqual(['testuser']);
@@ -123,89 +127,216 @@ describe('SocialDataAdapter', () => {
   });
 });
 
-describe('fetchTwitterProfiles', () => {
-  const OLD_ENV = process.env;
+// ─── JinaProfileAdapter ──────────────────────────────────────────────────────
 
-  beforeEach(() => {
-    process.env = { ...OLD_ENV, SOCIALDATA_API_KEY: 'test-api-key' };
-    mockGetSourceConfig.mockReturnValue({
-      profiles: ['userA', 'userB'],
-      adapterType: 'socialdata',
-      resultsPerProfile: 10,
-    });
+const MOCK_JINA_MARKDOWN = `# @testuser on Twitter
+
+Some profile info here
+
+This is a tweet about a new AI model from profile.
+https://twitter.com/testuser/status/111111111
+
+Another tweet from the same profile about LLMs and tooling.
+https://twitter.com/testuser/status/222222222
+`;
+
+describe('JinaProfileAdapter', () => {
+  afterEach(() => {
+    mockFetchUrl.mockClear();
   });
 
+  it('fetches from Jina URL without API key', async () => {
+    mockFetchUrl.mockResolvedValue(MOCK_JINA_MARKDOWN);
+
+    const adapter = new JinaProfileAdapter();
+    await adapter.fetchProfileTweets('testuser');
+
+    expect(mockFetchUrl).toHaveBeenCalledWith(
+      'https://r.jina.ai/https://twitter.com/testuser',
+      30_000
+    );
+  });
+
+  it('parses tweets from Jina markdown output', async () => {
+    mockFetchUrl.mockResolvedValue(MOCK_JINA_MARKDOWN);
+
+    const adapter = new JinaProfileAdapter();
+    const { tweets } = await adapter.fetchProfileTweets('testuser');
+
+    expect(tweets).toHaveLength(2);
+    expect(tweets[0].id).toBe('twitter_profile_testuser_111111111');
+    expect(tweets[0].source).toBe('twitter_profiles');
+    expect(tweets[0].authors).toEqual(['testuser']);
+    expect(tweets[0].summary).toBe('This is a tweet about a new AI model from profile.');
+    expect(tweets[0].url).toBe('https://twitter.com/testuser/status/111111111');
+
+    expect(tweets[1].id).toBe('twitter_profile_testuser_222222222');
+    expect(tweets[1].summary).toBe(
+      'Another tweet from the same profile about LLMs and tooling.'
+    );
+  });
+
+  it('truncates title to 80 chars', async () => {
+    const longText = 'A'.repeat(100);
+    const markdown = `${longText}\nhttps://twitter.com/testuser/status/999\n`;
+    mockFetchUrl.mockResolvedValue(markdown);
+
+    const adapter = new JinaProfileAdapter();
+    const { tweets } = await adapter.fetchProfileTweets('testuser');
+
+    expect(tweets[0].title).toHaveLength(80);
+    expect(tweets[0].summary).toHaveLength(100);
+  });
+
+  it('returns empty array on fetch error', async () => {
+    mockFetchUrl.mockRejectedValue(new Error('Network error'));
+
+    const adapter = new JinaProfileAdapter();
+    const { tweets } = await adapter.fetchProfileTweets('testuser');
+
+    expect(tweets).toHaveLength(0);
+  });
+
+  it('returns empty array when markdown contains no parseable tweets', async () => {
+    mockFetchUrl.mockResolvedValue('No tweets here, just some profile info without any status links');
+
+    const adapter = new JinaProfileAdapter();
+    const { tweets } = await adapter.fetchProfileTweets('testuser');
+
+    expect(tweets).toHaveLength(0);
+  });
+
+  it('deduplicates tweets with the same status ID', async () => {
+    const markdown = `
+First tweet text here for dedupe test
+https://twitter.com/testuser/status/111
+
+First tweet text here for dedupe test
+https://twitter.com/testuser/status/111
+`;
+    mockFetchUrl.mockResolvedValue(markdown);
+
+    const adapter = new JinaProfileAdapter();
+    const { tweets } = await adapter.fetchProfileTweets('testuser');
+
+    expect(tweets).toHaveLength(1);
+    expect(tweets[0].id).toBe('twitter_profile_testuser_111');
+  });
+
+  it('parses x.com status URLs as well as twitter.com', async () => {
+    const markdown = `
+Tweet about x.com migration
+https://x.com/testuser/status/999999
+`;
+    mockFetchUrl.mockResolvedValue(markdown);
+
+    const adapter = new JinaProfileAdapter();
+    const { tweets } = await adapter.fetchProfileTweets('testuser');
+
+    expect(tweets).toHaveLength(1);
+    expect(tweets[0].id).toBe('twitter_profile_testuser_999999');
+    expect(tweets[0].url).toBe('https://twitter.com/testuser/status/999999');
+  });
+});
+
+// ─── fetchTwitterProfiles ─────────────────────────────────────────────────────
+
+describe('fetchTwitterProfiles', () => {
   afterEach(() => {
-    process.env = OLD_ENV;
     mockFetchUrl.mockClear();
     mockGetSourceConfig.mockClear();
   });
 
-  it('fetches tweets for all configured profiles', async () => {
-    mockFetchUrl.mockResolvedValue(MOCK_SOCIALDATA_RESPONSE);
-
-    const items = await fetchTwitterProfiles();
-
-    // 2 tweets × 2 profiles = 4 items
-    expect(items).toHaveLength(4);
-    expect(mockFetchUrl).toHaveBeenCalledTimes(2);
-  });
-
-  it('deduplicates items with the same id across profiles', async () => {
-    // Both calls return the same tweet id_str
-    const dupeResponse = JSON.stringify({
-      tweets: [
-        {
-          id_str: 'DUPE123',
-          full_text: 'Duplicate tweet text',
-          created_at: '2024-03-14T12:00:00Z',
-          user: { screen_name: 'userA' },
-        },
-      ],
+  describe('with jina adapter', () => {
+    beforeEach(() => {
+      mockGetSourceConfig.mockReturnValue({
+        profiles: ['userA', 'userB'],
+        adapterType: 'jina',
+        resultsPerProfile: 10,
+      });
     });
 
-    // First call: userA  ->  id = twitter_profile_userA_DUPE123
-    // Second call: userB ->  id = twitter_profile_userB_DUPE123  (different id!)
-    // They are NOT actually dupes in this design, but let's test true dupes by
-    // having the same profile appear twice and the same id produced.
-    mockGetSourceConfig.mockReturnValue({
-      profiles: ['userA', 'userA'],
-      adapterType: 'socialdata',
-      resultsPerProfile: 10,
+    it('fetches tweets for all configured profiles', async () => {
+      mockFetchUrl.mockResolvedValue(MOCK_JINA_MARKDOWN);
+
+      const items = await fetchTwitterProfiles();
+
+      // 2 tweets × 2 profiles = 4 items (IDs differ by handle)
+      expect(items).toHaveLength(4);
+      expect(mockFetchUrl).toHaveBeenCalledTimes(2);
     });
 
-    mockFetchUrl.mockResolvedValue(dupeResponse);
+    it('deduplicates items with the same id across profiles', async () => {
+      mockGetSourceConfig.mockReturnValue({
+        profiles: ['userA', 'userA'],
+        adapterType: 'jina',
+        resultsPerProfile: 10,
+      });
 
-    const items = await fetchTwitterProfiles();
+      const singleTweetMarkdown = `
+Duplicate tweet text here to test dedup
+https://twitter.com/userA/status/123456789
+`;
+      mockFetchUrl.mockResolvedValue(singleTweetMarkdown);
 
-    // The same profile called twice would produce the same id twice → deduplicated to 1
-    expect(items).toHaveLength(1);
-    expect(items[0].id).toBe('twitter_profile_userA_DUPE123');
-  });
+      const items = await fetchTwitterProfiles();
 
-  it('field mapping: id format, authors, publishedAt ISO', async () => {
-    mockGetSourceConfig.mockReturnValue({
-      profiles: ['testhandle'],
-      adapterType: 'socialdata',
-      resultsPerProfile: 5,
+      // Same profile called twice → same id twitter_profile_userA_123456789 → deduped to 1
+      expect(items).toHaveLength(1);
+      expect(items[0].id).toBe('twitter_profile_userA_123456789');
     });
-    mockFetchUrl.mockResolvedValue(MOCK_SOCIALDATA_RESPONSE);
 
-    const items = await fetchTwitterProfiles();
+    it('field mapping: id format, authors, source', async () => {
+      mockGetSourceConfig.mockReturnValue({
+        profiles: ['testhandle'],
+        adapterType: 'jina',
+        resultsPerProfile: 5,
+      });
+      mockFetchUrl.mockResolvedValue(MOCK_JINA_MARKDOWN);
 
-    expect(items[0].id).toMatch(/^twitter_profile_testhandle_/);
-    expect(items[0].authors).toEqual(['testhandle']);
-    expect(items[0].publishedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      const items = await fetchTwitterProfiles();
+
+      expect(items[0].id).toMatch(/^twitter_profile_testhandle_/);
+      expect(items[0].authors).toEqual(['testhandle']);
+      expect(items[0].source).toBe('twitter_profiles');
+    });
+
+    it('continues to next profile if one fails', async () => {
+      mockFetchUrl
+        .mockRejectedValueOnce(new Error('Network error'))
+        .mockResolvedValueOnce(MOCK_JINA_MARKDOWN);
+
+      const items = await fetchTwitterProfiles();
+
+      // First profile failed (0 items), second succeeded (2 items)
+      expect(items).toHaveLength(2);
+    });
   });
 
-  it('continues to next profile if one fails', async () => {
-    mockFetchUrl
-      .mockRejectedValueOnce(new Error('Network error'))
-      .mockResolvedValueOnce(MOCK_SOCIALDATA_RESPONSE);
+  describe('with socialdata adapter', () => {
+    const OLD_ENV = process.env;
 
-    const items = await fetchTwitterProfiles();
+    beforeEach(() => {
+      process.env = { ...OLD_ENV, SOCIALDATA_API_KEY: 'test-api-key' };
+      mockGetSourceConfig.mockReturnValue({
+        profiles: ['userA', 'userB'],
+        adapterType: 'socialdata',
+        resultsPerProfile: 10,
+      });
+    });
 
-    // First profile failed (0 items), second succeeded (2 items)
-    expect(items).toHaveLength(2);
+    afterEach(() => {
+      process.env = OLD_ENV;
+    });
+
+    it('fetches tweets for all configured profiles', async () => {
+      mockFetchUrl.mockResolvedValue(MOCK_SOCIALDATA_RESPONSE);
+
+      const items = await fetchTwitterProfiles();
+
+      // 2 tweets × 2 profiles = 4 items
+      expect(items).toHaveLength(4);
+      expect(mockFetchUrl).toHaveBeenCalledTimes(2);
+    });
   });
 });
