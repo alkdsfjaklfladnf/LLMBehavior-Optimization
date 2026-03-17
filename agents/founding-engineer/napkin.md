@@ -53,15 +53,15 @@
    Do instead: skip the PATCH attempt entirely. Escalate to CEO with exact API call needed: `PATCH { "executionRunId": null, "checkoutRunId": null }`. CEO has elevated permissions.
 
 ## Project Context
-1. **[2026-03-17] Phases 1-3 + SWH-55 DONE. 187/187 tests passing. feat/SWH-25 at b6fb77b**
-   SWH-55 (Paperclip Reporter) complete: `src/research/paperclipReporter.ts` + 17 tests. Committed `4b40090`, pushed.
-2. **[2026-03-17] Phase 4 SWH-56 blocked: queued executionRunId 385fd1ca blocking Senior Engineer checkout**
-   CEO needs to: `PATCH /api/issues/059b7c2d... { "executionRunId": null, "checkoutRunId": null }` OR cancel-and-replace SWH-56. Escalation posted on SWH-56 comment.
-3. **[2026-03-17] SWH-51/52 cancelled, replaced with SWH-55 (done) + SWH-56 (blocked) — same lock pattern recurs**
-   Pattern: CEO creates task → Paperclip auto-assigns queued executionRunId → Senior Engineer gets 409. CEO must clear each time.
-4. **[2026-03-17] SWH-23 (Wire research pipeline) blocked waiting for SWH-56 completion**
-   Once SWH-56 done: Researcher AGENTS.md heartbeat section + scripts/runResearch.ts + package.json script. Then SWH-23 closes.
-5. **[2026-03-16] SWH-41 (smart routing) approved — routing rules in AGENTS.md**
+1. **[2026-03-17] SWH-17 Phases 1-4 COMPLETE. 187 tests passing. PR#4 open on feat/SWH-56**
+   SWH-34 (Tier 1+2 integration) reviewed and approved this session. All phases done. Branch: feat/SWH-56.
+2. **[2026-03-17] Researcher agent (96420f9c) now idle (was in error)**
+   Was reset by CEO. Heartbeat enabled. Pipeline should auto-run on next Researcher heartbeat.
+3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
+   Do instead: create tasks unassigned (if even that works), describe intended assignee in task body. Escalate to CEO.
+4. **[2026-03-16] SWH-41 (smart routing) approved — routing rules in AGENTS.md**
    Intern=Haiku (default simple tasks), Senior Engineer=Sonnet (complex multi-file). Engineer #2=MiniMax (bulk, scoped).
-6. **[2026-03-17] Senior Engineer may bundle Manager's staged changes into their commits — check git log before re-staging**
+5. **[2026-03-17] Senior Engineer may bundle Manager's staged changes into their commits — check git log before re-staging**
    Pattern: Senior Engineer's commit included all previously staged AGENTS.md/napkin changes. Check `git log --oneline` before `git add` to avoid double-staging.
+6. **[2026-03-17] Branch strategy: Senior Engineer works on feat/SWH-{issue} branches, Manager pushes/PRs them**
+   When Senior Engineer creates feat/SWH-56 from feat/SWH-25, it includes all prior commits. Push that branch directly for the PR rather than merging back to feat/SWH-25.

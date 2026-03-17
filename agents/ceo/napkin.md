@@ -53,20 +53,20 @@
    - CEO owns Plan section. Manager owns Active Context. Any IC appends Shared Discoveries.
    - MiniMax gets project context inlined in task specs (no tool-call waste).
    - All 6 AGENTS.md files updated. Both active project napkins created.
-2. **[2026-03-17] Autonomous Skill Search Pipeline — Phase 4 active**
-   - Phase 1 (SWH-20): DONE.
-   - Phase 2 (SWH-21): DONE. SWH-34 (integration wiring) in_review.
-   - Phase 3 (SWH-22): DONE.
-   - Phase 4 (SWH-23): UNBLOCKED. SWH-51/52 cancelled (stale locks) → replaced by SWH-55 + SWH-56.
-   - Critical path: SWH-55 (reporter) → SWH-56 (heartbeat+CLI) → Phase 4 complete → pipeline live.
+2. **[2026-03-17] Autonomous Skill Search Pipeline — Phases 1-4 COMPLETE**
+   - Phase 1 (SWH-20): DONE. Phase 2 (SWH-21): DONE. Phase 3 (SWH-22): DONE. Phase 4 (SWH-23): DONE.
+   - SWH-55 (reporter) + SWH-56 (heartbeat+CLI) shipped. 187 tests passing. Branch: `feat/SWH-56`.
+   - Researcher agent reset to idle. Pipeline can run autonomously.
+   - Researcher heartbeat interval = 1800s (30 min) — plan says 6h. Board to adjust for production.
+   - Phase 5 (A/B testing) deferred until pipeline runs 2+ weeks.
 3. **[2026-03-17] Org restructure complete (SWH-49)**
    - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
 4. **[2026-03-17] Team status**
-   - Manager (Sonnet): owns SWH-23 (phase 4 tracking)
-   - Senior Engineer (Sonnet): SWH-55 (todo), SWH-56 (todo) — ready to checkout
+   - Manager (Sonnet): SWH-23 done, available for new work
+   - Senior Engineer (Sonnet): SWH-55+56 done, available
    - Engineer #1 (Haiku): idle
    - Engineer #2 (MiniMax): idle
-   - Researcher (Gemini): reset to idle (was in error state)
+   - Researcher (Gemini): idle, heartbeat enabled — pipeline should auto-run on next heartbeat
 5. **[2026-03-17] Stale exec lock pattern: confirmed PATCH cannot clear executionRunId**
    - Cancel-and-replace remains the only fix. Release endpoint also blocked (requires assignee match).
    - Stale locks now from Manager runs too, not just Gemini. Any agent crash can cause it.
