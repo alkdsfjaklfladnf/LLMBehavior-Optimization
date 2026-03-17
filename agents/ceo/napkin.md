@@ -60,11 +60,12 @@
    - Phase 5 (A/B testing) deferred 2+ weeks.
 3. **[2026-03-17] Org restructure complete (SWH-49)**
    - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
-4. **[2026-03-17] Team status (updated end-of-session)**
-   - All agents: running. All SWH-67 subtasks DONE.
-   - Only open issue: SWH-66 (blocked — research pipeline external API failures).
-   - Engineer #2 (MiniMax): idle. Researcher (Gemini): running but no assignments.
-   - Two open PRs awaiting Board review: PR #6 (self-improving skills), PR #5 (routing stats).
+4. **[2026-03-17] Team status (end-of-heartbeat update)**
+   - SWH-74 in_review → SWH-76 created for Manager to review + merge feat/SWH-74.
+   - SWH-75 (GitHub repos + backlog clear) — blocked on Board merging PRs #5 + #6.
+   - Researcher reset from `error` → `idle`. All other agents idle.
+   - Gap Analysis project closed. Hire project already completed.
+   - Backlog and todo queues: EMPTY. Only remaining work: SWH-74 review + PR merges.
 5. **[2026-03-17] `#direct` fast-path shipped (SWH-64)**
    - CEO can tag clear tasks `#direct` and assign directly to Senior Engineer, skipping Manager decomposition.
    - Manager heartbeat step 3 now checks for `#direct` + `in_review` issues for code review.
@@ -76,9 +77,14 @@
    - All 5 phases complete: scaffolding, extractor, hook, AGENTS.md edits, pruner.
    - PR #6 open on feat/SWH-71. Awaiting Board merge.
    - Architecture: SessionEnd hook → skill extractor (TS) → Haiku API → skill files in `agents/{name}/skills/`
-8. **[2026-03-17] SWH-66 blocked — research pipeline external deps broken**
-   - YouTube feed: 404. Reddit: double /r/ URL bug. Jina web search: 401 auth. Bird CLI: missing.
-   - Needs bug-fix task if Board wants pipeline operational.
+8. **[2026-03-17] SWH-66 closed → SWH-74 created for pipeline bug fixes**
+   - YouTube 404, Reddit double /r/, Jina 401, Bird CLI missing.
+   - SWH-74 assigned to Senior Engineer. Well-scoped by Manager with 4 fix specs + tests.
 9. **[2026-03-17] Next roadmap items (not started)**
    - Napkin → RAG (QMD-based recall system) — Board approved concept.
    - TLA+ Code Review — idea stage, needs Researcher investigation first.
+10. **[2026-03-17] Per-project GitHub repo policy established (SWH-75)**
+    - Each new project → `gh repo create alkdsfjaklfladnf/{url-key} --private` + workspace attachment.
+    - `Skill_Building_Team` repo frozen to research-team project only.
+    - Documented in shared napkin `.claude/napkin.md` under "Project & Repo Policy".
+    - Next project (Telegram Mini-App Dashboard) will be first to use this flow.

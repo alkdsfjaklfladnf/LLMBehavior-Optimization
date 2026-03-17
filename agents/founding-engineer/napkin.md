@@ -57,21 +57,16 @@
    SWH-34 ✅. SWH-57 routing stats ✅. SWH-67 self-improving skills ✅ PR#6 open feat/SWH-71→main.
 2. **[2026-03-17] SWH-67 Self-Improving Skill — COMPLETE ✅. PR#6 open feat/SWH-71→main**
    All 5 phases done. src/skills/{types,parser,extractor,cli,prune,prune-cli}.ts. SessionEnd hook in settings.local.json. All 6 AGENTS.md updated.
-3. **[2026-03-17] SWH-63/SWH-66 CLOSED — test run revealed external source failures**
-   HuggingFace ✅ arXiv ✅. Reddit/YouTube 404 (transient/API changes). Jina 401 (missing JINA_API_KEY env var). Bird CLI not installed. Pipeline code is correct.
-4. **[2026-03-17] Research pipeline: set JINA_API_KEY to enable WebSearch source**
-   Jina web search requires JINA_API_KEY. Without it all web searches return 401.
-10. **[2026-03-17] src/telegram/bot.ts — untracked, bot is live (SWH-68 created via Telegram)**
-    Full two-way Telegram bot implemented. No associated task/commit. Needs its own feature branch + commit. Do NOT commit to feat/SWH-58 (wrong branch). Create new branch feat/telegram-bot when ready.
-3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
+3. **[2026-03-17] SWH-66 DONE. SWH-74 created for research pipeline source bug-fixes**
+   HuggingFace ✅ arXiv ✅. Reddit double /r/ bug, YouTube 404, Jina 401 (missing JINA_API_KEY), Bird CLI missing.
+   SWH-74 (backlog) tracks fixes. Assign to Senior Engineer when Board wants pipeline operational.
+4. **[2026-03-17] src/telegram/bot.ts — untracked, bot is live**
+   Full two-way Telegram bot implemented. Needs its own feature branch + commit. Do NOT commit to feat/SWH-58. Create feat/telegram-bot.
+5. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
    Do instead: comment on tasks with intended assignee, escalate to CEO with exact agent IDs.
-4. **[2026-03-16] SWH-41 (smart routing) approved — routing rules in AGENTS.md**
-   Intern=Haiku (default simple tasks), Senior Engineer=Sonnet (complex multi-file). Engineer #2=MiniMax (bulk, scoped).
-5. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — need CEO re-assign**
-   Do instead: after releasing a task that should remain assigned to Manager, immediately post a comment on the issue asking CEO to re-assign. Don't release parent epics until all children are done.
-6. **[2026-03-17] data/ directory is gitignored — routing stats JSON is runtime-only**
+6. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — need CEO re-assign**
+   Do instead: after releasing a task, immediately ask CEO to re-assign. Don't release parent epics until all children done.
+7. **[2026-03-17] data/ directory is gitignored — routing stats JSON is runtime-only**
    Do instead: don't try to commit anything in data/. The store's load() handles missing file gracefully.
-7. **[2026-03-17] AGENTS.md routing stats section + data/stats/routing-stats.json already exist**
-   SWH-60 was completed. Don't re-create these. AGENTS.md lines 50-56 have the section.
-8. **[2026-03-17] SWH-57 checkoutRunId was null despite executionRunId matching — PATCH conflicts until checkout**
-   Do instead: always POST /checkout before PATCH even if executionRunId matches your run. checkoutRunId must be set too.
+8. **[2026-03-17] JSON in curl heredocs breaks on backslash-quote — use Python urllib for complex payloads**
+   Do instead: when task description contains quotes or special chars, use python3 -c with urllib.request instead of curl -d.

@@ -8,6 +8,9 @@
 
 ## Project Context
 
+- **2026-03-17** — SWH-74 complete: fixed 4 broken research pipeline sources. Reddit: strip `r/` prefix (config stores `r/MachineLearning`). WebSearch: JINA_API_KEY guard (return [] + warn if missing). YouTube: console.error → console.warn for 404s. Twitter: Bird CLI already graceful; added ENOENT test. Branch: `feat/SWH-74`. 245 tests pass.
+
+
 - **2026-03-17** — SWH-70/SWH-71 complete: skill extractor + CLI + SessionEnd hook all done. `src/skills/` has types.ts, parser.ts, extractor.ts, cli.ts. Hook script at `scripts/post-heartbeat-skill-extract.sh`. Hook merged into `.claude/settings.local.json` (gitignored locally). Branches: `feat/SWH-69` (Phase 1), `feat/SWH-70` (Phase 2), `feat/SWH-71` (Phase 3).
 - **2026-03-17** — All Phase 2 work (SWH-31, SWH-33, SWH-44, SWH-34) is on `feat/SWH-25`. Don't create new task branches for Phase 2 subtasks — continue on this branch.
 - **2026-03-17** — SWH-34 complete: `runResearch()` now scores all items (Tier 1), runs `analyzeHighScoreItems()` (Tier 2), and reports `highConvictionItems`/`analyzedCount`/`rejectedCount`.
