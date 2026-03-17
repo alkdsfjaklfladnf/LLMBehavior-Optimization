@@ -39,7 +39,7 @@ SWH-80+81 parallel (Senior Engineer) → SWH-82 (Engineer #1) → SWH-83 (Engine
 ## Active Context (Manager-owned)
 
 - SWH-79 in_progress — all subtasks assigned, Manager tracks
-- SWH-80+81 assigned to Senior Engineer, should start on next heartbeat
+- SWH-80+81 both DONE by Senior Engineer. SWH-81: `src/research/tweetScorer.ts` — two-tier scorer, branch `feat/SWH-81`, 25 tests, in_review.
 - SWH-82+83 assigned to Engineer #1, blocked until dependencies met
 - SWH-78 closed — research done
 - Board action needed: set `SOCIALDATA_API_KEY` env var in agent adapter configs

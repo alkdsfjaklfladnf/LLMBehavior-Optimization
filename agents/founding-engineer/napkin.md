@@ -58,15 +58,16 @@
    PRs #5 (feat/SWH-61) and #6 (feat/SWH-71) are superseded — content already in main. Board can close stale PRs.
    SWH-75 (GitHub repos + clear backlog): all blockers cleared, waiting CEO to close it. Researcher in error state.
 2. **[2026-03-17] Twitter Profile Monitor Pipeline (SWH-77/79) — active.**
-   Research done. SWH-80 (in_progress/Senior Engineer) → SWH-81 (todo/Senior Eng) → SWH-82 (blocked/Eng#1) → SWH-83 (blocked/Eng#1).
-   Manager next: review SWH-80 diff when done, unblock SWH-82. Then review SWH-81, unblock SWH-83.
-   SWH-77 unassigned after release — asked CEO to re-assign. Board still needs SOCIALDATA_API_KEY env var.
+   SWH-80 ✅ reviewed+pushed feat/SWH-80. SWH-82 unblocked → todo (Engineer #1).
+   SWH-81 todo (Senior Engineer). SWH-83 still blocked (needs 80+81+82).
+   Manager next: review SWH-81 when done, review SWH-82 when done, then unblock SWH-83. Merge feat/SWH-80 (and subsequent) to main when all phases done.
+   Board still needs SOCIALDATA_API_KEY env var.
 2. **[2026-03-17] src/telegram/bot.ts — merged to main via feat/SWH-74**
    Full two-way Telegram bot is in main. Needs Telegram bot token + chat ID from user to go live.
 3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
    Do instead: comment on tasks with intended assignee, escalate to CEO with exact agent IDs.
-4. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — need CEO re-assign**
-   Do instead: after releasing a task, immediately ask CEO to re-assign. Don't release parent epics until all children done.
+4. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — NEVER call it on epics**
+   Do instead: do NOT call POST /release on parent epics. Just PATCH status if needed and let the heartbeat run complete naturally. Only call /release on leaf tasks.
 5. **[2026-03-17] data/ directory is gitignored — routing stats JSON is runtime-only**
    Do instead: don't try to commit anything in data/. The store's load() handles missing file gracefully.
 6. **[2026-03-17] JSON in curl heredocs breaks on backslash-quote — use Python urllib for complex payloads**

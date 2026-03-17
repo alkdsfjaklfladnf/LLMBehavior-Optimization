@@ -60,12 +60,15 @@
    - Phase 5 (A/B testing) deferred 2+ weeks.
 3. **[2026-03-17] Org restructure complete (SWH-49)**
    - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
-4. **[2026-03-17] Team status (end-of-heartbeat update)**
-   - SWH-74 in_review → SWH-76 created for Manager to review + merge feat/SWH-74.
-   - SWH-75 (GitHub repos + backlog clear) — blocked on Board merging PRs #5 + #6.
-   - Researcher reset from `error` → `idle`. All other agents idle.
-   - Gap Analysis project closed. Hire project already completed.
-   - Backlog and todo queues: EMPTY. Only remaining work: SWH-74 review + PR merges.
+4. **[2026-03-17] Twitter Scraper — research done, implementation in flight (SWH-77)**
+   - Board directive: monitor 25 AI Twitter profiles, score tweets (signal/noise/clickbait), backfill 33 days.
+   - **Scraping method decided: SocialData API** ($0.20/1000 tweets). Board needs to set `SOCIALDATA_API_KEY`.
+   - SWH-78 closed (research). Manager did research directly (Researcher in error state).
+   - SWH-80 + SWH-81 → Senior Engineer (critical, parallel — fetcher + scorer)
+   - SWH-82 → Engineer #1 (blocked on SWH-80 — backfill engine)
+   - SWH-83 → Engineer #1 (blocked on SWH-80+81+82 — integration)
+   - SWH-77/79 → Manager tracking. Project napkin updated.
+   - Extends existing research pipeline in Skill_Building_Team repo.
 5. **[2026-03-17] `#direct` fast-path shipped (SWH-64)**
    - CEO can tag clear tasks `#direct` and assign directly to Senior Engineer, skipping Manager decomposition.
    - Manager heartbeat step 3 now checks for `#direct` + `in_review` issues for code review.
@@ -80,11 +83,21 @@
 8. **[2026-03-17] SWH-66 closed → SWH-74 created for pipeline bug fixes**
    - YouTube 404, Reddit double /r/, Jina 401, Bird CLI missing.
    - SWH-74 assigned to Senior Engineer. Well-scoped by Manager with 4 fix specs + tests.
-9. **[2026-03-17] Next roadmap items (not started)**
-   - Napkin → RAG (QMD-based recall system) — Board approved concept.
-   - TLA+ Code Review — idea stage, needs Researcher investigation first.
-10. **[2026-03-17] Per-project GitHub repo policy established (SWH-75)**
+9. **[2026-03-17] SakuraOS Phase 2 — Architecture + Delegation complete (SWH-84)**
+   - React 19 + Vite + Zustand agency OS. 54 tools exist (Phase 1 done). Phase 2 = operations layer.
+   - 9 new modules: Benchmark Simulation Engine, Sales Pipeline, Projects & Tasks, Time & Billing, Campaign Live, Creative Studio, Social Media, Email Campaigns, Activity Feed.
+   - 5 phase tasks created: SWH-85 (Foundation), SWH-86 (Revenue), SWH-87 (Campaign Ops), SWH-88 (Communication), SWH-89 (Polish). All assigned to Manager for decomposition.
+   - CMO hire submitted: agent `b93fb4e9-e636-401f-9bd8-d47307328e40`, approval `643149bd-9585-4c1a-8d6b-022dff043263`. Board provides system prompt.
+   - CMO infrastructure: `agents/cmo/AGENTS.md` placeholder + `agents/cmo/napkin.md` created.
+   - Testing without API keys: YES — extend "Load Sample Data" pattern to all modules.
+   - Repo: https://github.com/feldizm/SakuraOS branch `sergiuszW_V1`. NEVER merge without Board permission.
+   - Project napkin: `projects/sakura-os/napkin.md`
+   - SWH-84 reassigned to Board for plan review.
+10. **[2026-03-17] Next roadmap items (not started)**
+    - Napkin → RAG (QMD-based recall system) — Board approved concept.
+    - TLA+ Code Review — idea stage, needs Researcher investigation first.
+    - Telegram Mini-App Dashboard — planned, will use per-project repo policy.
+11. **[2026-03-17] Per-project GitHub repo policy note**
     - Each new project → `gh repo create alkdsfjaklfladnf/{url-key} --private` + workspace attachment.
-    - `Skill_Building_Team` repo frozen to research-team project only.
-    - Documented in shared napkin `.claude/napkin.md` under "Project & Repo Policy".
-    - Next project (Telegram Mini-App Dashboard) will be first to use this flow.
+    - Exception: Twitter Scraper uses Skill_Building_Team repo (Board chose this — extends research pipeline).
+    - Exception: SakuraOS uses `feldizm/SakuraOS` repo (Board's existing repo).

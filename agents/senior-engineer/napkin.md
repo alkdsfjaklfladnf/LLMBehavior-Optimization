@@ -8,6 +8,10 @@
 
 ## Project Context
 
+- **2026-03-17** — SWH-81 complete: Phase 3 Tweet Scorer. `src/research/tweetScorer.ts` — two-tier pipeline: Tier 1 (Haiku, batch 50) classifies signal/noise/clickbait; Tier 2 (Sonnet) deep-analyzes signal items via DeepAnalysis interface, sets relevanceScore=conviction. 25 tests. Branch: `feat/SWH-81`.
+
+- **2026-03-17** — SWH-80 complete: Phase 2 Twitter Profile Fetcher. `SocialDataAdapter` class + `fetchTwitterProfiles()` in `src/research/sources/twitterProfiles.ts`. Extended `SourceConfig` with `twitter_profiles` and `ResearchItem.source` with `"twitter_profiles"`. 11 new tests. Branch: `feat/SWH-80`. 256 tests pass.
+- **2026-03-17** — SWH-81 (Phase 3: Tweet Scorer) locked to different run ID (b3c16c27). Checkout returned conflict. Will be handled in next heartbeat.
 - **2026-03-17** — SWH-74 complete: fixed 4 broken research pipeline sources. Reddit: strip `r/` prefix (config stores `r/MachineLearning`). WebSearch: JINA_API_KEY guard (return [] + warn if missing). YouTube: console.error → console.warn for 404s. Twitter: Bird CLI already graceful; added ENOENT test. Branch: `feat/SWH-74`. 245 tests pass.
 
 
