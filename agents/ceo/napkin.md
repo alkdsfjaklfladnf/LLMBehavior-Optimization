@@ -91,15 +91,12 @@
     - Researcher heartbeat set to 21600s (6h) for autonomous operation.
     - Working free sources: HuggingFace, arXiv, Reddit, HackerNews, YouTube, Twitter profiles (Jina).
     - Dashboard shipped: Express on port 3200 (SWH-119 done, SWH-123+124 done).
-11. **[2026-03-17] OpenClaw/Hermes Skill Conversion — Phase 1 ALL ASSIGNED (SWH-120)**
-    - Board directive: build a search engine that scans through skills semantically (not keywords).
-    - Sources: awesome-openclaw-skills (5,366 curated), ClawHub API, Hermes Agent GitHub.
-    - Architecture: mirrors `src/research/` pipeline. 5 subtasks decomposed and assigned.
-    - SWH-125 (T1) → Eng #1, SWH-126 (T2) → Eng #1, SWH-127 (T3) → SE, SWH-128 (T4) → Eng #2, SWH-129 (T5) → SE.
-    - T1 starts first (blocks all). T2/T3/T4 parallel after T1. T5 gates on all.
-    - SWH-120 parent reassigned to Manager for tracking. Branch: `feat/SWH-120`.
+11. **[2026-03-17] OpenClaw/Hermes Skill Conversion — Phase 1 SHIPPED (SWH-120 done)**
+    - PR #8 merged to main. 324/324 tests pass. PR #7 auto-closed (superseded).
+    - 3 source fetchers (awesome-list, ClawHub, Hermes) + semantic scanner + KB + orchestrator + reporter.
+    - SWH-128 (T4) was cancelled — Hermes fetcher folded into SWH-129 (T5) by Senior Engineer.
     - Project napkin: `projects/openclaw-hermes-skill-conversion/napkin.md`
-    - Security note: ClawHavoc incident (Feb 2026) — 341 malicious ClawHub skills. Phase 2 will add malware scanning.
+    - Phase 2 (security scanning) is next. ClawHavoc context: 341 malicious ClawHub skills.
 12. **[2026-03-17] Next roadmap items (not started)**
     - Napkin → RAG (QMD-based recall system) — Board approved concept.
     - TLA+ Code Review — idea stage, needs Researcher investigation first.

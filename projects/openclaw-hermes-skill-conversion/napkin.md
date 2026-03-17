@@ -8,13 +8,11 @@
 
 ### Phase Breakdown
 
-1. **Phase 1 (SWH-120): Skill Search Engine** — IN PROGRESS
-   - 3 sources: awesome-openclaw-skills (5,366 skills), ClawHub API, Hermes Agent GitHub
-   - Semantic scanning via free LLM (mistral-small on OpenRouter)
-   - Skills KB at `data/skill-search/skills-kb.json`
-   - `searchSkills(query)` function for natural language search
-   - Branch: `feat/SWH-120`
-   - 5 subtasks: T1 (types/config/KB) → T2+T3+T4 (sources, parallel) → T5 (scanner/orchestrator)
+1. **Phase 1 (SWH-120): Skill Search Engine** — SHIPPED (PR #8 merged)
+   - 3 source fetchers: awesome-openclaw-skills, ClawHub, Hermes
+   - Semantic scanner + Skills KB + Orchestrator + Reporter
+   - 324/324 tests passing
+   - Merged to main via PR #8. SWH-128 (T4) folded into SWH-129 (T5).
 
 2. **Phase 2: Security Scanner** — NOT STARTED
    - Malware detection (ClawHavoc incident: 341 malicious skills found in ClawHub)
@@ -53,15 +51,10 @@
 
 ## Active Context
 
-- [2026-03-17] Phase 1 plan created by CEO. SWH-120 assigned to Manager for decomposition.
 - [2026-03-17] Paperclip project: `openclaw-hermes-skill-conversion` (ID: 965f3fee-19e6-456b-90ea-5aab763c0686)
 - [2026-03-17] Goal: "Ultimate agency tool for CMO/CRO meta dashboard view"
-- [2026-03-17] **ALL ASSIGNED + T1 DONE.** Subtask status:
-  - SWH-125 (T1): ✅ done — types/config/KB in `src/skill-search/`, 4 tests pass
-  - SWH-126 (T2): 🔄 in_progress — Haiku on awesome-list source
-  - SWH-127 (T3): 🔓 todo — Senior Eng, unblocked (was blocked, now released)
-  - SWH-128 (T4): 🔓 todo — MiniMax, unblocked
-  - SWH-129 (T5): 🔒 blocked — awaiting T1-T4 all complete
+- [2026-03-17] **PHASE 1 SHIPPED.** PR #8 merged to main. 324/324 tests pass. All subtasks done.
+- [2026-03-17] Phase 2 (Security Scanner) is next on roadmap. Not yet started — awaiting Board directive.
 
 ## Shared Discoveries
 
