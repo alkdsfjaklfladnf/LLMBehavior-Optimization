@@ -11,6 +11,7 @@
 - **2026-03-17** — All Phase 2 work (SWH-31, SWH-33, SWH-44, SWH-34) is on `feat/SWH-25`. Don't create new task branches for Phase 2 subtasks — continue on this branch.
 - **2026-03-17** — SWH-34 complete: `runResearch()` now scores all items (Tier 1), runs `analyzeHighScoreItems()` (Tier 2), and reports `highConvictionItems`/`analyzedCount`/`rejectedCount`.
 - **2026-03-17** — SWH-56 complete: Researcher AGENTS.md has `<heartbeat_research_pipeline>` section; `scripts/runResearch.ts` + `npm run research` added. All on `feat/SWH-56`.
+- **2026-03-17** — SWH-58/SWH-62 complete: `src/routing/` module done (types, classifier, store, collector). 24 new tests green. Branch `feat/SWH-58`. SWH-62 was a replacement task that was immediately cancelled — work was already committed in SWH-58. Critical path: SWH-58 → SWH-59 (now unblocked). See project napkin `gap-analysis-fillout` for full spec.
 - `deepAnalysis.test.ts`, `config.test.ts`, some `sources.test.ts` and `twitter.test.ts` tests are pre-existing failures — not caused by SWH-34 work.
 
 ## Decisions Made
@@ -29,4 +30,5 @@
 
 - **2026-03-17** — Don't verify `deepAnalysis.test.ts` failures are your fault before checking git stash. The mock for `@anthropic-ai/sdk` lacks `__esModule: true` — pre-existing issue.
 - **2026-03-17** — Checkout returns 409 "Issue checkout conflict" when `executionRunId` is pre-set (even to your own run). When `executionRunId == PAPERCLIP_RUN_ID`, you hold the execution lock — proceed with work and PATCH status directly. Checkout 409 with a DIFFERENT agent's ID = hard stop.
+- **2026-03-17** — Routing classifier: put specific types (infrastructure, decomposition, test, docs) BEFORE generic implementation keywords ("add", "create", "build") — otherwise "add spec" → implementation instead of test. Use word-boundary regex (`\bkeyword\b`) to prevent substring matches like "deploy" → "deployment".
 - **2026-03-17** — PATCH /api/issues/{id} (status + assigneeAgentId) works WITHOUT checkout, even when checkout is blocked. Use it to mark tasks blocked and reassign to Manager for lock clearance.
