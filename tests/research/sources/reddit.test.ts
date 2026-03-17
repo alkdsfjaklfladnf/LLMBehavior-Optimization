@@ -1,9 +1,11 @@
 import { fetchReddit } from "../../../src/research/sources/reddit";
 import * as httpModule from "../../../src/research/http";
 import * as categorizerModule from "../../../src/research/categorizer";
+import * as configModule from "../../../src/research/config";
 
 jest.mock("../../../src/research/http");
 jest.mock("../../../src/research/categorizer");
+jest.mock("../../../src/research/config");
 
 const mockFetchUrl = httpModule.fetchUrl as jest.MockedFunction<
   typeof httpModule.fetchUrl
@@ -17,6 +19,9 @@ const mockExtractTags = categorizerModule.extractTags as jest.MockedFunction<
 const mockFlagForOps = categorizerModule.flagForOps as jest.MockedFunction<
   typeof categorizerModule.flagForOps
 >;
+const mockGetSourceConfig = configModule.getSourceConfig as jest.MockedFunction<
+  typeof configModule.getSourceConfig
+>;
 
 describe("fetchReddit", () => {
   beforeEach(() => {
@@ -24,10 +29,15 @@ describe("fetchReddit", () => {
     mockCategorize.mockClear();
     mockExtractTags.mockClear();
     mockFlagForOps.mockClear();
+    mockGetSourceConfig.mockClear();
 
     mockCategorize.mockReturnValue("new_model");
     mockExtractTags.mockReturnValue(["test-tag"]);
     mockFlagForOps.mockReturnValue(false);
+    mockGetSourceConfig.mockReturnValue({
+      subreddits: ["MachineLearning", "LocalLLaMA"],
+      postsPerSub: 25
+    });
   });
 
   const mockRedditResponse = {
@@ -58,12 +68,11 @@ describe("fetchReddit", () => {
     },
   };
 
-  it("should fetch posts from specified subreddits and return ResearchItems", async () => {
+  it("should fetch posts from configured subreddits and return ResearchItems", async () => {
     mockFetchUrl.mockResolvedValueOnce(JSON.stringify(mockRedditResponse)); // For first subreddit
     mockFetchUrl.mockResolvedValueOnce(JSON.stringify(mockRedditResponse)); // For second subreddit
 
-    const subreddits = ["MachineLearning", "LocalLLaMA"];
-    const result = await fetchReddit(subreddits);
+    const result = await fetchReddit();
 
     expect(mockFetchUrl).toHaveBeenCalledTimes(2);
     expect(mockFetchUrl).toHaveBeenCalledWith(
@@ -103,37 +112,33 @@ describe("fetchReddit", () => {
 
   it("should handle an empty response from Reddit API", async () => {
     mockFetchUrl.mockResolvedValueOnce(JSON.stringify({ data: { children: [] } }));
-    const subreddits = ["EmptySubreddit"];
-    const result = await fetchReddit(subreddits);
+    const result = await fetchReddit();
 
     expect(result).toHaveLength(0);
   });
 
   it("should handle errors during fetching and continue with other subreddits", async () => {
+    mockGetSourceConfig.mockReturnValue({
+      subreddits: ["FailingSubreddit", "SucceedingSubreddit"],
+      postsPerSub: 25
+    });
     mockFetchUrl.mockRejectedValueOnce(new Error("Network error")); // First subreddit fails
     mockFetchUrl.mockResolvedValueOnce(JSON.stringify(mockRedditResponse)); // Second subreddit succeeds
 
-    const subreddits = ["FailingSubreddit", "SucceedingSubreddit"];
-    const result = await fetchReddit(subreddits);
+    const result = await fetchReddit();
 
     expect(mockFetchUrl).toHaveBeenCalledTimes(2);
     expect(result).toHaveLength(2); // Only posts from the succeeding subreddit
     expect(result[0].title).toBe("Test Post 1: AI advancements");
   });
 
-  it("should use default postsPerSub if not provided", async () => {
+  it("should use postsPerSub from config", async () => {
+    mockGetSourceConfig.mockReturnValue({
+      subreddits: ["TestSub"],
+      postsPerSub: 10
+    });
     mockFetchUrl.mockResolvedValueOnce(JSON.stringify(mockRedditResponse));
-    await fetchReddit(["TestSub"]);
-    expect(mockFetchUrl).toHaveBeenCalledWith(
-      "https://www.reddit.com/r/TestSub/hot.json?limit=25",
-      expect.any(Number),
-      expect.any(Object)
-    );
-  });
-
-  it("should use provided postsPerSub", async () => {
-    mockFetchUrl.mockResolvedValueOnce(JSON.stringify(mockRedditResponse));
-    await fetchReddit(["TestSub"], 10);
+    await fetchReddit();
     expect(mockFetchUrl).toHaveBeenCalledWith(
       "https://www.reddit.com/r/TestSub/hot.json?limit=10",
       expect.any(Number),
@@ -141,15 +146,33 @@ describe("fetchReddit", () => {
     );
   });
 
+  it("should use default postsPerSub when not configured", async () => {
+    mockGetSourceConfig.mockReturnValue({
+      subreddits: ["TestSub"],
+      postsPerSub: 25
+    });
+    mockFetchUrl.mockResolvedValueOnce(JSON.stringify(mockRedditResponse));
+    await fetchReddit();
+    expect(mockFetchUrl).toHaveBeenCalledWith(
+      "https://www.reddit.com/r/TestSub/hot.json?limit=25",
+      expect.any(Number),
+      expect.any(Object)
+    );
+  });
+
   it("should generate unique IDs for each research item", async () => {
     mockFetchUrl.mockResolvedValueOnce(JSON.stringify(mockRedditResponse));
-    const result = await fetchReddit(["TestSub"]);
+    const result = await fetchReddit();
     const ids = result.map(item => item.id);
     const uniqueIds = new Set(ids);
     expect(ids.length).toBe(uniqueIds.size);
   });
 
-  it("should use default subreddits when none are provided", async () => {
+  it("should use default subreddits when configured", async () => {
+    mockGetSourceConfig.mockReturnValue({
+      subreddits: ["MachineLearning"],
+      postsPerSub: 1
+    });
     mockFetchUrl.mockResolvedValueOnce(JSON.stringify({
       data: {
         children: [{
@@ -164,7 +187,7 @@ describe("fetchReddit", () => {
         }]
       }
     }));
-    const result = await fetchReddit(undefined, 1);
+    const result = await fetchReddit();
     expect(mockFetchUrl).toHaveBeenCalledWith(
       "https://www.reddit.com/r/MachineLearning/hot.json?limit=1",
       expect.any(Number),

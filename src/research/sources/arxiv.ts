@@ -2,6 +2,7 @@ import { XMLParser } from "fast-xml-parser";
 import { ResearchItem } from "../types";
 import { categorize, extractTags, flagForOps } from "../categorizer";
 import { fetchUrl } from "../http";
+import { getSourceConfig } from "../config";
 
 interface AtomEntry {
   id: string | { "#text": string };
@@ -17,17 +18,25 @@ interface AtomFeed {
   };
 }
 
+interface ArxivConfig {
+  limit: number;
+  categories: string[];
+}
+
 function str(v: string | { "#text": string } | undefined): string {
   if (!v) return "";
   return typeof v === "string" ? v : v["#text"] ?? "";
 }
 
 /**
- * Fetches recent papers from arXiv for cs.AI and cs.LG categories.
- * Uses the arXiv Atom API.
+ * Fetches recent papers from arXiv for configured categories.
+ * Uses the arXiv Atom API with config-driven parameters.
  */
-export async function fetchArxivPapers(limit = 20): Promise<ResearchItem[]> {
-  const query = encodeURIComponent("cat:cs.AI OR cat:cs.LG");
+export async function fetchArxivPapers(): Promise<ResearchItem[]> {
+  const config = getSourceConfig<ArxivConfig>("arxiv");
+  const limit = config.limit;
+  const categories = config.categories.join(" OR cat:");
+  const query = encodeURIComponent(`cat:${categories}`);
   const url = `https://export.arxiv.org/api/query?search_query=${query}&sortBy=submittedDate&sortOrder=descending&max_results=${limit}`;
 
   const xml = await fetchUrl(url);

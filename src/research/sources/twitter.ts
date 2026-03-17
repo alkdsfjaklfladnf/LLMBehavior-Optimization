@@ -2,18 +2,29 @@ import { exec } from "child_process";
 import { ResearchItem } from "../types";
 import { categorize, extractTags, flagForOps } from "../categorizer";
 import { fetchUrl } from "../http";
+import { getSourceConfig, getQueriesForSource } from "../config";
+
+interface TwitterConfig {
+  engine: string;
+  resultsPerQuery: number;
+}
 
 /**
  * Fetches tweets using the Bird CLI or Jina AI as a fallback.
+ * Uses config-driven parameters from config.json.
  */
-export async function fetchTwitter(
-  keywords: string[],
-  limit = 15
-): Promise<ResearchItem[]> {
+export async function fetchTwitter(): Promise<ResearchItem[]> {
+  const config = getSourceConfig<TwitterConfig>("twitter");
+  const limit = config.resultsPerQuery;
+  const keywords = getQueriesForSource("twitter");
+  
+  // If no keywords configured for twitter, use default
+  const searchKeywords = keywords.length > 0 ? keywords : ["AI", "LLM"];
+  
   const now = new Date().toISOString();
   const allTweets: ResearchItem[] = [];
 
-  for (const keyword of keywords) {
+  for (const keyword of searchKeywords) {
     try {
       // First, try to use the bird CLI
       const query = `"${keyword}"`;

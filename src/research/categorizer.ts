@@ -42,6 +42,80 @@ const RULES: CategoryRule[] = [
     ],
   },
   {
+    category: "skill_tool",
+    keywords: [
+      "tool",
+      "function calling",
+      "api integration",
+      "external tool",
+      "agent tool",
+    ],
+  },
+  {
+    category: "prompt_technique",
+    keywords: [
+      "prompt engineering",
+      "chain of thought",
+      "cot",
+      "few-shot",
+      "zero-shot",
+      "rag",
+      "retrieval augmented generation",
+      "prompt optimization",
+    ],
+  },
+  {
+    category: "workflow_automation",
+    keywords: [
+      "workflow",
+      "automation",
+      "pipeline",
+      "orchestrat",
+      "n8n",
+      "zapier",
+      "make.com",
+      "api chain",
+      "scheduled",
+    ],
+  },
+  {
+    category: "cost_optimization",
+    keywords: [
+      "cost",
+      "pricing",
+      "token usage",
+      "cheap",
+      "budget",
+      "cache",
+      "batch",
+    ],
+  },
+  {
+    category: "competitive_intel",
+    keywords: [
+      "competitor",
+      "market",
+      "comparison",
+      "versus",
+      "vs ",
+      "alternative to",
+      "better than",
+    ],
+  },
+  {
+    category: "monetization_opportunity",
+    keywords: [
+      "monetiz",
+      "revenue",
+      "saas",
+      "pricing model",
+      "subscription",
+      "marketplace",
+      "acquisition",
+      "startup",
+    ],
+  },
+  {
     category: "tool_release",
     keywords: [
       "library",
@@ -124,6 +198,51 @@ export function categorize(title: string, summary: string): Category {
   return "other";
 }
 
+/** Scores relevance of an item based on keywords. */
+export function scoreRelevance(title: string, summary: string): number {
+  const text = `${title} ${summary}`.toLowerCase();
+  let score = 0;
+
+  const highWeightKeywords = [
+    "paperclip",
+    "openclaw",
+    "multi-agent",
+    "agent orchestration",
+    "claude code",
+  ];
+  const mediumWeightKeywords = [
+    "gemini",
+    "codex",
+    "prompt engineering",
+    "automation",
+    "coding agent",
+  ];
+  const lowWeightKeywords = ["llm", "ai tool", "api", "workflow", "open source"];
+
+  for (const keyword of highWeightKeywords) {
+    const regex = new RegExp(`\\b${keyword}\\b`, "i"); // "i" for case-insensitive
+    if (regex.test(text)) {
+      score += 15;
+    }
+  }
+
+  for (const keyword of mediumWeightKeywords) {
+    const regex = new RegExp(`\\b${keyword}\\b`, "i");
+    if (regex.test(text)) {
+      score += 10;
+    }
+  }
+
+  for (const keyword of lowWeightKeywords) {
+    const regex = new RegExp(`\\b${keyword}\\b`, "i");
+    if (regex.test(text)) {
+      score += 5;
+    }
+  }
+
+  return Math.min(score, 100);
+}
+
 /**
  * Extract up to 5 relevant tags from text.
  * Tags are meaningful noun phrases found in the title.
@@ -167,5 +286,11 @@ export function flagForOps(title: string, summary: string): boolean {
     "context window",
     "long context",
   ];
-  return opsKeywords.some((kw) => text.includes(kw));
+  const keywordFlag = opsKeywords.some((kw) => text.includes(kw));
+
+  // Additionally flag if relevance score is high
+  const score = scoreRelevance(title, summary);
+  const scoreFlag = score >= 80;
+
+  return keywordFlag || scoreFlag;
 }

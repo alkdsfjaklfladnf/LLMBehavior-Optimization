@@ -1,6 +1,7 @@
 import { ResearchItem } from "../types";
 import { categorize, extractTags, flagForOps } from "../categorizer";
 import { fetchUrl } from "../http";
+import { getSourceConfig } from "../config";
 
 interface RedditPostData {
   title: string;
@@ -21,38 +22,23 @@ interface RedditListing {
   };
 }
 
-const DEFAULT_SUBREDDITS = [
-  "MachineLearning",
-  "LocalLLaMA",
-  "artificial",
-  "ClaudeAI",
-  "singularity",
-  "StableDiffusion",
-  "ChatGPT",
-  "OpenAI",
-  "PromptEngineering",
-  "AutoGPT",
-  "LangChain",
-  "selfhosted",
-  "Futurology",
-  "ArtificialIntelligence",
-  "MLOps",
-];
+interface RedditConfig {
+  subreddits: string[];
+  postsPerSub: number;
+}
 
 /**
  * Fetches posts from specified subreddits on Reddit.
- * @param subreddits An array of subreddit names to fetch from.
- * @param postsPerSub The maximum number of posts to fetch per subreddit (default: 25).
- * @returns A promise that resolves to an array of ResearchItem objects.
+ * Uses config-driven parameters from config.json.
  */
-export async function fetchReddit(
-  subreddits: string[] = DEFAULT_SUBREDDITS,
-  postsPerSub: number = 25
-): Promise<ResearchItem[]> {
+export async function fetchReddit(): Promise<ResearchItem[]> {
+  const config = getSourceConfig<RedditConfig>("reddit");
+  const subreddits = config.subreddits;
+  const postsPerSub = config.postsPerSub;
+  
   const allResearchItems: ResearchItem[] = [];
-  const subredditsToFetch = subreddits ?? DEFAULT_SUBREDDITS;
 
-  for (const subreddit of subredditsToFetch) {
+  for (const subreddit of subreddits) {
     const url = `https://www.reddit.com/r/${subreddit}/hot.json?limit=${postsPerSub}`;
     const headers = {
       "User-Agent": "PaperclipResearchBot/1.0", // Required by Reddit API

@@ -1,6 +1,7 @@
 import { ResearchItem } from "../types";
 import { categorize, extractTags, flagForOps } from "../categorizer";
 import { fetchUrl } from "../http";
+import { getSourceConfig, getQueriesForSource } from "../config";
 
 interface HFPaper {
   id: string;
@@ -11,13 +12,17 @@ interface HFPaper {
   upvotes?: number;
 }
 
+interface HuggingFaceConfig {
+  limit: number;
+}
+
 /**
  * Fetches trending papers from the Hugging Face papers API.
- * Endpoint: https://huggingface.co/api/papers?limit=20
+ * Uses config-driven limit from config.json
  */
-export async function fetchHuggingFacePapers(
-  limit = 20
-): Promise<ResearchItem[]> {
+export async function fetchHuggingFacePapers(): Promise<ResearchItem[]> {
+  const config = getSourceConfig<HuggingFaceConfig>("huggingface");
+  const limit = config.limit;
   const url = `https://huggingface.co/api/papers?limit=${limit}`;
   const raw = await fetchUrl(url);
   const data = JSON.parse(raw) as HFPaper[];
