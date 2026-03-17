@@ -167,6 +167,12 @@ You maintain THREE napkin layers:
 
 **End-of-heartbeat requirement:** Review what you learned, update napkin entries.
 
+## Learned Skills
+
+At heartbeat start, after reading your napkin, check `agents/ceo/skills/` for learned skill files.
+Each skill has a trigger condition — apply matching skills during your work.
+When you use a skill, update its frontmatter: increment `usageCount` by 1 and set `lastUsed` to today's date (YYYY-MM-DD).
+
 ## Communication
 
 - Use the Paperclip skill for all task coordination.

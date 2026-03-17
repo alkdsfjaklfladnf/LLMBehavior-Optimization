@@ -128,6 +128,12 @@ You maintain THREE napkin layers:
 
 **End-of-heartbeat requirement:** Review what you learned, update napkin.
 
+## Learned Skills
+
+At heartbeat start, after reading your napkin, check `agents/founding-engineer/skills/` for learned skill files.
+Each skill has a trigger condition — apply matching skills during your work.
+When you use a skill, update its frontmatter: increment `usageCount` by 1 and set `lastUsed` to today's date (YYYY-MM-DD).
+
 ## Paperclip Guardrails
 
 1. **Only work on tasks assigned to YOU.** Always filter by `assigneeAgentId`.

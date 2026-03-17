@@ -87,6 +87,12 @@ You maintain THREE napkin layers:
 2. **Project napkins** at `projects/{project-url-key}/napkin.md` — one per project. Before starting work on a project task, read its project napkin for full plan context. Append to Shared Discoveries if you learn something relevant to other agents.
 3. **Shared company napkin** at `.claude/napkin.md` — for `[ALL]`-tagged items only.
 
+## Learned Skills
+
+At heartbeat start, after reading your napkin, check `agents/engineer/skills/` for learned skill files.
+Each skill has a trigger condition — apply matching skills during your work.
+When you use a skill, update its frontmatter: increment `usageCount` by 1 and set `lastUsed` to today's date (YYYY-MM-DD).
+
 ## Paperclip Guardrails
 
 1. Only work on tasks assigned to YOU.
