@@ -35,18 +35,25 @@ app.get('/api/reports', (req: Request, res: Response) => {
       .map(filename => {
         try {
           const content = JSON.parse(fs.readFileSync(path.join(REPORTS_DIR, filename), 'utf8'));
+          const report = content.report || content;
           return {
             filename,
             reportType: content.reportType || 'unknown',
-            generatedAt: content.generatedAt || null,
-            summary: content.summary || { newItems: 0, totalInKb: 0, highConviction: 0 }
+            generatedAt: report.generatedAt || null,
+            summary: {
+              newItems: report.newItemsThisRun || 0,
+              totalInKb: report.totalItemsInKb || 0,
+              highConviction: (report.highConvictionItems || []).length,
+              topItems: (report.topItems || []).length,
+              flagged: (report.flaggedForOps || []).length,
+            }
           };
         } catch {
           return {
             filename,
             reportType: 'error',
             generatedAt: null,
-            summary: { newItems: 0, totalInKb: 0, highConviction: 0 }
+            summary: { newItems: 0, totalInKb: 0, highConviction: 0, topItems: 0, flagged: 0 }
           };
         }
       });
@@ -135,11 +142,11 @@ let watcher: fs.FSWatcher | null = null;
 function startWatcher() {
   try {
     watcher = fs.watch(REPORTS_DIR, (eventType, filename) => {
-      if (eventType === 'change' && filename && filename.endsWith('.json')) {
-        // Send event to all connected SSE clients
+      if (filename && filename.endsWith('.json')) {
+        // Send named SSE event so client's addEventListener('new_report') fires
         const event = { type: 'new_report', filename };
         sseClients.forEach(client => {
-          client.write(`data: ${JSON.stringify(event)}\n\n`);
+          client.write(`event: new_report\ndata: ${JSON.stringify(event)}\n\n`);
         });
       }
     });

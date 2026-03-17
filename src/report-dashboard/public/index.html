@@ -460,9 +460,9 @@ body {
       reports = Array.isArray(data) ? data : (data.reports || []);
       populateReportSelector();
       if (reports.length > 0) {
-        const latestId = reports[reports.length - 1].id || reports[reports.length - 1]._id;
-        reportSelector.value = latestId;
-        await fetchAndRender(latestId);
+        const latest = reports[0].filename;
+        reportSelector.value = latest;
+        await fetchAndRender(latest);
       } else {
         showEmpty();
       }
@@ -516,9 +516,8 @@ body {
     }
     reports.forEach(function(r) {
       const opt = document.createElement('option');
-      const id = r.id || r._id || '';
-      const label = r.report?.generatedAt ? new Date(r.report.generatedAt).toLocaleString() : id;
-      opt.value = id;
+      opt.value = r.filename;
+      const label = r.generatedAt ? new Date(r.generatedAt).toLocaleString() : r.filename;
       opt.textContent = label;
       reportSelector.appendChild(opt);
     });
