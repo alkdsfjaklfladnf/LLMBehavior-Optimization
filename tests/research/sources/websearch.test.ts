@@ -37,10 +37,12 @@ describe("generateSearchQueries", () => {
 
 describe("fetchWebSearch", () => {
   beforeEach(() => {
+    process.env.JINA_API_KEY = "test-jina-key";
     mockFetchUrl.mockResolvedValue(JINA_SEARCH_OUTPUT);
   });
 
   afterEach(() => {
+    delete process.env.JINA_API_KEY;
     mockFetchUrl.mockClear();
   });
 
@@ -97,6 +99,16 @@ Content: This is a result about something else.
     mockFetchUrl.mockResolvedValue(JINA_OUTPUT_NO_KEYWORD);
     const items = await fetchWebSearch(["AI"], 5);
     expect(items).toHaveLength(0);
+  });
+
+  it("should skip and warn if JINA_API_KEY is not set", async () => {
+    delete process.env.JINA_API_KEY;
+    const warnSpy = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const items = await fetchWebSearch(["AI"], 5);
+    expect(items).toHaveLength(0);
+    expect(mockFetchUrl).not.toHaveBeenCalled();
+    expect(warnSpy).toHaveBeenCalledWith("JINA_API_KEY not set, skipping web search");
+    warnSpy.mockRestore();
   });
 
   it("should deduplicate results by URL", async () => {
