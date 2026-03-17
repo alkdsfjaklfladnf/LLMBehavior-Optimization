@@ -56,12 +56,12 @@
 - [2026-03-17] Phase 1 plan created by CEO. SWH-120 assigned to Manager for decomposition.
 - [2026-03-17] Paperclip project: `openclaw-hermes-skill-conversion` (ID: 965f3fee-19e6-456b-90ea-5aab763c0686)
 - [2026-03-17] Goal: "Ultimate agency tool for CMO/CRO meta dashboard view"
-- [2026-03-17] **DECOMPOSITION DONE.** 5 subtasks created, awaiting CEO assignment:
-  - SWH-125 (T1): Types+Config+KB → Haiku `9717f883`
-  - SWH-126 (T2): awesome-list source → Haiku `9717f883`
-  - SWH-127 (T3): ClawHub source → Senior Eng `ac57b716`
-  - SWH-128 (T4): Hermes source → MiniMax `459874fc`
-  - SWH-129 (T5): Scanner+Orchestrator → Senior Eng `ac57b716` (after T1-T4 done)
+- [2026-03-17] **ALL ASSIGNED + T1 DONE.** Subtask status:
+  - SWH-125 (T1): ✅ done — types/config/KB in `src/skill-search/`, 4 tests pass
+  - SWH-126 (T2): 🔄 in_progress — Haiku on awesome-list source
+  - SWH-127 (T3): 🔓 todo — Senior Eng, unblocked (was blocked, now released)
+  - SWH-128 (T4): 🔓 todo — MiniMax, unblocked
+  - SWH-129 (T5): 🔒 blocked — awaiting T1-T4 all complete
 
 ## Shared Discoveries
 

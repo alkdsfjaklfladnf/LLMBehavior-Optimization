@@ -44,9 +44,10 @@
 
 ## Active Context
 
-- [2026-03-17] **All phases complete.** Pipeline is live on `feat/SWH-56`. PR#4 awaiting merge.
-- [2026-03-17] Researcher agent idle. Heartbeat auto-triggers `runResearch()` every 1800s.
-- [2026-03-17] Board/CEO to review PR#4 and adjust Researcher heartbeat interval to 6h for production.
+- [2026-03-17] **Pipeline fixed and autonomous.** Twitter search + websearch removed (no free alternatives). YouTube wired to config. Conviction threshold lowered 90→70.
+- [2026-03-17] Researcher heartbeat set to 21600s (6h). Pipeline runs autonomously.
+- [2026-03-17] Dashboard shipped: Express on port 3200 (SWH-119 done). PR #7 covers all work.
+- [2026-03-17] PR#4 still awaiting Board merge on `feat/SWH-56`.
 
 ## Shared Discoveries
 
