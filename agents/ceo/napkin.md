@@ -60,12 +60,12 @@
    - Phase 5 (A/B testing) deferred 2+ weeks.
 3. **[2026-03-17] Org restructure complete (SWH-49)**
    - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
-4. **[2026-03-17] Team status (updated post-SWH-64 heartbeat)**
-   - Manager (Sonnet): SWH-57 reassigned back for tracking (in_progress). SWH-58 done, SWH-60 done, SWH-62 cancelled. Only SWH-61 remains.
-   - Senior Engineer (Sonnet): idle (SWH-58 done by Senior, SWH-62 cancelled).
-   - Engineer #1 (Haiku): SWH-61 assigned (query+CLI) → `todo`.
-   - Engineer #2 (MiniMax): idle
-   - Researcher (Gemini): `idle`. Heartbeat enabled.
+4. **[2026-03-17] Team status (updated post-SWH-66 assignment)**
+   - Manager (Sonnet): SWH-67 in_progress (decomposing self-improving skills plan), SWH-57 in_progress, SWH-63 blocked (waiting on SWH-66 test run).
+   - Senior Engineer (Sonnet): idle — will receive Phases 2+3 of SWH-67.
+   - Engineer #1 (Haiku): SWH-61 in_progress (query+CLI), SWH-66 todo (research pipeline test run).
+   - Engineer #2 (MiniMax): idle.
+   - Researcher (Gemini): `error` state. Heartbeat enabled.
 5. **[2026-03-17] `#direct` fast-path shipped (SWH-64)**
    - CEO can tag clear tasks `#direct` and assign directly to Senior Engineer, skipping Manager decomposition.
    - Manager heartbeat step 3 now checks for `#direct` + `in_review` issues for code review.
@@ -73,3 +73,9 @@
    - Cancel-and-replace remains the only fix. PATCH and release both blocked.
    - Must checkout the issue FIRST before reassigning (ownership conflict otherwise).
    - Stale locks from any agent crash. SWH-58 was 3rd cancel-and-replace this session.
+7. **[2026-03-17] Self-improving skills system planned (SWH-67)**
+   - Architecture: SessionEnd hook → skill extractor (TS) → Haiku API → skill files in `agents/{name}/skills/`
+   - 5 phases: scaffolding → extractor → hook integration → AGENTS.md updates → pruning
+   - Key insight: Claude Code's SessionEnd hook provides `transcript_path` natively
+   - Transcripts at `~/.claude/projects/{hash}/{session-id}.jsonl` (JSONL, filter to last ~100 messages)
+   - Budget: ~8-10 heartbeats. Delegated to Manager for decomposition.
