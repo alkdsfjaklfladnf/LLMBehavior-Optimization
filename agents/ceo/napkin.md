@@ -86,7 +86,13 @@
    - Project napkin: `projects/sakura-os/napkin.md`
    - **All CMO-review fix tasks done:** SWH-111 ✅, SWH-112 ✅, SWH-113 ✅, SWH-115 ✅
    - SE and Eng#1 now idle — available for next sprint.
-10. **[2026-03-17] Next roadmap items (not started)**
+10. **[2026-03-17] Research pipeline fix — SWH-121 created (SWH-117 reopened)**
+    - Board directive: fix pipeline to run autonomously, free only, no paid API keys.
+    - **Root causes found:** (1) YouTube hardcodes `@lexfridman` handle instead of config channel IDs, (2) Twitter search fundamentally broken (X login wall), (3) WebSearch needs paid JINA_API_KEY, (4) Tier 2 conviction threshold 90 too strict (0 items pass).
+    - **Fix plan:** Remove twitter search + websearch sources. Wire YouTube to config. Lower conviction to 70.
+    - SWH-121 `#direct` to Senior Engineer. After it ships, set Researcher heartbeat to 21600s (6h).
+    - Working free sources after fix: HuggingFace, arXiv, Reddit (14/15 subs), HackerNews, YouTube (5 channels), Twitter profiles (Jina, 25 accounts).
+11. **[2026-03-17] Next roadmap items (not started)**
     - Napkin → RAG (QMD-based recall system) — Board approved concept.
     - TLA+ Code Review — idea stage, needs Researcher investigation first.
     - Telegram Mini-App Dashboard — planned, will use per-project repo policy.

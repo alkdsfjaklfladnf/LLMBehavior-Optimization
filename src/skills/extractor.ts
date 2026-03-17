@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import Anthropic from '@anthropic-ai/sdk';
 
 export interface ExtractSkillsOptions {
   agentName: string;
@@ -12,11 +11,8 @@ export interface ExtractSkillsResult {
   skipped: string[];    // names already existing
 }
 
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
-
-const HAIKU_MODEL = 'claude-haiku-4-5-20251001';
+const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
+const EXTRACTION_MODEL = 'mistralai/mistral-small-3.1-24b-instruct:free';
 
 const EXTRACTION_PROMPT = `You review AI agent session transcripts to extract reusable problem-solving patterns.
 
@@ -42,6 +38,58 @@ interface ParsedSkill {
   name: string;
   trigger: string;
   content: string;
+}
+
+interface OpenRouterResponse {
+  choices?: Array<{
+    message?: {
+      content?: string;
+    };
+  }>;
+  error?: {
+    message?: string;
+  };
+}
+
+async function callOpenRouter(prompt: string, transcript: string): Promise<string> {
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey) {
+    throw new Error('[extractor] OPENROUTER_API_KEY not set — skill extraction requires an OpenRouter API key');
+  }
+
+  const response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+      'HTTP-Referer': 'https://swhoraclix.com',
+      'X-Title': 'SW Horaclix Skill Extractor',
+    },
+    body: JSON.stringify({
+      model: EXTRACTION_MODEL,
+      max_tokens: 4096,
+      messages: [
+        { role: 'user', content: `${prompt}\n\n<transcript>\n${transcript}\n</transcript>` },
+      ],
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`[extractor] OpenRouter API error: ${response.status} ${response.statusText}`);
+  }
+
+  const data = (await response.json()) as OpenRouterResponse;
+
+  if (data.error) {
+    throw new Error(`[extractor] OpenRouter error: ${data.error.message}`);
+  }
+
+  const text = data.choices?.[0]?.message?.content;
+  if (!text) {
+    throw new Error('[extractor] Empty response from OpenRouter');
+  }
+
+  return text.trim();
 }
 
 function parseSkillBlocks(response: string): ParsedSkill[] {
@@ -145,20 +193,7 @@ export async function extractSkills(opts: ExtractSkillsOptions): Promise<Extract
     .replace('{agentName}', agentName)
     .replace('{existingSkillNames}', existingNames.length > 0 ? existingNames.join(', ') : '(none)');
 
-  const response = await anthropic.messages.create({
-    model: HAIKU_MODEL,
-    max_tokens: 4096,
-    messages: [
-      { role: 'user', content: `${prompt}\n\n<transcript>\n${transcriptText}\n</transcript>` },
-    ],
-  });
-
-  const content = response.content[0];
-  if (!content || content.type !== 'text') {
-    throw new Error('[extractor] Invalid response from Haiku API');
-  }
-
-  const responseText = content.text.trim();
+  const responseText = await callOpenRouter(prompt, transcriptText);
 
   if (responseText === 'NO_NEW_SKILLS') {
     return { extracted: [], skipped: [] };
