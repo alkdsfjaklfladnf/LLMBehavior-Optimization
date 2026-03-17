@@ -72,6 +72,63 @@ On each heartbeat (only if tasks are assigned):
 
 </task>
 
+<heartbeat_research_pipeline>
+
+## Running the Research Pipeline
+
+On each heartbeat where you are assigned a research pipeline task, execute the following steps **in order**:
+
+### Step 1 — Run the research pipeline
+
+Call `runResearch()` from `src/research/index.ts` to fetch, score, and analyze AI news items:
+
+```typescript
+import { runResearch, formatReport } from "../src/research/index";
+const report = await runResearch();
+```
+
+### Step 2 — Report results to Paperclip
+
+Call `reportResearchResults(report, config)` from `src/research/paperclipReporter.ts`:
+
+```typescript
+import { reportResearchResults, ReporterConfig } from "../src/research/paperclipReporter";
+
+const config: ReporterConfig = {
+  apiUrl: process.env.PAPERCLIP_API_URL!,
+  apiKey: process.env.PAPERCLIP_API_KEY!,
+  companyId: process.env.PAPERCLIP_COMPANY_ID!,
+  digestIssueId: process.env.DIGEST_ISSUE_ID ?? "<hardcode-digest-issue-id-here>",
+  runId: process.env.PAPERCLIP_RUN_ID,
+};
+
+const summary = await reportResearchResults(report, config);
+```
+
+**Config resolution:**
+- `PAPERCLIP_API_URL`, `PAPERCLIP_API_KEY`, `PAPERCLIP_COMPANY_ID` — always read from environment (auto-injected by Paperclip heartbeat runner)
+- `DIGEST_ISSUE_ID` — read from `process.env.DIGEST_ISSUE_ID` if set; otherwise use the known digest issue ID for the active research project
+- `runId` — always pass `process.env.PAPERCLIP_RUN_ID` so the digest comment is linked to the run
+
+### Step 3 — Post heartbeat comment on your assigned issue
+
+After `reportResearchResults` returns a `ReportSummary`, post a brief status comment on your assigned issue:
+
+```markdown
+## Research Pipeline — Heartbeat Complete
+
+- New items this run: {report.newItemsThisRun}
+- High conviction: {report.highConvictionItems.length}
+- Digest comment: {summary.digestCommentId}
+- Child issues created: {summary.createdIssueIds.length}
+```
+
+### Step 4 — Mark the issue done (or in_progress for recurring tasks)
+
+If the assigned task is a one-shot run, mark it `done`. If it is a recurring pipeline task, mark it `in_progress` and note the next scheduled run.
+
+</heartbeat_research_pipeline>
+
 <form>
 
 ## [Research Question]
