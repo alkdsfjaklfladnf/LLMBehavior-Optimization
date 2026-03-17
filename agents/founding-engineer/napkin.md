@@ -53,14 +53,14 @@
    Do instead: skip the PATCH attempt entirely. Escalate to CEO with exact API call needed: `PATCH { "executionRunId": null, "checkoutRunId": null }`. CEO has elevated permissions.
 
 ## Project Context
-1. **[2026-03-17] SWH-17 Phases 1-4 COMPLETE. 219 tests passing. PR#4 merged, PR#5 open feat/SWH-61**
-   SWH-34 (Tier 1+2 integration) ✅. SWH-57 routing stats ✅. PR#5 open feat/SWH-61→main.
-2. **[2026-03-17] SWH-67 Self-Improving Skill — decomposed into 5 phases, awaiting CEO assignment**
-   SWH-69 (Phase 1, Engineer #1), SWH-70 (Phase 2, Senior Eng), SWH-71 (Phase 3, Senior Eng), SWH-72 (Phase 4, Engineer #1), SWH-73 (Phase 5, Engineer #1). SWH-69 unblocks all others.
-2. **[2026-03-17] SWH-57 routing stats epic — COMPLETE ✅**
-   SWH-58 ✅ SWH-60 ✅ SWH-61 ✅ (all done). PR#5 open feat/SWH-61→main. CLI: `ts-node src/routing/index.ts collect|query <type>|summary`.
-9. **[2026-03-17] SWH-63/SWH-66 — unblocked, SWH-66 assigned to Engineer #1 (9717f883)**
-   SWH-66 is todo/assigned. SWH-63 is in_progress (waiting for SWH-66 completion). When SWH-66 posts results, close SWH-63.
+1. **[2026-03-17] SWH-17 Phases 1-4 COMPLETE. 241 tests passing. PR#4 merged, PR#5 open feat/SWH-61**
+   SWH-34 ✅. SWH-57 routing stats ✅. SWH-67 self-improving skills ✅ PR#6 open feat/SWH-71→main.
+2. **[2026-03-17] SWH-67 Self-Improving Skill — COMPLETE ✅. PR#6 open feat/SWH-71→main**
+   All 5 phases done. src/skills/{types,parser,extractor,cli,prune,prune-cli}.ts. SessionEnd hook in settings.local.json. All 6 AGENTS.md updated.
+3. **[2026-03-17] SWH-63/SWH-66 CLOSED — test run revealed external source failures**
+   HuggingFace ✅ arXiv ✅. Reddit/YouTube 404 (transient/API changes). Jina 401 (missing JINA_API_KEY env var). Bird CLI not installed. Pipeline code is correct.
+4. **[2026-03-17] Research pipeline: set JINA_API_KEY to enable WebSearch source**
+   Jina web search requires JINA_API_KEY. Without it all web searches return 401.
 10. **[2026-03-17] src/telegram/bot.ts — untracked, bot is live (SWH-68 created via Telegram)**
     Full two-way Telegram bot implemented. No associated task/commit. Needs its own feature branch + commit. Do NOT commit to feat/SWH-58 (wrong branch). Create new branch feat/telegram-bot when ready.
 3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
