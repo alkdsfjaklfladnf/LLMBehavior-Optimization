@@ -55,8 +55,9 @@
 ## Project Context
 1. **[2026-03-17] Twitter pipeline COMPLETE. feat/SWH-110 merged to main (5c24bf5). 289 tests.**
    Jina replaces SocialData. SOCIALDATA_API_KEY no longer needed. SWH-105 closed.
-2. **[2026-03-17] SakuraOS Phase 2 COMPLETE. All modules on sergiuszW_V1.**
-   SWH-111/113/115 done. SE + Eng#1 idle. CEO needs to merge sergiuszW_V1 when Board approves.
+2. **[2026-03-17] SakuraOS SHIP CLEARANCE GRANTED (2026-03-17). CMO cleared all NEXUS conditions.**
+   Campaign Live: 8 alerts + 2σ anomaly detection + Activity Feed confirmed. Board tagged for go-live.
+   SakuraOS repo: SakuraOS/elite-agency-suite on sergiuszW_V1 — separate git repo, up to date.
 3. **[2026-03-17] Researcher = Hunter Alpha (OpenRouter, 20 tool-call budget). Digest = SWH-106.**
    Times out at 180s on full pipeline. Use single-source ts-node -e for any test tasks.
 4. **[2026-03-17] CORRECT AGENT IDs: SE = ac57b716-1e62-4aa1-a46b-b9e7b4fd3b96**
@@ -66,3 +67,5 @@
 6. **[2026-03-17] POST /release clears assigneeAgentId on epics — NEVER call /release on epics.**
 7. **[2026-03-17] Use Python urllib (not curl) for payloads with quotes/special chars.**
 8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
+9. **[2026-03-17] SWH-118 DONE. feat/SWH-118 pushed — extractor API key guard fix (f80a757).**
+   Fixes skill extractor crash for OAuth agents without ANTHROPIC_API_KEY. Ready to merge → main.
