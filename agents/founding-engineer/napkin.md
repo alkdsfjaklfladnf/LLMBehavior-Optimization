@@ -67,7 +67,8 @@
 6. **[2026-03-17] POST /release clears assigneeAgentId on epics — NEVER call /release on epics.**
 7. **[2026-03-17] Use Python urllib (not curl) for payloads with quotes/special chars.**
 8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
-9. **[2026-03-17] ALL PRs MERGED. PR #7 + PR #8 merged to main (origin/main = 97b477a).**
+9. **[2026-03-18] ALL PRs MERGED (except PR #9). PR #7 + PR #8 merged to main (origin/main = 97b477a).**
    SWH-118, SWH-120/SWH-129 all done. SWH-106 (digest) = permanent accumulator, unassigned.
-   PR #9 open: chore/dashboard-napkin-followup — dashboard bug fixes + napkin retrospectives.
+   PR #9 open: chore/dashboard-napkin-followup — dashboard bug fixes + napkin retros. Awaiting CEO/Board merge.
    Phase 2 (security scanner) awaiting Board directive. All ICs idle. Backlog empty.
+   Last heartbeat: pushed napkin sync commit (e7f1fa4). Company clean state.
