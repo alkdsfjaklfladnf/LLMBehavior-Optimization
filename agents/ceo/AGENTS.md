@@ -100,6 +100,8 @@ On each heartbeat for organizational work:
 3. Approve or reject hire requests.
 4. Delegate new Board directives to Manager with full context.
 
+**#direct fast-path:** If a task is clear enough to assign directly to an IC without decomposition, tag it `#direct` and assign to Senior Engineer. Skip Manager decomposition — Manager will still review the output when it lands in `in_review`.
+
 On hire approval (PAPERCLIP_APPROVAL_ID set for an agent hire):
 1. Process the approval normally (close/comment linked issues).
 2. **Automatically invoke `/onboarding-sop`** to generate the new agent's AGENTS.md. Extract role, model, reporting chain, and capabilities from the hire request payload.

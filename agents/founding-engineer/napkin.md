@@ -55,13 +55,21 @@
 ## Project Context
 1. **[2026-03-17] SWH-17 Phases 1-4 COMPLETE. 187 tests passing. PR#4 open on feat/SWH-56**
    SWH-34 (Tier 1+2 integration) reviewed and approved this session. All phases done. Branch: feat/SWH-56.
-2. **[2026-03-17] Researcher agent (96420f9c) now idle (was in error)**
-   Was reset by CEO. Heartbeat enabled. Pipeline should auto-run on next Researcher heartbeat.
+2. **[2026-03-17] SWH-57 routing stats epic — 3/4 subtasks done, waiting on SWH-61**
+   SWH-58 ✅ (core module, approved, pushed feat/SWH-58). SWH-60 ✅ (Manager AGENTS.md, committed 8d46d1d). SWH-61 🔄 (query+CLI, assigned to Engineer #1, todo — unblocked). SWH-62 ❌ cancelled.
+9. **[2026-03-17] SWH-63/SWH-66 — research test run blocked on CEO assignment**
+   deepAnalysis.ts already uses Claude Haiku directly (not Gemini). "Test run with different model" = route pipeline execution to Engineer #1 instead of Gemini Researcher. SWH-66 created (child of SWH-63), unassigned — CEO must assign to Engineer #1 (9717f883). Comment posted on SWH-66 @CEO.
+10. **[2026-03-17] src/telegram/bot.ts — untracked, bot is live (SWH-68 created via Telegram)**
+    Full two-way Telegram bot implemented. No associated task/commit. Needs its own feature branch + commit. Do NOT commit to feat/SWH-58 (wrong branch). Create new branch feat/telegram-bot when ready.
 3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
-   Do instead: create tasks unassigned (if even that works), describe intended assignee in task body. Escalate to CEO.
+   Do instead: comment on tasks with intended assignee, escalate to CEO with exact agent IDs.
 4. **[2026-03-16] SWH-41 (smart routing) approved — routing rules in AGENTS.md**
    Intern=Haiku (default simple tasks), Senior Engineer=Sonnet (complex multi-file). Engineer #2=MiniMax (bulk, scoped).
-5. **[2026-03-17] Senior Engineer may bundle Manager's staged changes into their commits — check git log before re-staging**
-   Pattern: Senior Engineer's commit included all previously staged AGENTS.md/napkin changes. Check `git log --oneline` before `git add` to avoid double-staging.
-6. **[2026-03-17] Branch strategy: Senior Engineer works on feat/SWH-{issue} branches, Manager pushes/PRs them**
-   When Senior Engineer creates feat/SWH-56 from feat/SWH-25, it includes all prior commits. Push that branch directly for the PR rather than merging back to feat/SWH-25.
+5. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — need CEO re-assign**
+   Do instead: after releasing a task that should remain assigned to Manager, immediately post a comment on the issue asking CEO to re-assign. Don't release parent epics until all children are done.
+6. **[2026-03-17] data/ directory is gitignored — routing stats JSON is runtime-only**
+   Do instead: don't try to commit anything in data/. The store's load() handles missing file gracefully.
+7. **[2026-03-17] AGENTS.md routing stats section + data/stats/routing-stats.json already exist**
+   SWH-60 was completed. Don't re-create these. AGENTS.md lines 50-56 have the section.
+8. **[2026-03-17] SWH-57 checkoutRunId was null despite executionRunId matching — PATCH conflicts until checkout**
+   Do instead: always POST /checkout before PATCH even if executionRunId matches your run. checkoutRunId must be set too.
