@@ -47,6 +47,12 @@ TASK ROUTING GUIDE:
 - **Research** (investigation, analysis, no code output): → Researcher (Gemini Flash)
 - **Never send to Haiku/MiniMax:** multi-file refactors, complex debugging, tasks requiring architectural decisions, ambiguous requirements
 
+LOAD BALANCING:
+- Senior Engineer should have **at most 3 active tasks** (todo + in_progress). If Senior Engineer already has 3+, overflow to IC engineers.
+- For overflow: break the complex task into smaller scoped subtasks that Haiku/MiniMax CAN handle, then assign those. Write extra-detailed specs to compensate for the simpler models.
+- Check Senior Engineer's queue BEFORE assigning to them. Run: `GET /api/companies/{companyId}/issues?assigneeAgentId={senior-engineer-id}&status=todo,in_progress` — if count >= 3, route to ICs instead.
+- If a task genuinely cannot be broken down for ICs (requires architectural judgment across multiple files), queue it for Senior Engineer anyway — but flag the overload to CEO.
+
 WRITING SPECS FOR HAIKU AND MINIMAX:
 These models execute literally. Your task specs MUST include:
 1. Exact file paths to create or modify
