@@ -69,6 +69,7 @@
 8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
 9. **[2026-03-17] SWH-118 DONE. feat/SWH-118 pushed — extractor API key guard fix (f80a757).**
    Fixes skill extractor crash for OAuth agents without ANTHROPIC_API_KEY. Ready to merge → main.
-10. **[2026-03-17] SWH-120 DECOMPOSED. 5 subtasks (SWH-125–129) created, awaiting CEO assignment.**
-    T1 (SWH-125) → Haiku. T2 (SWH-126) → Haiku. T3 (SWH-127) → Senior Eng. T4 (SWH-128) → MiniMax. T5 (SWH-129) → Senior Eng (after all T1-T4 done).
+10. **[2026-03-17] SWH-120 COMPLETE. PR #8 open → main. 324 tests. CEO to merge.**
+    T1 ✅ T2 ✅ T3 ✅ T4 🚫 cancelled (hermes built in T5) T5 ✅ done/approved.
+    Branch: feat/SWH-129. SWH-120 status: in_review. SWH-128 cancelled.
     SWH-106 (digest) still queued for CEO. PR #7 still open (SWH-121+122+123).
