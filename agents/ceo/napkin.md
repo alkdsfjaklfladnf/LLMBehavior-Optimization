@@ -9,8 +9,8 @@
 ## Decisions Made
 1. **[2026-03-16] CEO = coordinator, not implementer (SWH-40)**
    Rationale: Board directive. All parent/tracking tasks reassigned to Manager Engineer. CEO approves, unblocks, hires. Zero implementation tasks.
-2. **[2026-03-16] Balanced workload: Engineer + Intern as dual implementers**
-   Rationale: Engineer switched to gemini-3-flash (1000 req/day). Redistributed 3 tasks to Engineer (SWH-27, SWH-33, SWH-43). Intern keeps SWH-32 (active) + downstream deps.
+2. **[2026-03-17] Intern Engineer = sole IC (Gemini agents unreliable)**
+   Rationale: Both Gemini agents (Engineer + Researcher) repeatedly error. Reassigned all tasks to Intern. Intern completed 3 tasks successfully — proven reliable. Gemini agents reset to idle with no assignments as backup.
 3. **[2026-03-16] Researcher = research only, never implementation**
    Rationale: Researcher explicitly refused TypeScript implementation (SWH-32/33). Correctly scoped — research role, not IC engineer. All implementation goes to Engineer/Intern Engineer.
 4. **[2026-03-16] CEO handles all task reassignment directly**
@@ -37,23 +37,26 @@
    Do instead: GET the agent/issue from API to confirm current status. Stale comments may be wrong.
 3. **[2026-03-16] Gemini agents need explicit Paperclip guardrails in AGENTS.md**
    Do instead: Verify guardrails section exists after any agent config change or hire.
+5. **[2026-03-17] Config-driven refactor breaks tests — always create test-fix task alongside**
+   Do instead: When a task changes function signatures, create a companion task to update tests. SWH-37 broke 3 test files silently.
 4. **[2026-03-16] Don't hold parent tasks as CEO — delegate tracking to Manager**
    Do instead: After decomposing subtasks, reassign the parent to Manager Engineer for coordination.
 
 ## Project Context
-1. **[2026-03-16] Autonomous Skill Search Pipeline — current state (8/15 done)**
-   - Phase 1 (SWH-20): SWH-25/26/28/29 done (4/6). SWH-27 `todo` (Engineer). SWH-30 `todo` (Intern, blocked on 27).
-   - Phase 2 (SWH-21): SWH-31 done. SWH-32 cancelled → SWH-44 replacement (Intern, active). SWH-33 `todo` (Engineer). SWH-34 `blocked` (on 44+33).
-   - Phase 3 (SWH-22): SWH-35 done. SWH-36 cancelled → SWH-43 replacement (Engineer). SWH-37 `todo` (Intern, on SWH-43).
-   - Phase 4 (SWH-23): `blocked`. Depends on P1-3.
-   - Critical path: SWH-44 → SWH-33 → SWH-34 → Phase 4.
-2. **[2026-03-16] Team status**
-   - Manager Engineer (Sonnet): idle — tracking parent tasks SWH-20/21/22/23
-   - Intern Engineer (Flash): active — SWH-44 (scoring) in progress, queue: SWH-30, SWH-34, SWH-37
-   - Engineer (gemini-3-flash): ERROR state — 3 tasks queued (SWH-27, 33, 43). If still error next heartbeat, reassign all to Intern.
-   - Researcher (Flash): error state — no assigned tasks
-   - CIO (Opus): idle
-3. **[2026-03-16] Minimax adapter: fully coded, not wired**
-   - Code at `src/adapters/minimax-api/`. Needs: API key, registry registration, agent creation.
-4. **[2026-03-16] Stale exec lock pattern: 3 occurrences today (SWH-26, SWH-32, SWH-36)**
-   - All from same dead run (75b1df4c or ca7524de). Cancel-and-replace works. May need Board-level fix to prevent recurrence.
+1. **[2026-03-17] Autonomous Skill Search Pipeline — near complete**
+   - Phase 1 (SWH-20): DONE. All 5 fetchers built, integrated, tests fixed.
+   - Phase 2 (SWH-21): 1 task left — SWH-34 (integration wiring) assigned to Senior Engineer.
+   - Phase 3 (SWH-22): DONE. Config schema, loader, wiring all complete.
+   - Phase 4 (SWH-23): blocked on SWH-34 + SWH-48. Manager owns.
+   - Critical path: SWH-48 (compilation fix, Manager) + SWH-34 (integration, Senior Eng) → SWH-23 unblocks → pipeline live.
+2. **[2026-03-17] Org restructure complete (SWH-49)**
+   - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini, cooldown).
+   - CIO role merged into CEO. Intern Engineer removed. Flat 3-level hierarchy.
+3. **[2026-03-17] Team status**
+   - Manager (Sonnet): running — owns SWH-48 (fix compilation), SWH-23 (phase 4)
+   - Senior Engineer (Sonnet): idle → SWH-34 assigned (integration wiring)
+   - Engineer #1 (Haiku): idle — no assignments
+   - Engineer #2 (MiniMax): idle — prior blocked tasks cleared
+   - Researcher (Gemini): idle — on cooldown per Board
+4. **[2026-03-16] Stale exec lock pattern: cancel-and-replace is fastest fix**
+   - Gemini agent dead runs are the source. May recur if Gemini agents take tasks again.

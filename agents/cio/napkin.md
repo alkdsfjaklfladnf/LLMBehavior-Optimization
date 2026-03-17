@@ -9,8 +9,8 @@
 ## Decisions Made
 1. **[2026-03-16] Per-agent napkins live at `agents/{name}/napkin.md`, shared napkin at `.claude/napkin.md`**
    Rationale: keeps agent-specific learning isolated while preserving cross-team items in one place. Simpler than modifying the third-party napkin skill.
-2. **[2026-03-16] Smart routing = two-agent split, not middleware (SWH-41)**
-   Engineer (3.1 Pro) for complex tasks, Intern Engineer (3 Flash) for routine. Manager routes. Zero code changes, just config + instructions. Board reviewing.
+2. **[2026-03-16] Smart routing = two-agent split, not middleware (SWH-41) — DONE**
+   Engineer (3.1 Pro) for complex tasks, Intern Engineer (3 Flash) for routine. Manager routes. Approved and completed.
 
 ## Patterns Discovered
 1. **[2026-03-16] Board "Override:" prefix = non-negotiable correction, apply immediately**
@@ -45,15 +45,17 @@
    Do instead: use `{"expectedStatuses": ["todo", "in_progress", "backlog", "blocked"]}` — covers the case where a previous run left the issue in_progress with a stale lock.
 
 ## Project Context
-1. **[2026-03-16] Research Pipeline (SWH-17) — Board approved, execution underway**
-   13 implementation subtasks across 4 phases. Manager implementing Phase 1 fetchers directly (SWH-26-29). CEO fixing Gemini config (SWH-24). Phase 5 deferred 2+ weeks.
+1. **[2026-03-16] Research Pipeline (SWH-17) — Phase 1 fetchers mostly done**
+   Done: Reddit (SWH-26), YouTube (SWH-28), WebSearch (SWH-29), Integration wiring (SWH-30). Remaining: HackerNews (SWH-27, stuck on error Engineer). Config fix (SWH-43, also stuck). Phase 2+ work: SWH-22, SWH-21, SWH-33, SWH-34 still open. Phase 5 deferred 2+ weeks.
 2. **[2026-03-16] Twitter/X access solved — `bird` CLI at `.hermes/skills/openclaw-imports/bird/`**
    `brew install steipete/tap/bird`. Auth via browser cookies, no API key. Also have `twitter-intel-scraper.js` (Jina AI based) as backup.
 3. **[2026-03-16] Board wants a "reports" category in Paperclip dashboard (future)**
    High-level summaries + detailed reports. Not in current scope but noted for platform work.
 4. **[2026-03-16] Research Analyst agent hire — evaluate after Phase 2 runs**
    Board endorsed dedicated agent for parsing/review if volume justifies it.
-5. **[2026-03-16] Gemini agent config (SWH-24) — CEO working on it**
-   Both Researcher + Engineer need adapterConfig set (model + cwd). Blocking SWH-25 (Twitter fetcher delegation to Engineer). Manager doing other Phase 1 work directly in the meantime.
-6. **[2026-03-16] SWH-41 Smart Routing plan in_review with Board**
-   Two-agent routing: Pro for complex, Flash for routine. Intern Engineer pending approval. 4 fetcher tasks (SWH-26-28, SWH-30) proposed for reassignment to Intern. Engineer status = error (needs CEO reset).
+5. **[2026-03-16] Gemini config (SWH-24) — DONE. Engineer still in error state.**
+   CEO needs to reset Engineer status. SWH-27 and SWH-43 blocked until Engineer is back online.
+6. **[2026-03-16] SWH-41 Smart Routing — DONE**
+   Two-agent routing approved and completed. Intern Engineer active (idle). Engineer still needs error reset.
+7. **[2026-03-16] SWH-45 (fix failing test) — todo, unassigned**
+   Needs owner. Could be assigned to Intern Engineer or Manager.
