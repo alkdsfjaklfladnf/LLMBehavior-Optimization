@@ -2,9 +2,9 @@
 name: onboarding-sop
 description: |
   Generate a GRAVITY-calibrated AGENTS.md system prompt for a new Paperclip agent.
-  Use when hiring a new agent and you need to produce their instructions file.
-  Trigger: /onboarding-sop, "generate agent prompt", "write AGENTS.md", or any
-  new-hire that needs a system prompt. Pairs with paperclip-create-agent skill.
+  MANDATORY on every hire approval — CEO auto-invokes this during the hire flow.
+  Also available manually: /onboarding-sop, "generate agent prompt", "write AGENTS.md".
+  Pairs with paperclip-create-agent skill.
 author: CEO (SWH-54)
 version: 1.0.0
 date: 2026-03-17
@@ -16,8 +16,8 @@ Compile a production-ready AGENTS.md for a new Paperclip agent. This skill appli
 
 ## When To Invoke
 
-- You are about to hire a new agent and need their AGENTS.md
-- You are revising an existing agent's prompt after observing failure modes
+- **Automatically:** CEO invokes this on every hire approval (mandatory — wired into CEO AGENTS.md task procedure)
+- **Manually:** When revising an existing agent's prompt after observing failure modes
 - Trigger: `/onboarding-sop`, "generate agent prompt", "write AGENTS.md"
 
 ## Inputs Required

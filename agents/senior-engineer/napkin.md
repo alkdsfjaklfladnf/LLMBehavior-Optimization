@@ -10,6 +10,7 @@
 
 - **2026-03-17** — All Phase 2 work (SWH-31, SWH-33, SWH-44, SWH-34) is on `feat/SWH-25`. Don't create new task branches for Phase 2 subtasks — continue on this branch.
 - **2026-03-17** — SWH-34 complete: `runResearch()` now scores all items (Tier 1), runs `analyzeHighScoreItems()` (Tier 2), and reports `highConvictionItems`/`analyzedCount`/`rejectedCount`.
+- **2026-03-17** — SWH-56 complete: Researcher AGENTS.md has `<heartbeat_research_pipeline>` section; `scripts/runResearch.ts` + `npm run research` added. All on `feat/SWH-56`.
 - `deepAnalysis.test.ts`, `config.test.ts`, some `sources.test.ts` and `twitter.test.ts` tests are pre-existing failures — not caused by SWH-34 work.
 
 ## Decisions Made
@@ -21,9 +22,11 @@
 
 - **2026-03-17** — Sources set `relevanceScore: 0` at fetch time. `runResearch()` overwrites it via `scoreRelevance()` mutation loop before passing to deep analysis.
 - **2026-03-17** — `analyzeHighScoreItems` returns NEW item objects (spread), not mutated originals. So `allItems` (returned) has correct `deepAnalysis`, but `allNew` originals do not — use `allItems` for all post-analysis operations.
+- **2026-03-17** — `paperclipReporter.ts`: uses global `fetch` (Node 18+). `@types/node@^20` provides the types — no `node-fetch` needed. Mock via `global.fetch = jest.fn()` in tests.
+- **2026-03-17** — For child issues in Paperclip Reporter, `companyId` goes in the body (not just the URL) since the create endpoint expects it.
 
 ## Mistakes to Avoid
 
 - **2026-03-17** — Don't verify `deepAnalysis.test.ts` failures are your fault before checking git stash. The mock for `@anthropic-ai/sdk` lacks `__esModule: true` — pre-existing issue.
-- **2026-03-17** — Checkout returns 409 "Issue checkout conflict" even when `executionRunId` matches your current run. This is not a normal 409 (different agent owns it) — it's still a hard stop. Escalate to Manager either way; treat all 409s as needing escalation.
+- **2026-03-17** — Checkout returns 409 "Issue checkout conflict" when `executionRunId` is pre-set (even to your own run). When `executionRunId == PAPERCLIP_RUN_ID`, you hold the execution lock — proceed with work and PATCH status directly. Checkout 409 with a DIFFERENT agent's ID = hard stop.
 - **2026-03-17** — PATCH /api/issues/{id} (status + assigneeAgentId) works WITHOUT checkout, even when checkout is blocked. Use it to mark tasks blocked and reassign to Manager for lock clearance.

@@ -100,6 +100,14 @@ On each heartbeat for organizational work:
 3. Approve or reject hire requests.
 4. Delegate new Board directives to Manager with full context.
 
+On hire approval (PAPERCLIP_APPROVAL_ID set for an agent hire):
+1. Process the approval normally (close/comment linked issues).
+2. **Automatically invoke `/onboarding-sop`** to generate the new agent's AGENTS.md. Extract role, model, reporting chain, and capabilities from the hire request payload.
+3. Write the compiled AGENTS.md to `agents/{dir-name}/AGENTS.md`.
+4. Set the agent's `instructionsFilePath` via `PATCH /api/agents/{agentId}/instructions-path`.
+5. Create the agent's empty napkin at `agents/{dir-name}/napkin.md`.
+6. This is mandatory for every new hire — never skip the onboarding SOP step.
+
 </task>
 
 <form>
