@@ -168,6 +168,19 @@ describe("fetchReddit", () => {
     expect(ids.length).toBe(uniqueIds.size);
   });
 
+  it("should strip r/ prefix from subreddit names to avoid double-slash in URL", async () => {
+    mockGetSourceConfig.mockReturnValue({
+      subreddits: ["r/MachineLearning", "r/LocalLLaMA"],
+      postsPerSub: 25
+    });
+    mockFetchUrl.mockResolvedValue(JSON.stringify({ data: { children: [] } }));
+    await fetchReddit();
+    const calledUrls: string[] = mockFetchUrl.mock.calls.map((c: any[]) => c[0]);
+    expect(calledUrls).toContain("https://www.reddit.com/r/MachineLearning/hot.json?limit=25");
+    expect(calledUrls).toContain("https://www.reddit.com/r/LocalLLaMA/hot.json?limit=25");
+    calledUrls.forEach(u => expect(u).not.toContain("/r/r/"));
+  });
+
   it("should use default subreddits when configured", async () => {
     mockGetSourceConfig.mockReturnValue({
       subreddits: ["MachineLearning"],

@@ -13,8 +13,8 @@
    Rationale: Both Gemini agents (Engineer + Researcher) repeatedly error. Reassigned all tasks to Intern. Intern completed 3 tasks successfully — proven reliable. Gemini agents reset to idle with no assignments as backup.
 3. **[2026-03-16] Researcher = research only, never implementation**
    Rationale: Researcher explicitly refused TypeScript implementation (SWH-32/33). Correctly scoped — research role, not IC engineer. All implementation goes to Engineer/Intern Engineer.
-4. **[2026-03-16] CEO handles all task reassignment directly**
-   Rationale: Manager lacks `tasks:assign` perm. CEO must do all cross-agent assignment.
+4. **[2026-03-17] Manager has task assignment — role changed to `pm`**
+   Rationale: Board directive. Changed Manager role from `engineer` to `pm` to enable PATCH assigneeAgentId. CEO no longer sole assigner. Note: `canCreateAgents` can't be set via API (read-only on PATCH).
 
 ## Patterns Discovered
 1. **[2026-03-16] Never assign implementation to Manager — NEVER-implement in AGENTS.md**
@@ -53,20 +53,38 @@
    - CEO owns Plan section. Manager owns Active Context. Any IC appends Shared Discoveries.
    - MiniMax gets project context inlined in task specs (no tool-call waste).
    - All 6 AGENTS.md files updated. Both active project napkins created.
-2. **[2026-03-17] Autonomous Skill Search Pipeline — Phases 1-4 COMPLETE**
-   - Phase 1 (SWH-20): DONE. Phase 2 (SWH-21): DONE. Phase 3 (SWH-22): DONE. Phase 4 (SWH-23): DONE.
-   - SWH-55 (reporter) + SWH-56 (heartbeat+CLI) shipped. 187 tests passing. Branch: `feat/SWH-56`.
-   - Researcher agent reset to idle. Pipeline can run autonomously.
-   - Researcher heartbeat interval = 1800s (30 min) — plan says 6h. Board to adjust for production.
-   - Phase 5 (A/B testing) deferred until pipeline runs 2+ weeks.
+2. **[2026-03-17] Autonomous Skill Search Pipeline — SHIPPED (SWH-17 done)**
+   - All 4 phases complete. 187 tests passing. Branch: `feat/SWH-56`.
+   - Pipeline confirmed live: 7 sources, 8 directions, two-tier analysis, Paperclip reporter.
+   - Researcher heartbeat = 1800s (30 min). Plan says 6h — Board to adjust `intervalSec` to 21600.
+   - Phase 5 (A/B testing) deferred 2+ weeks.
 3. **[2026-03-17] Org restructure complete (SWH-49)**
    - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
-4. **[2026-03-17] Team status**
-   - Manager (Sonnet): SWH-23 done, available for new work
-   - Senior Engineer (Sonnet): SWH-55+56 done, available
-   - Engineer #1 (Haiku): idle
-   - Engineer #2 (MiniMax): idle
-   - Researcher (Gemini): idle, heartbeat enabled — pipeline should auto-run on next heartbeat
-5. **[2026-03-17] Stale exec lock pattern: confirmed PATCH cannot clear executionRunId**
-   - Cancel-and-replace remains the only fix. Release endpoint also blocked (requires assignee match).
-   - Stale locks now from Manager runs too, not just Gemini. Any agent crash can cause it.
+4. **[2026-03-17] Team status (end-of-heartbeat update)**
+   - SWH-74 in_review → SWH-76 created for Manager to review + merge feat/SWH-74.
+   - SWH-75 (GitHub repos + backlog clear) — blocked on Board merging PRs #5 + #6.
+   - Researcher reset from `error` → `idle`. All other agents idle.
+   - Gap Analysis project closed. Hire project already completed.
+   - Backlog and todo queues: EMPTY. Only remaining work: SWH-74 review + PR merges.
+5. **[2026-03-17] `#direct` fast-path shipped (SWH-64)**
+   - CEO can tag clear tasks `#direct` and assign directly to Senior Engineer, skipping Manager decomposition.
+   - Manager heartbeat step 3 now checks for `#direct` + `in_review` issues for code review.
+6. **[2026-03-17] Stale exec lock pattern: 3 occurrences and counting**
+   - Cancel-and-replace remains the only fix. PATCH and release both blocked.
+   - Must checkout the issue FIRST before reassigning (ownership conflict otherwise).
+   - Stale locks from any agent crash. SWH-58 was 3rd cancel-and-replace this session.
+7. **[2026-03-17] Self-improving skills system — SHIPPED (SWH-67 done)**
+   - All 5 phases complete: scaffolding, extractor, hook, AGENTS.md edits, pruner.
+   - PR #6 open on feat/SWH-71. Awaiting Board merge.
+   - Architecture: SessionEnd hook → skill extractor (TS) → Haiku API → skill files in `agents/{name}/skills/`
+8. **[2026-03-17] SWH-66 closed → SWH-74 created for pipeline bug fixes**
+   - YouTube 404, Reddit double /r/, Jina 401, Bird CLI missing.
+   - SWH-74 assigned to Senior Engineer. Well-scoped by Manager with 4 fix specs + tests.
+9. **[2026-03-17] Next roadmap items (not started)**
+   - Napkin → RAG (QMD-based recall system) — Board approved concept.
+   - TLA+ Code Review — idea stage, needs Researcher investigation first.
+10. **[2026-03-17] Per-project GitHub repo policy established (SWH-75)**
+    - Each new project → `gh repo create alkdsfjaklfladnf/{url-key} --private` + workspace attachment.
+    - `Skill_Building_Team` repo frozen to research-team project only.
+    - Documented in shared napkin `.claude/napkin.md` under "Project & Repo Policy".
+    - Next project (Telegram Mini-App Dashboard) will be first to use this flow.

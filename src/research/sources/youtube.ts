@@ -132,11 +132,10 @@ export async function fetchYouTube(
         allResearchItems.push(researchItem);
       }
     } catch (error) {
-      console.error(
-        `Error fetching YouTube feed for channel ${channelId}:`,
+      console.warn(
+        `YouTube feed unavailable for channel ${channelId}, skipping:`,
         error
       );
-      // Continue to next channel even if one fails
     }
   }
 

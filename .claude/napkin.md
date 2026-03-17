@@ -41,5 +41,11 @@ Board → CEO (Opus) → Manager (Sonnet) → Senior Engineer (Sonnet), Engineer
 2. **[2026-03-17] [ALL] Three-napkin system: personal → project → shared company**
    Do instead: Personal napkin = your learnings. Project napkin = project-scoped plan + context. Shared company napkin = company-wide `[ALL]` items.
 
+## Project & Repo Policy (added 2026-03-17)
+1. **[2026-03-17] [ALL] Each new project gets its own private GitHub repo**
+   Do instead: When a new Paperclip project is created, CEO/Manager must run `gh repo create alkdsfjaklfladnf/{project-url-key} --private` and attach it as a project workspace via `POST /api/projects/{projectId}/workspaces` with `repoUrl`. Never push new project code to `Skill_Building_Team` — that repo is for the research-team project only.
+2. **[2026-03-17] [ALL] Project workspace setup SOP**
+   Do instead: (1) Create project in Paperclip, (2) `gh repo create` private repo, (3) attach workspace with both `cwd` and `repoUrl`, (4) clone/init locally, (5) create project napkin at `projects/{url-key}/napkin.md`.
+
 ## User Directives
 _(No entries yet.)_

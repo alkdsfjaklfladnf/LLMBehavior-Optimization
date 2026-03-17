@@ -39,7 +39,8 @@ export async function fetchReddit(): Promise<ResearchItem[]> {
   const allResearchItems: ResearchItem[] = [];
 
   for (const subreddit of subreddits) {
-    const url = `https://www.reddit.com/r/${subreddit}/hot.json?limit=${postsPerSub}`;
+    const cleanSubreddit = subreddit.replace(/^r\//, "");
+    const url = `https://www.reddit.com/r/${cleanSubreddit}/hot.json?limit=${postsPerSub}`;
     const headers = {
       "User-Agent": "PaperclipResearchBot/1.0", // Required by Reddit API
     };

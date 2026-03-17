@@ -53,15 +53,20 @@
    Do instead: skip the PATCH attempt entirely. Escalate to CEO with exact API call needed: `PATCH { "executionRunId": null, "checkoutRunId": null }`. CEO has elevated permissions.
 
 ## Project Context
-1. **[2026-03-17] SWH-17 Phases 1-4 COMPLETE. 187 tests passing. PR#4 open on feat/SWH-56**
-   SWH-34 (Tier 1+2 integration) reviewed and approved this session. All phases done. Branch: feat/SWH-56.
-2. **[2026-03-17] Researcher agent (96420f9c) now idle (was in error)**
-   Was reset by CEO. Heartbeat enabled. Pipeline should auto-run on next Researcher heartbeat.
-3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
-   Do instead: create tasks unassigned (if even that works), describe intended assignee in task body. Escalate to CEO.
-4. **[2026-03-16] SWH-41 (smart routing) approved — routing rules in AGENTS.md**
-   Intern=Haiku (default simple tasks), Senior Engineer=Sonnet (complex multi-file). Engineer #2=MiniMax (bulk, scoped).
-5. **[2026-03-17] Senior Engineer may bundle Manager's staged changes into their commits — check git log before re-staging**
-   Pattern: Senior Engineer's commit included all previously staged AGENTS.md/napkin changes. Check `git log --oneline` before `git add` to avoid double-staging.
-6. **[2026-03-17] Branch strategy: Senior Engineer works on feat/SWH-{issue} branches, Manager pushes/PRs them**
-   When Senior Engineer creates feat/SWH-56 from feat/SWH-25, it includes all prior commits. Push that branch directly for the PR rather than merging back to feat/SWH-25.
+1. **[2026-03-17] SWH-17 Phases 1-4 COMPLETE. 241 tests passing. PR#4 merged, PR#5 open feat/SWH-61**
+   SWH-34 ✅. SWH-57 routing stats ✅. SWH-67 self-improving skills ✅ PR#6 open feat/SWH-71→main.
+2. **[2026-03-17] SWH-67 Self-Improving Skill — COMPLETE ✅. PR#6 open feat/SWH-71→main**
+   All 5 phases done. src/skills/{types,parser,extractor,cli,prune,prune-cli}.ts. SessionEnd hook in settings.local.json. All 6 AGENTS.md updated.
+3. **[2026-03-17] SWH-66 DONE. SWH-74 created for research pipeline source bug-fixes**
+   HuggingFace ✅ arXiv ✅. Reddit double /r/ bug, YouTube 404, Jina 401 (missing JINA_API_KEY), Bird CLI missing.
+   SWH-74 (backlog) tracks fixes. Assign to Senior Engineer when Board wants pipeline operational.
+4. **[2026-03-17] src/telegram/bot.ts — untracked, bot is live**
+   Full two-way Telegram bot implemented. Needs its own feature branch + commit. Do NOT commit to feat/SWH-58. Create feat/telegram-bot.
+5. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
+   Do instead: comment on tasks with intended assignee, escalate to CEO with exact agent IDs.
+6. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — need CEO re-assign**
+   Do instead: after releasing a task, immediately ask CEO to re-assign. Don't release parent epics until all children done.
+7. **[2026-03-17] data/ directory is gitignored — routing stats JSON is runtime-only**
+   Do instead: don't try to commit anything in data/. The store's load() handles missing file gracefully.
+8. **[2026-03-17] JSON in curl heredocs breaks on backslash-quote — use Python urllib for complex payloads**
+   Do instead: when task description contains quotes or special chars, use python3 -c with urllib.request instead of curl -d.

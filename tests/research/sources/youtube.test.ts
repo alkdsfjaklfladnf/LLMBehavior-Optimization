@@ -181,6 +181,14 @@ describe("fetchYouTube", () => {
     expect(result).toHaveLength(2);
   });
 
+  it("should handle HTTP 404 error gracefully without crashing", async () => {
+    mockFetchUrl.mockRejectedValueOnce(
+      new Error("HTTP 404 for https://www.youtube.com/feeds/videos.xml?channel_id=BAD_ID")
+    );
+    const result = await fetchYouTube(["BAD_ID"]);
+    expect(result).toHaveLength(0);
+  });
+
   it("should generate unique IDs for each research item", async () => {
     const publishedDate = new Date();
     mockFetchUrl.mockResolvedValueOnce(mockYouTubeRssXml(publishedDate));

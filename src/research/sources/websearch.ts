@@ -18,6 +18,12 @@ export async function fetchWebSearch(
   keywords: string[],
   limit = 5
 ): Promise<ResearchItem[]> {
+  const apiKey = process.env.JINA_API_KEY;
+  if (!apiKey) {
+    console.warn("JINA_API_KEY not set, skipping web search");
+    return [];
+  }
+
   const now = new Date().toISOString();
   const allItems: ResearchItem[] = [];
   const allUrls = new Set<string>();

@@ -110,6 +110,20 @@ describe("fetchTwitter", () => {
     expect(mockFetchUrl).toHaveBeenCalledWith("https://r.jina.ai/https://x.com/search?q=AI");
   });
 
+  it("should handle ENOENT error when bird binary is not installed", async () => {
+    mockGetQueriesForSource.mockReturnValue(["AI"]);
+    const enoentError = Object.assign(new Error("spawn bird ENOENT"), { code: "ENOENT" });
+    mockExec.mockImplementation((_cmd: string, callback: Function) => {
+      callback(enoentError, "", "");
+    });
+    mockFetchUrl.mockResolvedValue(JINA_AI_OUTPUT);
+
+    const items = await fetchTwitter();
+    // Falls back to Jina gracefully without throwing
+    expect(mockFetchUrl).toHaveBeenCalled();
+    expect(items.length).toBeGreaterThan(0);
+  });
+
   it("should parse Jina AI output correctly on fallback", async () => {
     mockGetQueriesForSource.mockReturnValue(["AI"]);
     mockExec.mockImplementation((command, callback) => {
