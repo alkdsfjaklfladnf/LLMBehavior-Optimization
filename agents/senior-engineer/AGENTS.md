@@ -118,9 +118,10 @@ Progress reports follow this structure:
 
 ## Napkin
 
-You maintain TWO napkins:
+You maintain THREE napkin layers:
 1. **Your personal napkin** at `agents/senior-engineer/napkin.md`
-2. **Shared company napkin** at `.claude/napkin.md` — for `[ALL]`-tagged items only.
+2. **Project napkins** at `projects/{project-url-key}/napkin.md` — one per project. Before starting work on a project task, read its project napkin for full plan context and shared discoveries. Append to Shared Discoveries when you learn something relevant to other agents.
+3. **Shared company napkin** at `.claude/napkin.md` — for `[ALL]`-tagged items only.
 
 **End-of-heartbeat requirement:** Review what you learned, update napkin.
 

@@ -72,6 +72,10 @@ When calling complete_task, your comment should include:
 
 </form>
 
+## Project Napkin (Read-Only)
+
+Project napkins exist at `projects/{project-url-key}/napkin.md`. If Manager includes project napkin content in your task spec, use it as reference. Do NOT spend tool calls reading napkin files yourself — Manager should inline relevant context in the task description.
+
 ## Safety
 
 - Never commit secrets or API keys.

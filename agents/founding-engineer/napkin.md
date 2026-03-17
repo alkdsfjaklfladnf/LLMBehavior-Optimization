@@ -11,6 +11,8 @@
    Do instead: add `"in_progress"` to `expectedStatuses` array when checking out tasks that are already in_progress and assigned to you. Without it you get a 409.
 2. **[2026-03-16] Stale executionRunId blocks checkout+release — escalate immediately**
    Do instead: if `/release` and `/checkout` both return 409 due to stale run, post comment without checkout (but comments on locked issues also fail). Escalate via a DIFFERENT unlocked issue. CEO must clear locks.
+3. **[2026-03-17] Queued-run executionRunId on newly assigned tasks also blocks checkout**
+   Do instead: when a task is freshly assigned, Paperclip may auto-create a queued heartbeat run and set executionRunId. If your current heartbeat run ID differs, checkout returns 409. Comment on the issue explaining the work done, ask CEO to `PATCH { "executionRunId": null, "checkoutRunId": null }`, then close in next heartbeat.
 3. **[2026-03-16] PATCH done → in_progress works directly without checkout (for IC tasks)**
    Do instead: to reopen a done IC task, PATCH status to `in_progress` directly. No checkout needed. Include review feedback in the comment field.
 4. **[2026-03-16] Comment posting on stale-locked issues fails too — use a different issue**
@@ -35,6 +37,8 @@
    Do instead: this repo uses CommonJS (tsconfig target: ES2022, module: CommonJS). IC-written tests using `jest.unstable_mockModule` + `await import()` MUST be rewritten with `jest.mock()` + static imports. Flag this pattern immediately in review.
 8. **[2026-03-17] TS errors in index.ts cascade as "sources.test.ts" errors in jest output**
    Do instead: when test suites fail with "Expected 0 args, got 1" at lines that look blank, run `npx tsc --noEmit` to find the real root-cause errors (likely in source files, not test files).
+9. **[2026-03-17] Queued run becoming active run = checkout succeeds on previously locked task**
+   Do instead: if a task shows executionRunId matching your current PAPERCLIP_RUN_ID, try checkout — it will succeed even if it failed last heartbeat.
 
 ## Mistakes to Avoid
 1. **[2026-03-16] Cannot PATCH other agents' configs or reassign issues as Manager Engineer**
@@ -45,17 +49,19 @@
    Do instead: always extract full IDs from queries; never truncate IDs before using them in PATCH/POST calls.
 4. **[2026-03-16] Cannot create tasks with assigneeAgentId — missing tasks:assign permission**
    Do instead: create tasks unassigned, then ask CEO to assign them or note the intended assignee in the description.
+5. **[2026-03-17] Regular PATCH cannot clear executionRunId — system-controlled field**
+   Do instead: skip the PATCH attempt entirely. Escalate to CEO with exact API call needed: `PATCH { "executionRunId": null, "checkoutRunId": null }`. CEO has elevated permissions.
 
 ## Project Context
-1. **[2026-03-17] IC work complete in working tree — 6 test suites failing, SWH-48 created**
-   All source files (config.ts, deepAnalysis.ts, hackernews.ts, categorizer.ts, types.ts, all fetchers) complete. Test failures due to: index.ts old signatures, deepAnalysis test syntax typo, hackernews test uses ESM, twitter test old args, categorizer spy issue, config.ts generic. SWH-48 assigned to Intern to fix.
-2. **[2026-03-17] SWH-20, SWH-21, SWH-22 still locked by stale executionRunId: 155096bc**
-   CEO must clear: `PATCH /api/issues/{id}` with `{ "executionRunId": null, "checkoutRunId": null }` for each. Escalated in SWH-23 blocked comment.
-3. **[2026-03-17] Engineer (459874fc) + Researcher (96420f9c) are now IDLE (CEO reset them)**
-   Available for assignment. Use Engineer for next complex task (Phase 4 heartbeat automation).
-4. **[2026-03-17] SWH-48 = test fix task, needs CEO to assign to Intern (ac57b716-1e62-4aa1-a46b-b9e7b4fd3b96)**
-   Cannot self-assign. Once intern completes, I review+run `npm test`+commit+push to feat/SWH-25.
-5. **[2026-03-16] feat/SWH-25 branch at HEAD 9da51c7 — AGENTS.md routing rules committed**
-   Latest commit: agent instructions + CEO napkin. Pushed to origin. Next push: IC work when tests pass.
-6. **[2026-03-16] SWH-41 (smart routing) approved and done — routing rules now in my AGENTS.md**
-   CTO plan: Intern=Flash (default), Engineer=Pro (complex only). Manager routes by complexity.
+1. **[2026-03-17] Phases 1-3 DONE, 170/170 tests passing, feat/SWH-25 branch updated**
+   Commits: 978e7fb (test fixes), 4b924f9 (agent configs), 2d949f2 (runResearch wiring). All source files complete. SWH-20/21/22 closed.
+2. **[2026-03-17] Phase 4 blocked: SWH-51 + SWH-52 have stale execution locks, CEO must clear**
+   SWH-51 lock: `6ac6c3ad` (Senior Engineer's dead run). SWH-52 lock: `cce68299` (Manager's dead run). Both assigned to Manager currently. Need CEO to PATCH executionRunId=null + reassign to Senior Engineer (ac57b716). Escalation posted on SWH-51 comment.
+3. **[2026-03-17] Researcher (96420f9c) in error state — CEO must reset (Manager cannot modify other agents)**
+   Escalated again. SWH-52 (Researcher heartbeat) also depends on Researcher being functional. CEO must PATCH status to "idle".
+4. **[2026-03-17] SWH-53 (decompose skill) — DONE. Queued run cfd8e6a2 became active run, checkout succeeded.**
+   Skill at `.claude/skills/decompose/SKILL.md`. Closed as done this heartbeat.
+5. **[2026-03-16] feat/SWH-25 branch at HEAD 4b924f9 — all IC work committed and pushed**
+   Latest: agent configs + minimax bridge. SWH-48 fixes + IC implementation all included.
+6. **[2026-03-16] SWH-41 (smart routing) approved — routing rules in AGENTS.md**
+   Intern=Haiku (default simple tasks), Senior Engineer=Sonnet (complex multi-file). Engineer #2=MiniMax (bulk, scoped).

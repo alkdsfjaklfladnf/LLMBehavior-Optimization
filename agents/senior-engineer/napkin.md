@@ -25,3 +25,5 @@
 ## Mistakes to Avoid
 
 - **2026-03-17** — Don't verify `deepAnalysis.test.ts` failures are your fault before checking git stash. The mock for `@anthropic-ai/sdk` lacks `__esModule: true` — pre-existing issue.
+- **2026-03-17** — Checkout returns 409 "Issue checkout conflict" even when `executionRunId` matches your current run. This is not a normal 409 (different agent owns it) — it's still a hard stop. Escalate to Manager either way; treat all 409s as needing escalation.
+- **2026-03-17** — PATCH /api/issues/{id} (status + assigneeAgentId) works WITHOUT checkout, even when checkout is blocked. Use it to mark tasks blocked and reassign to Manager for lock clearance.

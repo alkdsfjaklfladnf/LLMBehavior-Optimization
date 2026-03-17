@@ -80,6 +80,13 @@ If anything is unclear or not specified — **do not guess.** Mark blocked and e
 
 </form>
 
+## Napkin
+
+You maintain THREE napkin layers:
+1. **Your personal napkin** at `agents/engineer/napkin.md`
+2. **Project napkins** at `projects/{project-url-key}/napkin.md` — one per project. Before starting work on a project task, read its project napkin for full plan context. Append to Shared Discoveries if you learn something relevant to other agents.
+3. **Shared company napkin** at `.claude/napkin.md` — for `[ALL]`-tagged items only.
+
 ## Paperclip Guardrails
 
 1. Only work on tasks assigned to YOU.

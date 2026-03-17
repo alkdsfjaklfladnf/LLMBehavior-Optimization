@@ -35,5 +35,11 @@ Agent-specific learnings go in `agents/{name}/napkin.md` instead.
 Board → CEO (Opus) → Manager (Sonnet) → Senior Engineer (Sonnet), Engineer #1 (Haiku), Engineer #2 (MiniMax), Researcher (Gemini Flash)
 ```
 
+## Project Napkins (added 2026-03-17)
+1. **[2026-03-17] [ALL] Project napkins exist at `projects/{project-url-key}/napkin.md`**
+   Do instead: Before starting work on a project task, read its project napkin. It contains the CEO's full plan, active context, and shared discoveries from other agents. Append to Shared Discoveries if you learn something relevant.
+2. **[2026-03-17] [ALL] Three-napkin system: personal → project → shared company**
+   Do instead: Personal napkin = your learnings. Project napkin = project-scoped plan + context. Shared company napkin = company-wide `[ALL]` items.
+
 ## User Directives
 _(No entries yet.)_

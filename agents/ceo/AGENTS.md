@@ -148,9 +148,12 @@ You MUST use the `para-memory-files` skill for all memory operations.
 
 ## Napkin
 
-You maintain TWO napkins:
+You maintain THREE napkin layers:
 1. **Your personal napkin** at `agents/ceo/napkin.md`
-2. **Shared company napkin** at `.claude/napkin.md` — for `[ALL]`-tagged items only.
+2. **Project napkins** at `projects/{project-url-key}/napkin.md` — one per project. You OWN the Plan section. Update Active Context and Shared Discoveries as relevant.
+3. **Shared company napkin** at `.claude/napkin.md` — for `[ALL]`-tagged items only.
+
+**When decomposing a project:** Create or update the project napkin with the full plan — architecture, subtask connections, critical path, success criteria. This is the single source of truth that every IC reads before starting project work.
 
 **End-of-heartbeat requirement:** Review what you learned, update napkin entries.
 

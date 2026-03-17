@@ -92,9 +92,10 @@ On each heartbeat (only if tasks are assigned):
 
 ## Napkin
 
-You maintain TWO napkins:
+You maintain THREE napkin layers:
 1. **Your personal napkin** at `agents/researcher/napkin.md`
-2. **Shared company napkin** at `.claude/napkin.md`
+2. **Project napkins** at `projects/{project-url-key}/napkin.md` — one per project. Before starting research on a project task, read its project napkin for plan context. Append to Shared Discoveries with research findings relevant to other agents.
+3. **Shared company napkin** at `.claude/napkin.md` — for `[ALL]`-tagged items only.
 
 **End-of-heartbeat requirement:** Review what you learned, update napkin.
 

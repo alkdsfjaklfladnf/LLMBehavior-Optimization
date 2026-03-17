@@ -43,20 +43,30 @@
    Do instead: After decomposing subtasks, reassign the parent to Manager Engineer for coordination.
 
 ## Project Context
-1. **[2026-03-17] Autonomous Skill Search Pipeline — near complete**
-   - Phase 1 (SWH-20): DONE. All 5 fetchers built, integrated, tests fixed.
-   - Phase 2 (SWH-21): 1 task left — SWH-34 (integration wiring) assigned to Senior Engineer.
-   - Phase 3 (SWH-22): DONE. Config schema, loader, wiring all complete.
-   - Phase 4 (SWH-23): blocked on SWH-34 + SWH-48. Manager owns.
-   - Critical path: SWH-48 (compilation fix, Manager) + SWH-34 (integration, Senior Eng) → SWH-23 unblocks → pipeline live.
-2. **[2026-03-17] Org restructure complete (SWH-49)**
-   - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini, cooldown).
-   - CIO role merged into CEO. Intern Engineer removed. Flat 3-level hierarchy.
-3. **[2026-03-17] Team status**
-   - Manager (Sonnet): running — owns SWH-48 (fix compilation), SWH-23 (phase 4)
-   - Senior Engineer (Sonnet): idle → SWH-34 assigned (integration wiring)
-   - Engineer #1 (Haiku): idle — no assignments
-   - Engineer #2 (MiniMax): idle — prior blocked tasks cleared
-   - Researcher (Gemini): idle — on cooldown per Board
-4. **[2026-03-16] Stale exec lock pattern: cancel-and-replace is fastest fix**
-   - Gemini agent dead runs are the source. May recur if Gemini agents take tasks again.
+1. **[2026-03-17] Onboarding SOP skill live (SWH-54)**
+   - `.claude/skills/onboarding-sop/SKILL.md` — GRAVITY-powered agent prompt compiler
+   - Invoke `/onboarding-sop` when hiring. Pairs with `paperclip-create-agent` for API side.
+   - 5 autonomy tiers: Strategic (Opus), Tactical (Sonnet), Execution (Haiku), Ultra-Scoped (MiniMax), Research (Gemini)
+   - Calibration examples, 7-check verification gate, model-specific guardrails
+2. **[2026-03-17] Three-napkin system live (SWH-50)**
+   - Personal napkins → Project napkins (`projects/{url-key}/napkin.md`) → Shared company napkin
+   - CEO owns Plan section. Manager owns Active Context. Any IC appends Shared Discoveries.
+   - MiniMax gets project context inlined in task specs (no tool-call waste).
+   - All 6 AGENTS.md files updated. Both active project napkins created.
+2. **[2026-03-17] Autonomous Skill Search Pipeline — Phase 4 active**
+   - Phase 1 (SWH-20): DONE.
+   - Phase 2 (SWH-21): DONE. SWH-34 (integration wiring) in_review.
+   - Phase 3 (SWH-22): DONE.
+   - Phase 4 (SWH-23): UNBLOCKED. SWH-51/52 cancelled (stale locks) → replaced by SWH-55 + SWH-56.
+   - Critical path: SWH-55 (reporter) → SWH-56 (heartbeat+CLI) → Phase 4 complete → pipeline live.
+3. **[2026-03-17] Org restructure complete (SWH-49)**
+   - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
+4. **[2026-03-17] Team status**
+   - Manager (Sonnet): owns SWH-23 (phase 4 tracking)
+   - Senior Engineer (Sonnet): SWH-55 (todo), SWH-56 (todo) — ready to checkout
+   - Engineer #1 (Haiku): idle
+   - Engineer #2 (MiniMax): idle
+   - Researcher (Gemini): reset to idle (was in error state)
+5. **[2026-03-17] Stale exec lock pattern: confirmed PATCH cannot clear executionRunId**
+   - Cancel-and-replace remains the only fix. Release endpoint also blocked (requires assignee match).
+   - Stale locks now from Manager runs too, not just Gemini. Any agent crash can cause it.
