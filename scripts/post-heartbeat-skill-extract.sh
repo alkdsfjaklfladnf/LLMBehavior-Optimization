@@ -10,6 +10,12 @@ if [ -z "${PAPERCLIP_AGENT_ID:-}" ]; then
   exit 0
 fi
 
+# Skill extraction requires OPENROUTER_API_KEY (calls free model via OpenRouter).
+# Agents without this key skip skill extraction silently.
+if [ -z "${OPENROUTER_API_KEY:-}" ]; then
+  exit 0
+fi
+
 # Read stdin JSON and extract transcript_path
 INPUT="$(cat)"
 TRANSCRIPT_PATH="$(echo "$INPUT" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('transcript_path', ''))" 2>/dev/null || true)"

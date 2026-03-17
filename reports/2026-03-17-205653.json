@@ -1,0 +1,320 @@
+{
+  "reportType": "research_digest",
+  "version": 1,
+  "report": {
+    "generatedAt": "2026-03-17T20:56:53.589Z",
+    "totalItemsInKb": 543,
+    "newItemsThisRun": 23,
+    "byCategory": {
+      "new_model": 95,
+      "training_technique": 18,
+      "tool_release": 34,
+      "industry_move": 41,
+      "regulatory_change": 43,
+      "other": 169,
+      "skill_tool": 43,
+      "prompt_technique": 32,
+      "workflow_automation": 32,
+      "cost_optimization": 15,
+      "competitive_intel": 14,
+      "monetization_opportunity": 7
+    },
+    "bySource": {
+      "huggingface_papers": 20,
+      "arxiv": 20,
+      "reddit": 350,
+      "hackernews": 31,
+      "youtube": 2
+    },
+    "flaggedForOps": [
+      {
+        "id": "hn_47418129",
+        "source": "hackernews",
+        "title": "Chainguard thinks most DevOps teams are solving container security the hard way",
+        "summary": "",
+        "url": "https://thenewstack.io/chainguard-os-packages-containers/",
+        "authors": [
+          "CrankyBear"
+        ],
+        "publishedAt": "2026-03-17T20:52:38.000Z",
+        "category": "other",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:35.820Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "hn_47418090",
+        "source": "hackernews",
+        "title": "Show HN: Vibecoding tool with Markdown docs, a browser UI and containerized YOLO",
+        "summary": "Sharing here very much in the spirit of being embarrassed by what I&#x27;m showing. I&#x27;m more excited about the ideas than the implementation. I&#x27;m very curious to hear about others building similar things, or trying out these types of tools.<p>The ideas are:<p>1. Use markdown for everything, even communicating with agents (dialogs) and orchestration patterns.\n2. Use the browser as the UI.\n3. Go full YOLO but every project lives in a Docker container where every single change generates an automatic git commit.<p>Honestly, I&#x27;m not sure who might be interested in it. I dream of this helping non-programmers build something locally and being able to peek through to see what the agent is doing. But then again, this requires to open the terminal and have Docker installed. That is a lot of friction. I&#x27;m thinking of building a cloud version.<p>If you made it this far, you can check it out here:<p><a href=\"https:&#x2F;&#x2F;buildwithvibey.com\" rel=\"nofollow\">https:&#x2F;&#x2F;buildwithvibey.com</a><p><a href=\"https:&#x2F;&#x2F;github.com&#x2F;altocodenl&#x2F;vibey\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;altocodenl&#x2F;vibey</a>",
+        "url": "https://news.ycombinator.com/item?id=47418090",
+        "authors": [
+          "fpereiro"
+        ],
+        "publishedAt": "2026-03-17T20:49:49.000Z",
+        "category": "skill_tool",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:35.820Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "hn_47418080",
+        "source": "hackernews",
+        "title": "I Read Cursor's Security Agent Prompts, So You Don't Have To",
+        "summary": "",
+        "url": "https://snyk.io/blog/cursor-security-agent-prompts/",
+        "authors": [
+          "rdegges"
+        ],
+        "publishedAt": "2026-03-17T20:49:07.000Z",
+        "category": "other",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:35.820Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "hn_47418076",
+        "source": "hackernews",
+        "title": "Show HN: Wombat, a Unix-style rwxd permissions for MCP tool calls",
+        "summary": "I have been using Linux since 2012. When I started seeing agents deleting production databases and pushing to main, I was like, why don&#x27;t we have chmod on this? We are supposed to be able to get a proper permission system for every action an agent makes.<p>Every file on a Unix system has rwx permissions. Every process has a user. We have that for decades. Agents in 2026 are running with the same access level as the developer who run them.<p>Wombat applies the Unix model to MCP tool calls. You declare rwxd permissions on resources in a manifest. The same push_files tool is allowed on feature branches and denied on main. It is a proxy that sits between Claude Code and your MCP servers. It checks permissions.json on every call, and either forwards or denies.<p>Zero ML, fully deterministic, audit log included, Plugin system for community MCP servers<p>GitHub: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;usewombat&#x2F;gateway\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;usewombat&#x2F;gateway</a>\nnpm: npx @usewombat&#x2F;gateway --help",
+        "url": "https://github.com/usewombat/gateway",
+        "authors": [
+          "johnchque"
+        ],
+        "publishedAt": "2026-03-17T20:48:57.000Z",
+        "category": "regulatory_change",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:35.820Z",
+        "relevanceScore": 15
+      },
+      {
+        "id": "hn_47417844",
+        "source": "hackernews",
+        "title": "We built a runtime security layer for AI agents (instead of prompt filtering)",
+        "summary": "",
+        "url": "https://github.com/AriKernel/arikernel",
+        "authors": [
+          "Arikernel"
+        ],
+        "publishedAt": "2026-03-17T20:27:15.000Z",
+        "category": "other",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:35.820Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "hn_47417740",
+        "source": "hackernews",
+        "title": "Show HN: Middleware for translating between AI agent protocols",
+        "summary": "I’ve been working on a problem that kept coming up while building multi-agent systems: \nagents don’t interoperate cleanly.<p>Even when two agents can technically connect, they often:\n- use different schemas\n- structure intent differently\n- break when assumptions don’t match<p>So you end up writing a lot of brittle glue code just to pass messages around.<p>I built a middleware layer to sit between agents and handle this:<p>- schema-aware translation between protocols\n- semantic mapping (so intent stays consistent across formats)\n- orchestration of agent-to-agent handoffs<p>The goal is to let agents communicate without forcing everything into a single standard \nor rewriting existing systems.<p>One thing I’m still figuring out is how far abstraction should go — \nat some point, “translation” can hide important differences instead of resolving them.<p>Curious how others are thinking about this:\n- Are you standardizing on one protocol?\n- Building internal adapters?\n- Or avoiding cross-agent interoperability altogether?<p>Would really appreciate any thoughts or criticism.<p>Project: <a href=\"https:&#x2F;&#x2F;www.useengram.com&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;www.useengram.com&#x2F;</a>",
+        "url": "https://github.com/kwstx/engram_translator",
+        "authors": [
+          "kwstx"
+        ],
+        "publishedAt": "2026-03-17T20:18:53.000Z",
+        "category": "workflow_automation",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:35.820Z",
+        "relevanceScore": 15
+      },
+      {
+        "id": "hn_47417729",
+        "source": "hackernews",
+        "title": "Aimploy – Agentic Professional Network",
+        "summary": "",
+        "url": "https://www.aimploy.co",
+        "authors": [
+          "Siddhartha29"
+        ],
+        "publishedAt": "2026-03-17T20:17:17.000Z",
+        "category": "other",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:35.820Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "hn_47417713",
+        "source": "hackernews",
+        "title": "DigitalOcean at Nvidia GTC 2026: Building the AI Factory for the Agentic Era",
+        "summary": "",
+        "url": "https://www.digitalocean.com/blog/building-ai-factory-for-agentic-era-nvidia-gtc",
+        "authors": [
+          "ky0ung"
+        ],
+        "publishedAt": "2026-03-17T20:16:26.000Z",
+        "category": "other",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:35.820Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "reddit_1773777503_lokeye-ai_Is_rentahuman_still_a_thing?_Are_ai_agents_hiring?",
+        "source": "reddit",
+        "title": "Is rentahuman still a thing? Are ai agents hiring?",
+        "summary": "",
+        "url": "https://www.reddit.com/r/AutoGPT/comments/1rwhj5w/is_rentahuman_still_a_thing_are_ai_agents_hiring/",
+        "authors": [
+          "lokeye-ai"
+        ],
+        "publishedAt": "2026-03-17T19:58:23.000Z",
+        "category": "industry_move",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:48.377Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "reddit_1773777163_jkoolcloud_[P]_Pre-execution_budget_enforcement_for_autonomou",
+        "source": "reddit",
+        "title": "[P] Pre-execution budget enforcement for autonomous agents — the concurrency problem with in-process counters",
+        "summary": "Most agent cost controls share the same failure mode: they observe or report spend *after* execution. Under concurrent agents sharing a budget, the window between \"check balance\" and \"commit usage\" lets multiple agents both proceed when only one should.\n\nThe fix requires atomic pre-execution reservation: lock estimated exposure before the action, commit actual after, release on failure. The semantics are identical to a two-phase commit.\n\nTwo agents checking the same balance at the same moment ca",
+        "url": "https://www.reddit.com/r/MachineLearning/comments/1rwhd8z/p_preexecution_budget_enforcement_for_autonomous/",
+        "authors": [
+          "jkoolcloud"
+        ],
+        "publishedAt": "2026-03-17T19:52:43.000Z",
+        "category": "cost_optimization",
+        "tags": [],
+        "flaggedForOps": true,
+        "fetchedAt": "2026-03-17T20:56:37.168Z",
+        "relevanceScore": 0
+      }
+    ],
+    "topItems": [
+      {
+        "id": "hf_paper_2603.15620",
+        "source": "huggingface_papers",
+        "title": "Towards Generalizable Robotic Manipulation in Dynamic Environments",
+        "summary": "Vision-Language-Action (VLA) models excel in static manipulation but struggle in dynamic environments with moving targets. This performance gap primarily stems from a scarcity of dynamic manipulation datasets and the reliance of mainstream VLAs on single-frame observations, restricting their spatiotemporal reasoning capabilities. To address this, we introduce DOMINO, a large-scale dataset and benchmark for generalizable dynamic manipulation, featuring 35 tasks with hierarchical complexities, ove",
+        "url": "https://huggingface.co/papers/2603.15620",
+        "authors": [
+          "Heng Fang",
+          "Shangru Li",
+          "Shuhan Wang",
+          "Xuanyang Xi",
+          "Dingkang Liang",
+          "Xiang Bai"
+        ],
+        "publishedAt": "2026-03-16T17:59:57.000Z",
+        "category": "industry_move",
+        "tags": [],
+        "flaggedForOps": false,
+        "fetchedAt": "2026-03-17T20:56:36.060Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "hf_paper_2603.15619",
+        "source": "huggingface_papers",
+        "title": "Mixture-of-Depths Attention",
+        "summary": "Scaling depth is a key driver for large language models (LLMs). Yet, as LLMs become deeper, they often suffer from signal degradation: informative features formed in shallow layers are gradually diluted by repeated residual updates, making them harder to recover in deeper layers. We introduce mixture-of-depths attention (MoDA), a mechanism that allows each attention head to attend to sequence KV pairs at the current layer and depth KV pairs from preceding layers. We further describe a hardware-e",
+        "url": "https://huggingface.co/papers/2603.15619",
+        "authors": [
+          "Lianghui Zhu",
+          "Yuxin Fang",
+          "Bencheng Liao",
+          "Shijie Wang",
+          "Tianheng Cheng",
+          "Zilong Huang",
+          "Chen Chen",
+          "Lai Wei",
+          "Yutao Zeng",
+          "Ya Wang",
+          "Yi Lin",
+          "Yu Li",
+          "Xinggang Wang"
+        ],
+        "publishedAt": "2026-03-16T17:59:55.000Z",
+        "category": "prompt_technique",
+        "tags": [],
+        "flaggedForOps": false,
+        "fetchedAt": "2026-03-17T20:56:36.060Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "hf_paper_2603.15618",
+        "source": "huggingface_papers",
+        "title": "Look Before Acting: Enhancing Vision Foundation Representations for Vision-Language-Action Models",
+        "summary": "Vision-Language-Action (VLA) models have recently emerged as a promising paradigm for robotic manipulation, in which reliable action prediction critically depends on accurately interpreting and integrating visual observations conditioned on language instructions. Although recent works have sought to enhance the visual capabilities of VLA models, most approaches treat the LLM backbone as a black box, providing limited insight into how visual information is grounded into action generation. Therefo",
+        "url": "https://huggingface.co/papers/2603.15618",
+        "authors": [
+          "Yulin Luo",
+          "Hao Chen",
+          "Zhuangzhe Wu",
+          "Bowen Sui",
+          "Jiaming Liu",
+          "Chenyang Gu",
+          "Zhuoyang Liu",
+          "Qiuxuan Feng",
+          "Jiale Yu",
+          "Shuo Gu",
+          "Peng Jia",
+          "Pheng-Ann Heng",
+          "Shanghang Zhang"
+        ],
+        "publishedAt": "2026-03-16T17:59:54.000Z",
+        "category": "prompt_technique",
+        "tags": [
+          "vision-language"
+        ],
+        "flaggedForOps": false,
+        "fetchedAt": "2026-03-17T20:56:36.060Z",
+        "relevanceScore": 5
+      },
+      {
+        "id": "hf_paper_2603.15617",
+        "source": "huggingface_papers",
+        "title": "HorizonMath: Measuring AI Progress Toward Mathematical Discovery with Automatic Verification",
+        "summary": "Can AI make progress on important, unsolved mathematical problems? Large language models are now capable of sophisticated mathematical and scientific reasoning, but whether they can perform novel research is still widely debated and underexplored. We introduce HorizonMath, a benchmark of over 100 predominantly unsolved problems spanning 8 domains in computational and applied mathematics, paired with an open-source evaluation framework for automated verification. Our benchmark targets a class of ",
+        "url": "https://huggingface.co/papers/2603.15617",
+        "authors": [
+          "Erik Y. Wang",
+          "Sumeet Motwani",
+          "James V. Roggeveen",
+          "Eliot Hodges",
+          "Dulhan Jayalath",
+          "Charles London",
+          "Kalyan Ramakrishnan",
+          "Flaviu Cipcigan",
+          "Philip Torr",
+          "Alessandro Abate"
+        ],
+        "publishedAt": "2026-03-16T17:59:53.000Z",
+        "category": "industry_move",
+        "tags": [],
+        "flaggedForOps": false,
+        "fetchedAt": "2026-03-17T20:56:36.060Z",
+        "relevanceScore": 0
+      },
+      {
+        "id": "hf_paper_2603.15616",
+        "source": "huggingface_papers",
+        "title": "GlyphPrinter: Region-Grouped Direct Preference Optimization for Glyph-Accurate Visual Text Rendering",
+        "summary": "Generating accurate glyphs for visual text rendering is essential yet challenging. Existing methods typically enhance text rendering by training on a large amount of high-quality scene text images, but the limited coverage of glyph variations and excessive stylization often compromise glyph accuracy, especially for complex or out-of-domain characters. Some methods leverage reinforcement learning to alleviate this issue, yet their reward models usually depend on text recognition systems that are ",
+        "url": "https://huggingface.co/papers/2603.15616",
+        "authors": [
+          "Xincheng Shuai",
+          "Ziye Li",
+          "Henghui Ding",
+          "Dacheng Tao"
+        ],
+        "publishedAt": "2026-03-16T17:59:31.000Z",
+        "category": "prompt_technique",
+        "tags": [],
+        "flaggedForOps": false,
+        "fetchedAt": "2026-03-17T20:56:36.060Z",
+        "relevanceScore": 0
+      }
+    ],
+    "highConvictionItems": [],
+    "analyzedCount": 0,
+    "rejectedCount": 0
+  }
+}
