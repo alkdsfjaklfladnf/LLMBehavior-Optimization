@@ -17,6 +17,7 @@ function makeItem(id: string, publishedAt = "2024-01-01T00:00:00Z"): ResearchIte
     tags: [],
     flaggedForOps: false,
     fetchedAt: new Date().toISOString(),
+    relevanceScore: 0,
   };
 }
 

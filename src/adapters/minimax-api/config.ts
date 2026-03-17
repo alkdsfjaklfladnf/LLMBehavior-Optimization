@@ -1,8 +1,8 @@
 import type { MinimaxApiConfig } from "./types";
 
 export const MINIMAX_ADAPTER_TYPE = "minimax_api";
-export const DEFAULT_BASE_URL = "https://api.minimaxi.chat/v1";
-export const DEFAULT_MODEL = "MiniMax-Text-01";
+export const DEFAULT_BASE_URL = "https://api.minimax.io/v1";
+export const DEFAULT_MODEL = "MiniMax-M2.5";
 export const DEFAULT_TIMEOUT_SEC = 120;
 export const MAX_ALLOWED_TOOL_CALLS = 15;
 export const DEFAULT_MAX_TOOL_CALLS = 14; // 1 reserved for complete_task

@@ -22,10 +22,8 @@ export { testEnvironment } from "./test";
 export const label = "Minimax API";
 
 export const models = [
-  { id: "MiniMax-Text-01", label: "MiniMax Text 01" },
-  { id: "abab6.5s-chat", label: "abab6.5s Chat" },
-  { id: "abab6.5-chat", label: "abab6.5 Chat" },
-  { id: "abab5.5-chat", label: "abab5.5 Chat (legacy)" },
+  { id: "MiniMax-M2.5", label: "MiniMax M2.5" },
+  { id: "MiniMax-Text-01", label: "MiniMax Text 01 (legacy)" },
 ];
 
 export const agentConfigurationDoc = `# minimax_api agent configuration

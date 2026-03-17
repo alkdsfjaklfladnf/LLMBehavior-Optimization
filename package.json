@@ -10,7 +10,8 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "eslint src tests --ext .ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "research": "ts-node scripts/runResearch.ts"
   },
   "keywords": [],
   "license": "UNLICENSED",
@@ -27,6 +28,7 @@
     "typescript": "^5.4.0"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.79.0",
     "fast-xml-parser": "^5.5.6"
   }
 }

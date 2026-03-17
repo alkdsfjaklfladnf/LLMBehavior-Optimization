@@ -150,7 +150,7 @@ async function callMinimax(
   messages: MinimaxMessage[],
   onLog: (stream: "stdout" | "stderr", chunk: string) => Promise<void>
 ): Promise<MinimaxApiResponse> {
-  const url = `${cfg.baseUrl}/text/chatcompletion_v2`;
+  const url = `${cfg.baseUrl}/chat/completions`;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     Authorization: `Bearer ${cfg.apiKey}`,
@@ -215,13 +215,23 @@ export async function execute(
   );
 
   // -------------------------------------------------------------------------
-  // Step 1: Fetch Paperclip task context (server-side — not Minimax's job)
+  // Step 1: Build system prompt
+  // If promptTemplate contains {{task.identifier}}, it needs variable
+  // substitution. If it does NOT (bridge pre-built it), use it as-is.
   // -------------------------------------------------------------------------
 
   let taskContext: string;
   let taskForUpdate: { id: string } | null = null;
 
-  if (taskId && token) {
+  const isPreBuiltPrompt =
+    cfg.promptTemplate && !cfg.promptTemplate.includes("{{task.identifier}}");
+
+  if (isPreBuiltPrompt) {
+    // Bridge already pre-fetched everything — use the prompt directly
+    taskContext = cfg.promptTemplate!;
+    taskForUpdate = taskId ? { id: taskId } : null;
+    await onLog("stdout", "[minimax-api] Using pre-built context from bridge\n");
+  } else if (taskId && token) {
     try {
       const { task, comments } = await fetchTaskContext(
         paperclipApiUrl,

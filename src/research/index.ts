@@ -1,19 +1,35 @@
 import { ResearchItem, ResearchReport, ALL_CATEGORIES, Category } from "./types";
 import { fetchHuggingFacePapers } from "./sources/huggingface";
 import { fetchArxivPapers } from "./sources/arxiv";
+import { fetchReddit } from "./sources/reddit";
+import { fetchTwitter } from "./sources/twitter";
+import { fetchHackerNews } from "./sources/hackernews";
+import { fetchYouTube } from "./sources/youtube";
+import { fetchWebSearch } from "./sources/websearch";
 import { KnowledgeBaseStore } from "./knowledgeBase";
+import { scoreRelevance } from "./categorizer";
+import { analyzeHighScoreItems } from "./deepAnalysis";
 
-export { ResearchItem, ResearchReport, Category } from "./types";
+export { ResearchItem, ResearchReport, Category, DeepAnalysis } from "./types";
 export { KnowledgeBaseStore } from "./knowledgeBase";
 export { categorize, flagForOps } from "./categorizer";
 
 export interface RunResearchOptions {
   kbPath?: string;
-  hfLimit?: number;
-  arxivLimit?: number;
   /** Suppress console output. */
   silent?: boolean;
 }
+
+/** All supported sources. */
+const ALL_SOURCES = [
+  "huggingface_papers",
+  "arxiv",
+  "twitter",
+  "reddit",
+  "hackernews",
+  "youtube",
+  "websearch",
+] as const;
 
 /**
  * Fetch AI news from all sources, categorize, store in the knowledge base,
@@ -26,9 +42,22 @@ export async function runResearch(
   const log = opts.silent ? () => {} : console.log.bind(console);
 
   log("[research] Fetching HuggingFace papers...");
-  const [hfItems, arxivItems] = await Promise.allSettled([
-    fetchHuggingFacePapers(opts.hfLimit ?? 20),
-    fetchArxivPapers(opts.arxivLimit ?? 20),
+  const [
+    hfItems,
+    arxivItems,
+    redditItems,
+    twitterItems,
+    hackernewsItems,
+    youtubeItems,
+    websearchItems,
+  ] = await Promise.allSettled([
+    fetchHuggingFacePapers(),
+    fetchArxivPapers(),
+    fetchReddit(),
+    fetchTwitter(),
+    fetchHackerNews(),
+    fetchYouTube(["@lexfridman"]),
+    fetchWebSearch(["AI news", "LLM developments"]),
   ]);
 
   const allNew: ResearchItem[] = [];
@@ -47,10 +76,62 @@ export async function runResearch(
     console.error("[research] arXiv fetch failed:", arxivItems.reason);
   }
 
-  const newCount = store.save(allNew);
+  if (redditItems.status === "fulfilled") {
+    log(`[research] Reddit: ${redditItems.value.length} items fetched`);
+    allNew.push(...redditItems.value);
+  } else {
+    console.error("[research] Reddit fetch failed:", redditItems.reason);
+  }
+
+  if (twitterItems.status === "fulfilled") {
+    log(`[research] Twitter: ${twitterItems.value.length} items fetched`);
+    allNew.push(...twitterItems.value);
+  } else {
+    console.error("[research] Twitter fetch failed:", twitterItems.reason);
+  }
+
+  if (hackernewsItems.status === "fulfilled") {
+    log(`[research] Hackernews: ${hackernewsItems.value.length} items fetched`);
+    allNew.push(...hackernewsItems.value);
+  } else {
+    console.error("[research] Hackernews fetch failed:", hackernewsItems.reason);
+  }
+
+  if (youtubeItems.status === "fulfilled") {
+    log(`[research] YouTube: ${youtubeItems.value.length} items fetched`);
+    allNew.push(...youtubeItems.value);
+  } else {
+    console.error("[research] YouTube fetch failed:", youtubeItems.reason);
+  }
+
+  if (websearchItems.status === "fulfilled") {
+    log(`[research] Websearch: ${websearchItems.value.length} items fetched`);
+    allNew.push(...websearchItems.value);
+  } else {
+    console.error("[research] Websearch fetch failed:", websearchItems.reason);
+  }
+
+  // Tier 1: Score all items by SWH stack proximity
+  for (const item of allNew) {
+    item.relevanceScore = scoreRelevance(item.title, item.summary);
+  }
+  log(`[research] Scored ${allNew.length} items`);
+
+  // Tier 2: Deep analysis on high-score items (relevanceScore >= 80)
+  const analyzedCount = allNew.filter((i) => i.relevanceScore >= 80).length;
+  log(`[research] Running Tier 2 deep analysis on ${analyzedCount} candidates...`);
+  const allItems = await analyzeHighScoreItems(allNew);
+
+  const highConvictionItems = allItems.filter((i) => i.deepAnalysis !== undefined);
+  const rejectedCount = analyzedCount - highConvictionItems.length;
+  log(`[research] Tier 2: ${highConvictionItems.length} high-conviction, ${rejectedCount} rejected`);
+
+  const newCount = store.save(allItems);
   log(`[research] ${newCount} new items added to knowledge base`);
 
   const kb = store.load();
+
+  // Compute byCategory
   const byCategory = Object.fromEntries(
     ALL_CATEGORIES.map((c) => [c, 0])
   ) as Record<Category, number>;
@@ -58,20 +139,40 @@ export async function runResearch(
     byCategory[item.category] = (byCategory[item.category] ?? 0) + 1;
   }
 
-  const flaggedForOps = allNew
-    .filter((i) => i.flaggedForOps)
+  // Compute bySource
+  const bySource = Object.fromEntries(
+    ALL_SOURCES.map((s) => [s, 0])
+  ) as Record<ResearchItem["source"], number>;
+  for (const item of allItems) {
+    bySource[item.source] = (bySource[item.source] ?? 0) + 1;
+  }
+
+  // flaggedForOps: high-conviction items first, then other ops-flagged items
+  const highConvictionIds = new Set(highConvictionItems.map((i) => i.id));
+  const flaggedForOps = [
+    ...highConvictionItems,
+    ...allItems.filter((i) => i.flaggedForOps && !highConvictionIds.has(i.id)),
+  ]
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
     .slice(0, 10);
 
-  const topItems = allNew.slice(0, 5);
+  // topItems: high-conviction items first, then fill remaining slots
+  const topItems = [
+    ...highConvictionItems,
+    ...allItems.filter((i) => !highConvictionIds.has(i.id)),
+  ].slice(0, 5);
 
   return {
     generatedAt: new Date().toISOString(),
     totalItemsInKb: kb.items.length,
     newItemsThisRun: newCount,
     byCategory,
+    bySource,
     flaggedForOps,
     topItems,
+    highConvictionItems,
+    analyzedCount,
+    rejectedCount,
   };
 }
 
@@ -84,12 +185,28 @@ export function formatReport(report: ResearchReport): string {
     `## Summary`,
     `- **New items this run:** ${report.newItemsThisRun}`,
     `- **Total in knowledge base:** ${report.totalItemsInKb}`,
+    `- **Tier 2 analyzed:** ${report.analyzedCount} (${report.highConvictionItems.length} passed, ${report.rejectedCount} rejected)`,
     ``,
     `## By Category`,
     ...Object.entries(report.byCategory).map(
       ([cat, count]) => `- ${cat}: ${count}`
     ),
+    ``,
+    `## By Source`,
+    ...Object.entries(report.bySource).map(
+      ([source, count]) => `- ${source}: ${count}`
+    ),
   ];
+
+  if (report.highConvictionItems.length > 0) {
+    lines.push(``, `## High Conviction Items (${report.highConvictionItems.length})`);
+    for (const item of report.highConvictionItems) {
+      lines.push(``, `### ${item.title}`);
+      lines.push(`- Source: ${item.source} | Category: ${item.category} | Conviction: ${item.deepAnalysis!.conviction}`);
+      lines.push(`- URL: ${item.url}`);
+      lines.push(`- ${item.deepAnalysis!.digest}`);
+    }
+  }
 
   if (report.flaggedForOps.length > 0) {
     lines.push(``, `## Flagged for Ops (${report.flaggedForOps.length})`);
