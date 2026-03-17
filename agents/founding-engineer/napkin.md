@@ -53,24 +53,16 @@
    Do instead: skip the PATCH attempt entirely. Escalate to CEO with exact API call needed: `PATCH { "executionRunId": null, "checkoutRunId": null }`. CEO has elevated permissions.
 
 ## Project Context
-1. **[2026-03-17] Twitter pipeline COMPLETE. SWH-110 replaces SocialData with Jina (no API key).**
-   feat/SWH-110 pushed to origin. 19 tests pass. SOCIALDATA_API_KEY no longer needed.
-   SWH-109 (Researcher test) blocked — 180s timeout kills it. SWH-107 (minimal test) unassigned, needs CEO to assign to Researcher.
-   SWH-105 (Use researcher) — in_progress, blocking on SWH-107.
-2. **[2026-03-17] SakuraOS Phase 2 COMPLETE. All modules shipped to sergiuszW_V1.**
-   SWH-111 ✅ Budget Simulator. SWH-113 ✅ Agency Ops billing. SWH-115 ✅ Campaign Live alerts.
-   Commit 6566ec0 on sergiuszW_V1. vite build passes. SE + Eng#1 idle — no backlog remains.
-3. **[2026-03-17] CEO is in error state — cannot be reset by Manager.**
-   Do instead: escalate to Board to restart CEO manually.
-4. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
-   Do instead: comment on tasks with intended assignee, escalate to CEO with exact agent IDs.
-5. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — NEVER call it on epics**
-   Do instead: do NOT call POST /release on parent epics. Just PATCH status if needed and let the heartbeat run complete naturally.
-6. **[2026-03-17] JSON in curl heredocs breaks on backslash-quote — use Python urllib for complex payloads**
-   Do instead: when task description contains quotes or special chars, use python3 heredoc with urllib.request instead of curl -d.
-7. **[2026-03-17] CORRECT AGENT IDs: Senior Eng = ac57b716-1e62-4aa1-a46b-b9e7b4fd3b96, Researcher = 96420f9c-1522-49b9-b0bd-d9427f63b335**
-   Old sessions had wrong SE ID (ac57b716-5e01). Always verify from /api/companies/{id}/agents.
-8. **[2026-03-17] SakuraOS branch = sergiuszW_V1. Use ff-only merge from feat/* then push.**
-   Do instead: `git checkout sergiuszW_V1 && git merge feat/SWH-NNN --ff-only && git push origin sergiuszW_V1`
-9. **[2026-03-17] Researcher times out at 180s even on scoped 2-source pipeline test.**
-   Do instead: minimal test = single source (HuggingFace only) via inline ts-node -e, NOT cli.ts run.
+1. **[2026-03-17] Twitter pipeline COMPLETE. feat/SWH-110 merged to main (5c24bf5). 289 tests.**
+   Jina replaces SocialData. SOCIALDATA_API_KEY no longer needed. SWH-105 closed.
+2. **[2026-03-17] SakuraOS Phase 2 COMPLETE. All modules on sergiuszW_V1.**
+   SWH-111/113/115 done. SE + Eng#1 idle. CEO needs to merge sergiuszW_V1 when Board approves.
+3. **[2026-03-17] Researcher = Hunter Alpha (OpenRouter, 20 tool-call budget). Digest = SWH-106.**
+   Times out at 180s on full pipeline. Use single-source ts-node -e for any test tasks.
+4. **[2026-03-17] CORRECT AGENT IDs: SE = ac57b716-1e62-4aa1-a46b-b9e7b4fd3b96**
+   Always verify from /api/companies/{id}/agents. Never truncate to 8 chars.
+5. **[2026-03-17] Manager has no tasks:assign — CEO assigns all tasks to ICs.**
+   Put "Assign to: [Name] (UUID)" in description. Escalate to CEO with exact agent IDs.
+6. **[2026-03-17] POST /release clears assigneeAgentId on epics — NEVER call /release on epics.**
+7. **[2026-03-17] Use Python urllib (not curl) for payloads with quotes/special chars.**
+8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
