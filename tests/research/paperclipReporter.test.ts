@@ -59,6 +59,7 @@ const makeReport = (overrides: Partial<ResearchReport> = {}): ResearchReport => 
     huggingface_papers: 3,
     arxiv: 4,
     twitter: 1,
+    twitter_profiles: 0,
     websearch: 1,
     youtube: 0,
     hackernews: 1,

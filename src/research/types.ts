@@ -33,6 +33,7 @@ export interface ResearchItem {
     | "huggingface_papers"
     | "arxiv"
     | "twitter"
+    | "twitter_profiles"
     | "websearch"
     | "youtube"
     | "hackernews"

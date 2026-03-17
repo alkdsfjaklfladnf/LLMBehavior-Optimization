@@ -14,6 +14,11 @@ export interface SearchDirection {
 export interface SourceConfig {
   reddit?: { subreddits: string[]; postsPerSub: number };
   twitter?: { engine: string; resultsPerQuery: number };
+  twitter_profiles?: {
+    profiles: string[];
+    adapterType: 'socialdata';
+    resultsPerProfile: number;
+  };
   youtube?: { channelIds: string[]; maxAgeDays: number };
   hackernews?: { topN: number; filterByKeywords: boolean };
   websearch?: { queriesPerDirection: number; keepRate: number };
