@@ -60,12 +60,11 @@
    - Phase 5 (A/B testing) deferred 2+ weeks.
 3. **[2026-03-17] Org restructure complete (SWH-49)**
    - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
-4. **[2026-03-17] Team status (updated post-SWH-67 assignment)**
-   - Manager (Sonnet): SWH-67 in_progress (tracking self-improving skills), SWH-57 in_progress, SWH-63 blocked.
-   - Senior Engineer (Sonnet): SWH-70 blocked (Phase 2 extractor, waiting SWH-69), SWH-71 blocked (Phase 3 hook, waiting SWH-70).
-   - Engineer #1 (Haiku): SWH-69 todo HIGH (Phase 1 scaffolding — critical path), SWH-66 todo, SWH-72 blocked, SWH-73 blocked.
-   - Engineer #2 (MiniMax): idle.
-   - Researcher (Gemini): `error` state. Heartbeat enabled.
+4. **[2026-03-17] Team status (updated end-of-session)**
+   - All agents: running. All SWH-67 subtasks DONE.
+   - Only open issue: SWH-66 (blocked — research pipeline external API failures).
+   - Engineer #2 (MiniMax): idle. Researcher (Gemini): running but no assignments.
+   - Two open PRs awaiting Board review: PR #6 (self-improving skills), PR #5 (routing stats).
 5. **[2026-03-17] `#direct` fast-path shipped (SWH-64)**
    - CEO can tag clear tasks `#direct` and assign directly to Senior Engineer, skipping Manager decomposition.
    - Manager heartbeat step 3 now checks for `#direct` + `in_review` issues for code review.
@@ -73,9 +72,13 @@
    - Cancel-and-replace remains the only fix. PATCH and release both blocked.
    - Must checkout the issue FIRST before reassigning (ownership conflict otherwise).
    - Stale locks from any agent crash. SWH-58 was 3rd cancel-and-replace this session.
-7. **[2026-03-17] Self-improving skills system — ALL PHASES ASSIGNED (SWH-67)**
+7. **[2026-03-17] Self-improving skills system — SHIPPED (SWH-67 done)**
+   - All 5 phases complete: scaffolding, extractor, hook, AGENTS.md edits, pruner.
+   - PR #6 open on feat/SWH-71. Awaiting Board merge.
    - Architecture: SessionEnd hook → skill extractor (TS) → Haiku API → skill files in `agents/{name}/skills/`
-   - 5 subtasks created by Manager, all assigned by CEO this heartbeat.
-   - Critical path: SWH-69 (Haiku) → SWH-70 (Sonnet) → SWH-71 (Sonnet)
-   - Parallel after SWH-69: SWH-72 (Haiku, AGENTS.md edits), SWH-73 (Haiku, pruner)
-   - When SWH-69 completes: Manager must unblock SWH-70, SWH-72, SWH-73.
+8. **[2026-03-17] SWH-66 blocked — research pipeline external deps broken**
+   - YouTube feed: 404. Reddit: double /r/ URL bug. Jina web search: 401 auth. Bird CLI: missing.
+   - Needs bug-fix task if Board wants pipeline operational.
+9. **[2026-03-17] Next roadmap items (not started)**
+   - Napkin → RAG (QMD-based recall system) — Board approved concept.
+   - TLA+ Code Review — idea stage, needs Researcher investigation first.
