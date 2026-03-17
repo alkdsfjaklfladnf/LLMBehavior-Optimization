@@ -53,20 +53,18 @@
    Do instead: skip the PATCH attempt entirely. Escalate to CEO with exact API call needed: `PATCH { "executionRunId": null, "checkoutRunId": null }`. CEO has elevated permissions.
 
 ## Project Context
-1. **[2026-03-17] SWH-17 Phases 1-4 COMPLETE. 241 tests passing. PR#4 merged, PR#5 open feat/SWH-61**
-   SWH-34 ✅. SWH-57 routing stats ✅. SWH-67 self-improving skills ✅ PR#6 open feat/SWH-71→main.
-2. **[2026-03-17] SWH-67 Self-Improving Skill — COMPLETE ✅. PR#6 open feat/SWH-71→main**
-   All 5 phases done. src/skills/{types,parser,extractor,cli,prune,prune-cli}.ts. SessionEnd hook in settings.local.json. All 6 AGENTS.md updated.
-3. **[2026-03-17] SWH-66 DONE. SWH-74 created for research pipeline source bug-fixes**
-   HuggingFace ✅ arXiv ✅. Reddit double /r/ bug, YouTube 404, Jina 401 (missing JINA_API_KEY), Bird CLI missing.
-   SWH-74 (backlog) tracks fixes. Assign to Senior Engineer when Board wants pipeline operational.
-4. **[2026-03-17] src/telegram/bot.ts — untracked, bot is live**
-   Full two-way Telegram bot implemented. Needs its own feature branch + commit. Do NOT commit to feat/SWH-58. Create feat/telegram-bot.
-5. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
+1. **[2026-03-17] ALL SESSION WORK MERGED TO MAIN (4c45f4c). 245 tests passing.**
+   SWH-61 routing stats ✅. SWH-69-73 self-improving skills ✅. SWH-74 source fixes ✅. Research team project → completed.
+   PRs #5 (feat/SWH-61) and #6 (feat/SWH-71) are superseded — Board can close them.
+2. **[2026-03-17] src/telegram/bot.ts — merged to main via feat/SWH-74**
+   Full two-way Telegram bot is in main. Needs Telegram bot token + chat ID from user to go live.
+3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
    Do instead: comment on tasks with intended assignee, escalate to CEO with exact agent IDs.
-6. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — need CEO re-assign**
+4. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — need CEO re-assign**
    Do instead: after releasing a task, immediately ask CEO to re-assign. Don't release parent epics until all children done.
-7. **[2026-03-17] data/ directory is gitignored — routing stats JSON is runtime-only**
+5. **[2026-03-17] data/ directory is gitignored — routing stats JSON is runtime-only**
    Do instead: don't try to commit anything in data/. The store's load() handles missing file gracefully.
-8. **[2026-03-17] JSON in curl heredocs breaks on backslash-quote — use Python urllib for complex payloads**
+6. **[2026-03-17] JSON in curl heredocs breaks on backslash-quote — use Python urllib for complex payloads**
    Do instead: when task description contains quotes or special chars, use python3 -c with urllib.request instead of curl -d.
+7. **[2026-03-17] Project PATCH endpoint is `/api/projects/{id}`, NOT `/api/companies/{companyId}/projects/{id}`**
+   Do instead: use `PATCH $PAPERCLIP_API_URL/api/projects/{projectId}` to update project status/fields.
