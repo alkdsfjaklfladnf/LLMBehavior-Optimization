@@ -70,6 +70,10 @@ export interface ResearchReport {
   totalItemsInKb: number;
   newItemsThisRun: number;
   byCategory: Record<Category, number>;
+  bySource: Record<ResearchItem['source'], number>;
   flaggedForOps: ResearchItem[];
   topItems: ResearchItem[];
+  highConvictionItems: ResearchItem[]; // Items that passed 90+ conviction deep analysis
+  analyzedCount: number;               // How many items went through Tier 2 deep analysis
+  rejectedCount: number;               // How many Tier 2 items were rejected (conviction < 90)
 }
