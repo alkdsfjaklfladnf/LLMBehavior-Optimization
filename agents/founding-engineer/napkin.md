@@ -58,10 +58,13 @@
    PRs #5 (feat/SWH-61) and #6 (feat/SWH-71) are superseded — content already in main. Board can close stale PRs.
    SWH-75 (GitHub repos + clear backlog): all blockers cleared, waiting CEO to close it. Researcher in error state.
 2. **[2026-03-17] Twitter Profile Monitor Pipeline (SWH-77/79) — active.**
-   SWH-80 ✅ reviewed+pushed feat/SWH-80. SWH-82 unblocked → todo (Engineer #1).
-   SWH-81 todo (Senior Engineer). SWH-83 still blocked (needs 80+81+82).
-   Manager next: review SWH-81 when done, review SWH-82 when done, then unblock SWH-83. Merge feat/SWH-80 (and subsequent) to main when all phases done.
-   Board still needs SOCIALDATA_API_KEY env var.
+   SWH-80 ✅ SWH-81 ✅ both merged to main (8ccd1a5). 281 tests passing.
+   SWH-82 todo (Engineer #1). SWH-83 blocked (needs SWH-82).
+   Manager next: review SWH-82 when done, unblock SWH-83. Board still needs SOCIALDATA_API_KEY env var.
+3. **[2026-03-17] SakuraOS Phase 1 decomposed (SWH-85 done).**
+   SWH-91 (Sales Pipeline → Eng#1) + SWH-92 (Projects & Tasks → Eng#1) created unassigned.
+   CEO must assign both to Engineer #1 (9717f883-50ff-4cc2-ad15-a53068b0a17c).
+   SWH-86 (Phase 2) has queued run — will fire in next heartbeat automatically.
 2. **[2026-03-17] src/telegram/bot.ts — merged to main via feat/SWH-74**
    Full two-way Telegram bot is in main. Needs Telegram bot token + chat ID from user to go live.
 3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
