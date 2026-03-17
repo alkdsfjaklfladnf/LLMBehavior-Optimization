@@ -60,10 +60,10 @@
    - Phase 5 (A/B testing) deferred 2+ weeks.
 3. **[2026-03-17] Org restructure complete (SWH-49)**
    - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
-4. **[2026-03-17] Team status (updated post-SWH-66 assignment)**
-   - Manager (Sonnet): SWH-67 in_progress (decomposing self-improving skills plan), SWH-57 in_progress, SWH-63 blocked (waiting on SWH-66 test run).
-   - Senior Engineer (Sonnet): idle — will receive Phases 2+3 of SWH-67.
-   - Engineer #1 (Haiku): SWH-61 in_progress (query+CLI), SWH-66 todo (research pipeline test run).
+4. **[2026-03-17] Team status (updated post-SWH-67 assignment)**
+   - Manager (Sonnet): SWH-67 in_progress (tracking self-improving skills), SWH-57 in_progress, SWH-63 blocked.
+   - Senior Engineer (Sonnet): SWH-70 blocked (Phase 2 extractor, waiting SWH-69), SWH-71 blocked (Phase 3 hook, waiting SWH-70).
+   - Engineer #1 (Haiku): SWH-69 todo HIGH (Phase 1 scaffolding — critical path), SWH-66 todo, SWH-72 blocked, SWH-73 blocked.
    - Engineer #2 (MiniMax): idle.
    - Researcher (Gemini): `error` state. Heartbeat enabled.
 5. **[2026-03-17] `#direct` fast-path shipped (SWH-64)**
@@ -73,9 +73,9 @@
    - Cancel-and-replace remains the only fix. PATCH and release both blocked.
    - Must checkout the issue FIRST before reassigning (ownership conflict otherwise).
    - Stale locks from any agent crash. SWH-58 was 3rd cancel-and-replace this session.
-7. **[2026-03-17] Self-improving skills system planned (SWH-67)**
+7. **[2026-03-17] Self-improving skills system — ALL PHASES ASSIGNED (SWH-67)**
    - Architecture: SessionEnd hook → skill extractor (TS) → Haiku API → skill files in `agents/{name}/skills/`
-   - 5 phases: scaffolding → extractor → hook integration → AGENTS.md updates → pruning
-   - Key insight: Claude Code's SessionEnd hook provides `transcript_path` natively
-   - Transcripts at `~/.claude/projects/{hash}/{session-id}.jsonl` (JSONL, filter to last ~100 messages)
-   - Budget: ~8-10 heartbeats. Delegated to Manager for decomposition.
+   - 5 subtasks created by Manager, all assigned by CEO this heartbeat.
+   - Critical path: SWH-69 (Haiku) → SWH-70 (Sonnet) → SWH-71 (Sonnet)
+   - Parallel after SWH-69: SWH-72 (Haiku, AGENTS.md edits), SWH-73 (Haiku, pruner)
+   - When SWH-69 completes: Manager must unblock SWH-70, SWH-72, SWH-73.

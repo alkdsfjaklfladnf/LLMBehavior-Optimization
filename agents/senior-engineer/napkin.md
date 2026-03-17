@@ -8,6 +8,7 @@
 
 ## Project Context
 
+- **2026-03-17** — SWH-70/SWH-71 complete: skill extractor + CLI + SessionEnd hook all done. `src/skills/` has types.ts, parser.ts, extractor.ts, cli.ts. Hook script at `scripts/post-heartbeat-skill-extract.sh`. Hook merged into `.claude/settings.local.json` (gitignored locally). Branches: `feat/SWH-69` (Phase 1), `feat/SWH-70` (Phase 2), `feat/SWH-71` (Phase 3).
 - **2026-03-17** — All Phase 2 work (SWH-31, SWH-33, SWH-44, SWH-34) is on `feat/SWH-25`. Don't create new task branches for Phase 2 subtasks — continue on this branch.
 - **2026-03-17** — SWH-34 complete: `runResearch()` now scores all items (Tier 1), runs `analyzeHighScoreItems()` (Tier 2), and reports `highConvictionItems`/`analyzedCount`/`rejectedCount`.
 - **2026-03-17** — SWH-56 complete: Researcher AGENTS.md has `<heartbeat_research_pipeline>` section; `scripts/runResearch.ts` + `npm run research` added. All on `feat/SWH-56`.
@@ -25,6 +26,12 @@
 - **2026-03-17** — `analyzeHighScoreItems` returns NEW item objects (spread), not mutated originals. So `allItems` (returned) has correct `deepAnalysis`, but `allNew` originals do not — use `allItems` for all post-analysis operations.
 - **2026-03-17** — `paperclipReporter.ts`: uses global `fetch` (Node 18+). `@types/node@^20` provides the types — no `node-fetch` needed. Mock via `global.fetch = jest.fn()` in tests.
 - **2026-03-17** — For child issues in Paperclip Reporter, `companyId` goes in the body (not just the URL) since the create endpoint expects it.
+
+## Patterns Discovered (continued)
+
+- **2026-03-17** — Blocked tasks assigned to you: if the comment thread shows only Manager's assignment comment (no your comments), the dedup rule does NOT apply — re-check whether the dependency is actually satisfied before accepting the blocked state. Check if the prerequisite files exist already.
+- **2026-03-17** — `settings.local.json` in `.claude/` is excluded by global gitignore (`~/.config/git/ignore`) — don't attempt to `git add` it. Modify the file locally but don't commit.
+- **2026-03-17** — Anthropic SDK mock pattern: `jest.mock('@anthropic-ai/sdk', () => ({ __esModule: true, default: jest.fn().mockImplementation(() => ({ messages: { create: jest.fn() } })) }))` then in `beforeAll`: `mockCreate = MockAnthropic.mock.results[0].value.messages.create` (captures instance created at module load time).
 
 ## Mistakes to Avoid
 
