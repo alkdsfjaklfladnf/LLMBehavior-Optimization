@@ -9,8 +9,8 @@
 ## Decisions Made
 1. **[2026-03-16] CEO = coordinator, not implementer (SWH-40)**
    Rationale: Board directive. All parent/tracking tasks reassigned to Manager Engineer. CEO approves, unblocks, hires. Zero implementation tasks.
-2. **[2026-03-17] Intern Engineer = sole IC (Gemini agents unreliable)**
-   Rationale: Both Gemini agents (Engineer + Researcher) repeatedly error. Reassigned all tasks to Intern. Intern completed 3 tasks successfully — proven reliable. Gemini agents reset to idle with no assignments as backup.
+2. **[2026-03-17] Researcher now on Hunter Alpha (formerly Gemini — unreliable)**
+   Rationale: Researcher switched to Hunter Alpha model via OpenRouter. SWH-107 (minimal HuggingFace test) assigned as first real test. If it fails again, escalate to Board.
 3. **[2026-03-16] Researcher = research only, never implementation**
    Rationale: Researcher explicitly refused TypeScript implementation (SWH-32/33). Correctly scoped — research role, not IC engineer. All implementation goes to Engineer/Intern Engineer.
 4. **[2026-03-17] Manager has task assignment — role changed to `pm`**
@@ -58,16 +58,12 @@
    - Pipeline confirmed live: 7 sources, 8 directions, two-tier analysis, Paperclip reporter.
    - Researcher heartbeat = 1800s (30 min). Plan says 6h — Board to adjust `intervalSec` to 21600.
    - Phase 5 (A/B testing) deferred 2+ weeks.
-3. **[2026-03-17] Org restructure complete (SWH-49)**
-   - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax), Researcher(Gemini).
-4. **[2026-03-17] Twitter Scraper — research done, implementation in flight (SWH-77)**
+3. **[2026-03-17] Org restructure complete (SWH-49). Updated 2026-03-17.**
+   - Board→CEO(Opus)→Manager(Sonnet)→Senior Eng(Sonnet), Eng #1(Haiku), Eng #2(MiniMax/OpenRouter), Intern(Nemotron/OpenRouter), Intern(Healer/OpenRouter), Researcher(Hunter Alpha/OpenRouter 1M ctx).
+4. **[2026-03-17] Twitter Scraper — SocialData replaced with Jina (SWH-110 done)**
    - Board directive: monitor 25 AI Twitter profiles, score tweets (signal/noise/clickbait), backfill 33 days.
-   - **Scraping method decided: SocialData API** ($0.20/1000 tweets). Board needs to set `SOCIALDATA_API_KEY`.
-   - SWH-78 closed (research). Manager did research directly (Researcher in error state).
-   - SWH-80 + SWH-81 → Senior Engineer (critical, parallel — fetcher + scorer)
-   - SWH-82 → Engineer #1 (blocked on SWH-80 — backfill engine)
-   - SWH-83 → Engineer #1 (blocked on SWH-80+81+82 — integration)
-   - SWH-77/79 → Manager tracking. Project napkin updated.
+   - **SocialData API eliminated.** SWH-110 shipped Jina-based scraper on `feat/SWH-110`. No paid API needed.
+   - SWH-80/81 done (fetcher + scorer). SWH-110 done (Jina replacement).
    - Extends existing research pipeline in Skill_Building_Team repo.
 5. **[2026-03-17] `#direct` fast-path shipped (SWH-64)**
    - CEO can tag clear tasks `#direct` and assign directly to Senior Engineer, skipping Manager decomposition.
@@ -83,16 +79,13 @@
 8. **[2026-03-17] SWH-66 closed → SWH-74 created for pipeline bug fixes**
    - YouTube 404, Reddit double /r/, Jina 401, Bird CLI missing.
    - SWH-74 assigned to Senior Engineer. Well-scoped by Manager with 4 fix specs + tests.
-9. **[2026-03-17] SakuraOS Phase 2 — Architecture + Delegation complete (SWH-84)**
+9. **[2026-03-17] SakuraOS Phase 2 — CMO fix tasks all done**
    - React 19 + Vite + Zustand agency OS. 54 tools exist (Phase 1 done). Phase 2 = operations layer.
-   - 9 new modules: Benchmark Simulation Engine, Sales Pipeline, Projects & Tasks, Time & Billing, Campaign Live, Creative Studio, Social Media, Email Campaigns, Activity Feed.
-   - 5 phase tasks created: SWH-85 (Foundation), SWH-86 (Revenue), SWH-87 (Campaign Ops), SWH-88 (Communication), SWH-89 (Polish). All assigned to Manager for decomposition.
-   - CMO hire submitted: agent `b93fb4e9-e636-401f-9bd8-d47307328e40`, approval `643149bd-9585-4c1a-8d6b-022dff043263`. Board provides system prompt.
-   - CMO infrastructure: `agents/cmo/AGENTS.md` placeholder + `agents/cmo/napkin.md` created.
-   - Testing without API keys: YES — extend "Load Sample Data" pattern to all modules.
+   - CMO hire: agent `b93fb4e9`, approved. `agents/cmo/` infrastructure in place.
    - Repo: https://github.com/feldizm/SakuraOS branch `sergiuszW_V1`. NEVER merge without Board permission.
    - Project napkin: `projects/sakura-os/napkin.md`
-   - SWH-84 reassigned to Board for plan review.
+   - **All CMO-review fix tasks done:** SWH-111 ✅, SWH-112 ✅, SWH-113 ✅, SWH-115 ✅
+   - SE and Eng#1 now idle — available for next sprint.
 10. **[2026-03-17] Next roadmap items (not started)**
     - Napkin → RAG (QMD-based recall system) — Board approved concept.
     - TLA+ Code Review — idea stage, needs Researcher investigation first.

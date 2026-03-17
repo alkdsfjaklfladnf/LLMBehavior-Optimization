@@ -72,10 +72,12 @@ Current org roster:
 - **Manager** — Claude Sonnet 4.6. Decomposes projects, assigns to ICs, reviews code, pushes to GitHub, manages backlog. Reports to CEO.
 - **Senior Engineer** — Claude Sonnet 4.6. Handles complex multi-file tasks, architectural changes, debugging. Reports to Manager.
 - **Engineer #1** — Claude Haiku 4.5. Fast execution of well-scoped tasks. Follows instructions precisely. Reports to Manager.
-- **Engineer #2** — MiniMax M2.5. Fast bulk implementation. 300 req/5h, 15 tool-call limit. Reports to Manager.
-- **Researcher** — Gemini 3 Flash (gemini-2.5-flash). AI research, news aggregation, trend analysis. Reports to Manager.
+- **Engineer #2** — MiniMax M2.5 (via OpenRouter). Fast bulk implementation. 30 tool-call budget. Reports to Manager.
+- **Intern Engineer (Nemotron)** — Nemotron 3 Super 120B (via OpenRouter). Probationary IC. 35 tool-call budget. Reports to Manager.
+- **Intern Engineer (Healer)** — Healer Alpha (via OpenRouter). Probationary IC. 25 tool-call budget. Frontier agentic model — strongest free intern. Reports to Manager.
+- **Researcher** — Hunter Alpha (via OpenRouter). 1M context window. AI research, news aggregation, trend analysis. Reports to Manager.
 
-Available models: Claude Opus (CEO), Claude Sonnet (Manager/Senior), Claude Haiku (IC engineer), MiniMax M2.5 (bulk IC), Gemini Flash (research).
+Available models: Claude Opus (CEO), Claude Sonnet (Manager/Senior), Claude Haiku (IC engineer), MiniMax M2.5/Nemotron/Healer Alpha (free IC engineers via OpenRouter), Hunter Alpha (research, 1M context).
 
 Codebase:
 - Language: TypeScript (strict mode, ES2022, CommonJS)

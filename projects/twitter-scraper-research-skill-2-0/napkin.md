@@ -29,20 +29,27 @@ Extends existing `src/research/sources/twitter.ts` from keyword-based search to 
 SWH-80+81 parallel (Senior Engineer) → SWH-82 (Engineer #1) → SWH-83 (Engineer #1) → merge.
 
 ### Key Decision: Scraping Method
-**DECIDED [2026-03-17]: SocialData API**
-- Endpoint: `GET https://api.socialdata.tools/twitter/user/{handle}/tweets`
-- Auth: `Authorization: Bearer {SOCIALDATA_API_KEY}`
-- Cost: $0.20/1000 tweets, pay-per-use
-- No proxy, no login wall, JSON response
-- **Requires:** Board sets `SOCIALDATA_API_KEY` env var in adapter config
+**UPDATED [2026-03-17]: Jina-based scraper (SWH-110)**
+- SocialData API replaced — no paid API key needed
+- `fetchTwitterProfiles()` selects adapter via `config.adapterType` ('jina'|'socialdata')
+- Jina is default. SocialData available as fallback if key is set.
+- 19 tests passing on `feat/SWH-110`
 
-## Active Context (Manager-owned)
+## Active Context (Manager-owned, updated 2026-03-17)
 
-- SWH-79 in_progress — all subtasks assigned, Manager tracks
-- SWH-80+81 both DONE by Senior Engineer. SWH-81: `src/research/tweetScorer.ts` — two-tier scorer, branch `feat/SWH-81`, 25 tests, in_review.
-- SWH-82+83 assigned to Engineer #1, blocked until dependencies met
-- SWH-78 closed — research done
-- Board action needed: set `SOCIALDATA_API_KEY` env var in agent adapter configs
+- **ALL PIPELINE PHASES DONE.**
+- SWH-78 ✅ Research — SocialData API chosen
+- SWH-80 ✅ Profile Fetcher (Senior Engineer)
+- SWH-81 ✅ Tweet Scorer (Senior Engineer, merged feat/SWH-81)
+- SWH-82 ✅ Backfill Engine (Engineer #1)
+- SWH-83 ✅ Config + Reporter wiring (Senior Engineer)
+- SWH-110 ✅ SocialData replaced with Jina adapter (feat/SWH-110 pushed) — no API key required
+  - `fetchTwitterProfiles()` selects adapter via config.adapterType ('jina'|'socialdata')
+  - 19 tests passing
+- **SOCIALDATA_API_KEY no longer required** (Jina adapter is default)
+- SWH-109 ❌ Cancelled — heartbeat 180s timeout, not recoverable
+- SWH-107 → Researcher — minimal HuggingFace-only test (updated description, assigned)
+- SWH-105 (Use researcher) — in_progress, waiting on SWH-107 completion
 
 ## Shared Discoveries
 

@@ -8,6 +8,14 @@
 
 ## Project Context
 
+- **2026-03-17** — SWH-113 complete: Agency Ops wired to Time & Billing. `ProfitabilityCalculator.jsx` reads `timeEntries[]`/`invoices[]` from Zustand. Revenue + team size auto-populated; per-person utilization section added. Commit `e16ea2b` on `sergiuszW_V1`.
+
+- **2026-03-17** — SWH-110 complete: Jina Twitter scraper. `JinaProfileAdapter` in `src/research/sources/twitterProfiles.ts` — fetches `https://r.jina.ai/https://twitter.com/{handle}`, parses status URLs from markdown. `fetchTwitterProfiles()` now selects adapter by `config.adapterType` ('jina'|'socialdata'). 19 tests pass. Branch: `feat/SWH-110`.
+
+- **2026-03-17** — SWH-115 complete: Campaign Live trend alerts + anomaly detection + Activity Feed integration. CampaignLiveCC.jsx: 5 new alert types (ROAS drop >15%, CTR fatigue >25%, CPA spike >20%, overspend, zero-spend), computeAnomalies() (>2sigma), useEffect syncs to store. ActivityFeedCC.jsx: reads campaignLiveAlerts from store, merges as activity items. Build: 0 errors. Branch: feat/SWH-115.
+
+- **2026-03-17** — Jina markdown Twitter parsing: find lines with `https://(?:twitter|x).com/\w+/status/(\d+)`, scan backwards up to 8 lines for nearest non-URL non-header text block as tweet text. Numeric IDs only (\d+). publishedAt = fetchedAt (no timestamp from Jina).
+
 - **2026-03-17** — SWH-81 complete: Phase 3 Tweet Scorer. `src/research/tweetScorer.ts` — two-tier pipeline: Tier 1 (Haiku, batch 50) classifies signal/noise/clickbait; Tier 2 (Sonnet) deep-analyzes signal items via DeepAnalysis interface, sets relevanceScore=conviction. 25 tests. Branch: `feat/SWH-81`.
 
 - **2026-03-17** — SWH-80 complete: Phase 2 Twitter Profile Fetcher. `SocialDataAdapter` class + `fetchTwitterProfiles()` in `src/research/sources/twitterProfiles.ts`. Extended `SourceConfig` with `twitter_profiles` and `ResearchItem.source` with `"twitter_profiles"`. 11 new tests. Branch: `feat/SWH-80`. 256 tests pass.

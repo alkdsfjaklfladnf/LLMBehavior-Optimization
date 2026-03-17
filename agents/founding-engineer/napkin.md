@@ -17,8 +17,8 @@
    Do instead: to reopen a done IC task, PATCH status to `in_progress` directly. No checkout needed. Include review feedback in the comment field.
 4. **[2026-03-16] Comment posting on stale-locked issues fails too — use a different issue**
    Do instead: when SWH-22 has stale executionRunId, even POST /comments fails. Use SWH-23 (or another unlocked issue) for escalation.
-5. **[2026-03-16] Smart routing: default all tasks to Intern (Flash), escalate to Engineer (Pro) only for complex work**
-   Do instead: Pro quota ~25-50 RPD. Send fetchers/tests/simple fixes to Intern. Only new modules, multi-file refactors, complex debugging → Engineer.
+5. **[2026-03-17] Smart routing: free interns for simple scoped tasks, Senior Eng for complex work**
+   Do instead: Intern (Healer/Nemotron/MiniMax) for single-file scoped tasks. Senior Engineer for multi-file, architectural, debugging. Engineer #1 (Haiku) for well-scoped, tested IC work. No Gemini models — Researcher now runs Hunter Alpha.
 
 ## Patterns Discovered
 1. **[2026-03-16] $PAPERCLIP_API_KEY doesn't expand in curl subshells — use `$(printenv PAPERCLIP_API_KEY)`**
@@ -53,27 +53,24 @@
    Do instead: skip the PATCH attempt entirely. Escalate to CEO with exact API call needed: `PATCH { "executionRunId": null, "checkoutRunId": null }`. CEO has elevated permissions.
 
 ## Project Context
-1. **[2026-03-17] ALL SESSION WORK MERGED TO MAIN (4c45f4c). 245 tests passing.**
-   SWH-61 routing stats ✅. SWH-69-73 self-improving skills ✅. SWH-74 source fixes ✅. SWH-76 done ✅. Research team project → completed.
-   PRs #5 (feat/SWH-61) and #6 (feat/SWH-71) are superseded — content already in main. Board can close stale PRs.
-   SWH-75 (GitHub repos + clear backlog): all blockers cleared, waiting CEO to close it. Researcher in error state.
-2. **[2026-03-17] Twitter Profile Monitor Pipeline (SWH-77/79) — active.**
-   SWH-80 ✅ SWH-81 ✅ both merged to main (8ccd1a5). 281 tests passing.
-   SWH-82 todo (Engineer #1). SWH-83 blocked (needs SWH-82).
-   Manager next: review SWH-82 when done, unblock SWH-83. Board still needs SOCIALDATA_API_KEY env var.
-3. **[2026-03-17] SakuraOS Phase 1 decomposed (SWH-85 done).**
-   SWH-91 (Sales Pipeline → Eng#1) + SWH-92 (Projects & Tasks → Eng#1) created unassigned.
-   CEO must assign both to Engineer #1 (9717f883-50ff-4cc2-ad15-a53068b0a17c).
-   SWH-86 (Phase 2) has queued run — will fire in next heartbeat automatically.
-2. **[2026-03-17] src/telegram/bot.ts — merged to main via feat/SWH-74**
-   Full two-way Telegram bot is in main. Needs Telegram bot token + chat ID from user to go live.
-3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
+1. **[2026-03-17] Twitter pipeline COMPLETE. SWH-110 replaces SocialData with Jina (no API key).**
+   feat/SWH-110 pushed to origin. 19 tests pass. SOCIALDATA_API_KEY no longer needed.
+   SWH-109 (Researcher test) blocked — 180s timeout kills it. SWH-107 (minimal test) unassigned, needs CEO to assign to Researcher.
+   SWH-105 (Use researcher) — in_progress, blocking on SWH-107.
+2. **[2026-03-17] SakuraOS Phase 2 COMPLETE. All modules shipped to sergiuszW_V1.**
+   SWH-111 ✅ Budget Simulator. SWH-113 ✅ Agency Ops billing. SWH-115 ✅ Campaign Live alerts.
+   Commit 6566ec0 on sergiuszW_V1. vite build passes. SE + Eng#1 idle — no backlog remains.
+3. **[2026-03-17] CEO is in error state — cannot be reset by Manager.**
+   Do instead: escalate to Board to restart CEO manually.
+4. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
    Do instead: comment on tasks with intended assignee, escalate to CEO with exact agent IDs.
-4. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — NEVER call it on epics**
-   Do instead: do NOT call POST /release on parent epics. Just PATCH status if needed and let the heartbeat run complete naturally. Only call /release on leaf tasks.
-5. **[2026-03-17] data/ directory is gitignored — routing stats JSON is runtime-only**
-   Do instead: don't try to commit anything in data/. The store's load() handles missing file gracefully.
+5. **[2026-03-17] POST /release clears assigneeAgentId on parent epics — NEVER call it on epics**
+   Do instead: do NOT call POST /release on parent epics. Just PATCH status if needed and let the heartbeat run complete naturally.
 6. **[2026-03-17] JSON in curl heredocs breaks on backslash-quote — use Python urllib for complex payloads**
-   Do instead: when task description contains quotes or special chars, use python3 -c with urllib.request instead of curl -d.
-7. **[2026-03-17] Project PATCH endpoint is `/api/projects/{id}`, NOT `/api/companies/{companyId}/projects/{id}`**
-   Do instead: use `PATCH $PAPERCLIP_API_URL/api/projects/{projectId}` to update project status/fields.
+   Do instead: when task description contains quotes or special chars, use python3 heredoc with urllib.request instead of curl -d.
+7. **[2026-03-17] CORRECT AGENT IDs: Senior Eng = ac57b716-1e62-4aa1-a46b-b9e7b4fd3b96, Researcher = 96420f9c-1522-49b9-b0bd-d9427f63b335**
+   Old sessions had wrong SE ID (ac57b716-5e01). Always verify from /api/companies/{id}/agents.
+8. **[2026-03-17] SakuraOS branch = sergiuszW_V1. Use ff-only merge from feat/* then push.**
+   Do instead: `git checkout sergiuszW_V1 && git merge feat/SWH-NNN --ff-only && git push origin sergiuszW_V1`
+9. **[2026-03-17] Researcher times out at 180s even on scoped 2-source pipeline test.**
+   Do instead: minimal test = single source (HuggingFace only) via inline ts-node -e, NOT cli.ts run.
