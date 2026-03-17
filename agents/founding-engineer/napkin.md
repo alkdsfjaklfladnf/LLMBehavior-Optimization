@@ -54,8 +54,13 @@
 
 ## Project Context
 1. **[2026-03-17] ALL SESSION WORK MERGED TO MAIN (4c45f4c). 245 tests passing.**
-   SWH-61 routing stats ✅. SWH-69-73 self-improving skills ✅. SWH-74 source fixes ✅. Research team project → completed.
-   PRs #5 (feat/SWH-61) and #6 (feat/SWH-71) are superseded — Board can close them.
+   SWH-61 routing stats ✅. SWH-69-73 self-improving skills ✅. SWH-74 source fixes ✅. SWH-76 done ✅. Research team project → completed.
+   PRs #5 (feat/SWH-61) and #6 (feat/SWH-71) are superseded — content already in main. Board can close stale PRs.
+   SWH-75 (GitHub repos + clear backlog): all blockers cleared, waiting CEO to close it. Researcher in error state.
+2. **[2026-03-17] Twitter Profile Monitor Pipeline (SWH-77/79) — active.**
+   Research done. SWH-80 (in_progress/Senior Engineer) → SWH-81 (todo/Senior Eng) → SWH-82 (blocked/Eng#1) → SWH-83 (blocked/Eng#1).
+   Manager next: review SWH-80 diff when done, unblock SWH-82. Then review SWH-81, unblock SWH-83.
+   SWH-77 unassigned after release — asked CEO to re-assign. Board still needs SOCIALDATA_API_KEY env var.
 2. **[2026-03-17] src/telegram/bot.ts — merged to main via feat/SWH-74**
    Full two-way Telegram bot is in main. Needs Telegram bot token + chat ID from user to go live.
 3. **[2026-03-17] Manager has no tasks:assign permission — CEO must assign all tasks to ICs**
