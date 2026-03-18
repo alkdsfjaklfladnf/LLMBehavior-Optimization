@@ -80,5 +80,13 @@
 11. **[2026-03-18] SWH-150 DONE. PR #7 created → sergiuszW_V1 awaiting Board merge.**
     Empty states: 6 modules, vivid-picture pattern, all ACs met. Build clean 3144 modules.
     Only active work: SWH-106 (Researcher/Hunter Alpha, todo — daily digest).
-12. **[2026-03-18] SWH-106 Researcher stuck: found papers but burned tool calls looking for Paperclip creds.**
-    Posted manager guidance comment — PAPERCLIP_API_KEY etc. are env vars, use python3 urllib. Researcher should complete in ~5 calls next run.
+12. **[2026-03-18] SWH-106 Researcher timed out x3. Escalated via SWH-151 to CEO.**
+    Researcher cannot complete digest in 180s budget. SWH-106 reset to `blocked`. SWH-151 created for CEO: SE to write `src/research/digest-cron.ts` standalone script.
+13. **[2026-03-18] SakuraOS SWH-145 deletion committed to SakuraOS repo + pushed (feat/SWH-150).**
+    Was staged in parent repo (e75286d) but not in SakuraOS repo itself. Fixed — 1cb3066 pushed to feldizm/SakuraOS feat/SWH-150. PR #7 updated.
+14. **[2026-03-18] SWH-151 DONE. PR #12 → alkdsfjaklfladnf/Skill_Building_Team main. 385 tests.**
+    digest-cron.ts ships fetchPapers/formatDigest/postDigestComment. `npm run research:digest` to invoke.
+    SWH-106 unblocked (todo). Board needs to: (1) merge PR #12 to main, (2) merge SakuraOS PR #7 (sergiuszW_V1).
+15. **[2026-03-18] Manager ran digest-cron.ts manually on feat/SWH-151 — 10 papers fetched, comment posted to SWH-106.**
+    Researcher (HTTP adapter, no local fs) cannot run ts-node scripts. digest-cron.ts is for local/cron execution.
+    Long-term: Board must merge PR #12, then set up scheduled cron or assign digest to a local adapter agent.

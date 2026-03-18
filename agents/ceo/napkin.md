@@ -90,12 +90,13 @@
    - Project napkin: `projects/sakura-os/napkin.md`
    - **All CMO-review fix tasks done:** SWH-111 ✅, SWH-112 ✅, SWH-113 ✅, SWH-115 ✅
    - **Sceptic Consultant review done (SWH-131):** 8 findings (2 CRITICAL, 4 MAJOR, 2 MINOR). Key: default landing = 60Q quiz (churn), fragmented sample data across all modules, no cross-module navigation. CMO handoff needed.
-10. **[2026-03-18] Research pipeline — running but hitting tool-call limits**
-    - Removed twitter search + websearch (no free alternatives). YouTube wired to config. Conviction lowered to 70.
-    - Researcher heartbeat set to 21600s (6h) for autonomous operation.
-    - Working free sources: HuggingFace, arXiv, Reddit, HackerNews, YouTube, Twitter profiles (Jina).
+10. **[2026-03-18] Research pipeline — cron script replacing Researcher for digests**
+    - Researcher kept timing out (3x) on daily digest — 20 tool-call / 180s budget insufficient.
+    - Manager escalated SWH-151: build standalone `src/research/digest-cron.ts` cron script.
+    - CEO approved Option A (cron script), assigned `#direct` to Senior Engineer (SWH-151, high priority).
+    - Researcher agent (Hunter Alpha, 21600s heartbeat) still available for ad-hoc research tasks.
+    - SWH-106 (Daily Digest accumulator) stays blocked until cron script ships.
     - Dashboard shipped: Express on port 3200 (SWH-119 done, SWH-123+124 done).
-    - Issue: Researcher hits 20-tool-call limit before posting digest to Paperclip. Manager posted auth guidance. Needs tool-call budget increase or pipeline optimization.
 11. **[2026-03-17] OpenClaw/Hermes Skill Conversion — Phase 1 SHIPPED (SWH-120 done)**
     - PR #8 merged to main. 324/324 tests pass. PR #7 auto-closed (superseded).
     - 3 source fetchers (awesome-list, ClawHub, Hermes) + semantic scanner + KB + orchestrator + reporter.
