@@ -33,6 +33,8 @@
    Do instead: always list exactly which files to commit. In-progress IC work should NOT be committed even if visible in git status.
 6. **[2026-03-18] Nemotron (intern) also times out at 180s — same limit as Researcher**
    Do instead: only assign Nemotron single-file tasks with full inline context. Multi-step or exploration tasks will timeout. Reassign to Haiku or SE if Nemotron times out.
+7. **[2026-03-18] Researcher (Hunter Alpha) wastes tool calls searching for Paperclip credentials**
+   Do instead: always include explicit env-var Paperclip auth snippet in Researcher task specs. PAPERCLIP_API_KEY/API_URL/RUN_ID are auto-injected — tell the Researcher to use `os.environ` directly with python3 urllib, not to search for credentials.
 7. **[2026-03-16] Jest internal mock cannot intercept same-module calls — test design issue**
    Do instead: when a function calls another function in the same module, jest.mock() can't intercept the call. Test with real inputs that trigger the behavior, or spy on the module object.
 7. **[2026-03-17] jest.unstable_mockModule is ESM — incompatible with CommonJS project**
@@ -75,3 +77,8 @@
     SWH-141: canonical sampleData.js + 11-module refactor ✅. SWH-142: Client Hub→Project/Sales/Campaign nav ✅. SWH-147 cancelled (replaced by SWH-150).
     Active: SWH-145 (Healer, dead code delete), SWH-150 (SE, empty states P3), SWH-106 (Researcher, digest).
     SakuraOS remote: feldizm/SakuraOS. Main branch: sergiuszW_V1.
+11. **[2026-03-18] SWH-150 DONE. PR #7 created → sergiuszW_V1 awaiting Board merge.**
+    Empty states: 6 modules, vivid-picture pattern, all ACs met. Build clean 3144 modules.
+    Only active work: SWH-106 (Researcher/Hunter Alpha, todo — daily digest).
+12. **[2026-03-18] SWH-106 Researcher stuck: found papers but burned tool calls looking for Paperclip creds.**
+    Posted manager guidance comment — PAPERCLIP_API_KEY etc. are env vars, use python3 urllib. Researcher should complete in ~5 calls next run.

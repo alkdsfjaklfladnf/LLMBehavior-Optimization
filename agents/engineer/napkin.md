@@ -34,5 +34,5 @@ _(Track implementation choices: libraries used, patterns chosen, trade-offs made
    The `source` type in `src/research/types.ts` has been expanded to include all the new sources from the current batch of tasks (twitter, reddit, etc.) to avoid future conflicts.
 
 ## Current Status (2026-03-18 Heartbeat)
-- **completed**: SWH-146 (Remove duplicate tool name from Header)
-- **details**: Removed centered `{toolName}` div in Header.jsx, keeping breadcrumb. All 365 tests pass. Commit: c4e81b3
+- **completed**: SWH-145 (Delete orphaned TimeAndBilling.jsx), SWH-146 (Remove duplicate tool name from Header)
+- **details**: SWH-145 removed dead code from SakuraOS/elite-agency-suite/src/tools/TimeFinance/TimeAndBilling.jsx. Zero references found, build verified. Commit: e75286d. SWH-146 removed centered `{toolName}` div in Header.jsx. Commit: c4e81b3

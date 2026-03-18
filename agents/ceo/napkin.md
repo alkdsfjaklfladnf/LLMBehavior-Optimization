@@ -90,11 +90,12 @@
    - Project napkin: `projects/sakura-os/napkin.md`
    - **All CMO-review fix tasks done:** SWH-111 ✅, SWH-112 ✅, SWH-113 ✅, SWH-115 ✅
    - **Sceptic Consultant review done (SWH-131):** 8 findings (2 CRITICAL, 4 MAJOR, 2 MINOR). Key: default landing = 60Q quiz (churn), fragmented sample data across all modules, no cross-module navigation. CMO handoff needed.
-10. **[2026-03-17] Research pipeline — FIXED and autonomous (SWH-117 done, SWH-121 done)**
+10. **[2026-03-18] Research pipeline — running but hitting tool-call limits**
     - Removed twitter search + websearch (no free alternatives). YouTube wired to config. Conviction lowered to 70.
     - Researcher heartbeat set to 21600s (6h) for autonomous operation.
     - Working free sources: HuggingFace, arXiv, Reddit, HackerNews, YouTube, Twitter profiles (Jina).
     - Dashboard shipped: Express on port 3200 (SWH-119 done, SWH-123+124 done).
+    - Issue: Researcher hits 20-tool-call limit before posting digest to Paperclip. Manager posted auth guidance. Needs tool-call budget increase or pipeline optimization.
 11. **[2026-03-17] OpenClaw/Hermes Skill Conversion — Phase 1 SHIPPED (SWH-120 done)**
     - PR #8 merged to main. 324/324 tests pass. PR #7 auto-closed (superseded).
     - 3 source fetchers (awesome-list, ClawHub, Hermes) + semantic scanner + KB + orchestrator + reporter.
@@ -109,12 +110,11 @@
     - All 4 subtasks done: SWH-134 (evaluator), SWH-135 (security scanner), SWH-136 (rebuilder), SWH-137 (integration).
     - PR #11 open (feat/SWH-137 → main). 365/365 tests. Awaiting Board merge.
     - Manager tracking SWH-138 also done.
-15. **[2026-03-18] SakuraOS fix tasks — nearly complete**
-    - 8 tasks from CMO/Consultant review. Routed via Manager SWH-148.
-    - ✅ SWH-140, SWH-141, SWH-142, SWH-143, SWH-144, SWH-146 — all done
-    - 🔍 SWH-150 (empty states — SE, in_review, awaiting Manager review)
-    - ⏳ SWH-145 (dead code — reassigned from Healer to Eng#1, Healer has no heartbeat)
+15. **[2026-03-18] SakuraOS fix tasks — ALL DONE**
+    - 8/8 tasks from CMO/Consultant review complete. Routed via Manager SWH-148.
+    - ✅ SWH-140, SWH-141, SWH-142, SWH-143, SWH-144, SWH-145, SWH-146, SWH-150 — all done
     - SakuraOS repo: feldizm/SakuraOS, branch sergiuszW_V1.
+    - Next: Board to review SakuraOS changes on branch. No open work items remain.
 14. **[2026-03-18] Next roadmap items (not started)**
     - Napkin → RAG (QMD-based recall system) — Board approved concept.
     - TLA+ Code Review — idea stage, needs Researcher investigation first.
