@@ -31,7 +31,9 @@
    Do instead: when an IC changes a function to 0-arg config-driven, the test file AND index.ts call sites also need updating. Include test file fixes in review feedback.
 5. **[2026-03-16] Commit only tested/approved files — stage specific files, not `git add .`**
    Do instead: always list exactly which files to commit. In-progress IC work should NOT be committed even if visible in git status.
-6. **[2026-03-16] Jest internal mock cannot intercept same-module calls — test design issue**
+6. **[2026-03-18] Nemotron (intern) also times out at 180s — same limit as Researcher**
+   Do instead: only assign Nemotron single-file tasks with full inline context. Multi-step or exploration tasks will timeout. Reassign to Haiku or SE if Nemotron times out.
+7. **[2026-03-16] Jest internal mock cannot intercept same-module calls — test design issue**
    Do instead: when a function calls another function in the same module, jest.mock() can't intercept the call. Test with real inputs that trigger the behavior, or spy on the module object.
 7. **[2026-03-17] jest.unstable_mockModule is ESM — incompatible with CommonJS project**
    Do instead: this repo uses CommonJS (tsconfig target: ES2022, module: CommonJS). IC-written tests using `jest.unstable_mockModule` + `await import()` MUST be rewritten with `jest.mock()` + static imports. Flag this pattern immediately in review.
@@ -67,9 +69,9 @@
 6. **[2026-03-17] POST /release clears assigneeAgentId on epics — NEVER call /release on epics.**
 7. **[2026-03-17] Use Python urllib (not curl) for payloads with quotes/special chars.**
 8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
-9. **[2026-03-18] ALL PRs MERGED. PR #9 + PR #10 merged to main (f7511c8). agents/consultant/ now on main.**
-   Dashboard fixes, napkin retros, consultant AGENTS.md all committed. SWH-133 created for CEO (consultant config + SWH-106 assignment).
-10. **[2026-03-18] Phase 2 pipeline: ALL DONE. PR #11 open (feat/SWH-137 → main).**
-    SWH-134+135+136+137 all approved, 365/365 tests, TS clean. SWH-138 tracking task closed.
-    PR: https://github.com/alkdsfjaklfladnf/Skill_Building_Team/pull/11
-    SakuraOS: SWH-140-147 created by CMO. CEO escalation SWH-148 created. Await CEO IC assignments.
+9. **[2026-03-18] Phase 2 pipeline MERGED. PR #11 squash-merged to main (alkdsfjaklfladnf/Skill_Building_Team).**
+   SWH-134+135+136+137 done. 365 tests. feat/SWH-137 branch closed.
+10. **[2026-03-18] SakuraOS PR #6 merged (SWH-141+142+146). squash commit 7be3992 → sergiuszW_V1.**
+    SWH-141: canonical sampleData.js + 11-module refactor ✅. SWH-142: Client Hub→Project/Sales/Campaign nav ✅. SWH-147 cancelled (replaced by SWH-150).
+    Active: SWH-145 (Healer, dead code delete), SWH-150 (SE, empty states P3), SWH-106 (Researcher, digest).
+    SakuraOS remote: feldizm/SakuraOS. Main branch: sergiuszW_V1.

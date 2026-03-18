@@ -34,5 +34,5 @@ _(Track implementation choices: libraries used, patterns chosen, trade-offs made
    The `source` type in `src/research/types.ts` has been expanded to include all the new sources from the current batch of tasks (twitter, reddit, etc.) to avoid future conflicts.
 
 ## Current Status (2026-03-18 Heartbeat)
-- **completed**: SWH-136 (Skill rebuilder module implementation)
-- **details**: Built LLM-based rebuilder that extracts skill concepts and generates clean TypeScript from flagged code
+- **completed**: SWH-146 (Remove duplicate tool name from Header)
+- **details**: Removed centered `{toolName}` div in Header.jsx, keeping breadcrumb. All 365 tests pass. Commit: c4e81b3

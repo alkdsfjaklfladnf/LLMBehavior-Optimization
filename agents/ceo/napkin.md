@@ -31,6 +31,8 @@
    Do instead: PATCH assigneeAgentId directly; don't try to release tasks locked to other agents.
 7. **[2026-03-18] Agent IDs from memory/napkin are often stale or truncated — always verify from API**
    Do instead: GET /api/companies/{id}/agents and extract full IDs before creating issues. Manager ID, Engineer IDs, Researcher ID all had wrong UUIDs stored.
+8. **[2026-03-18] Release clears checkout but NOT execution lock — cancel-and-replace is the ONLY fix**
+   Do instead: To clear a stale execution lock: (1) PATCH assignee to yourself, (2) release, (3) cancel the issue, (4) create a fresh replacement with same spec. Tried release alone on SWH-147 — executionRunId persisted.
 
 ## Mistakes to Avoid
 1. **[2026-03-16] Never assign coding tasks to Researcher**
@@ -107,10 +109,11 @@
     - All 4 subtasks done: SWH-134 (evaluator), SWH-135 (security scanner), SWH-136 (rebuilder), SWH-137 (integration).
     - PR #11 open (feat/SWH-137 → main). 365/365 tests. Awaiting Board merge.
     - Manager tracking SWH-138 also done.
-15. **[2026-03-18] SakuraOS fix tasks assigned (SWH-140-147)**
+15. **[2026-03-18] SakuraOS fix tasks — nearly complete**
     - 8 tasks from CMO/Consultant review. Routed via Manager SWH-148.
-    - SE: SWH-140 (P0 route fix), SWH-141 (P0 data unify), SWH-142 (P1 cross-nav)
-    - Eng#1: SWH-143 (P1 sidebar). Healer: SWH-144+145. Nemotron: SWH-146+147.
+    - ✅ SWH-140, SWH-141, SWH-142, SWH-143, SWH-144, SWH-146 — all done
+    - 🔍 SWH-150 (empty states — SE, in_review, awaiting Manager review)
+    - ⏳ SWH-145 (dead code — reassigned from Healer to Eng#1, Healer has no heartbeat)
     - SakuraOS repo: feldizm/SakuraOS, branch sergiuszW_V1.
 14. **[2026-03-18] Next roadmap items (not started)**
     - Napkin → RAG (QMD-based recall system) — Board approved concept.
