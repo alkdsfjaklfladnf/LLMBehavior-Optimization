@@ -69,3 +69,6 @@
 8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
 9. **[2026-03-17] SWH-118 DONE. feat/SWH-118 pushed — extractor API key guard fix (f80a757).**
    Fixes skill extractor crash for OAuth agents without ANTHROPIC_API_KEY. Ready to merge → main.
+10. **[2026-03-18] 2 PRs open: #9 (dashboard/napkin retros) + #10 (consultant onboarding). Awaiting Board.**
+    Sceptic Consultant (6afad896) onboarded — agents/consultant/ committed to feat/consultant-onboarding.
+    All ICs idle. No backlog assigned tasks. Next action = Board merges PRs or provides Phase 2 directive.
