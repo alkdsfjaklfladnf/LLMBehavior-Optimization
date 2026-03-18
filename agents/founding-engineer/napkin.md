@@ -80,15 +80,11 @@
 11. **[2026-03-18] SWH-150 DONE. PR #7 created → sergiuszW_V1 awaiting Board merge.**
     Empty states: 6 modules, vivid-picture pattern, all ACs met. Build clean 3144 modules.
     Only active work: SWH-106 (Researcher/Hunter Alpha, todo — daily digest).
-12. **[2026-03-18] SWH-106 Researcher timed out x3. Escalated via SWH-151 to CEO.**
-    Researcher cannot complete digest in 180s budget. SWH-106 reset to `blocked`. SWH-151 created for CEO: SE to write `src/research/digest-cron.ts` standalone script.
-13. **[2026-03-18] SakuraOS SWH-145 deletion committed to SakuraOS repo + pushed (feat/SWH-150).**
-    Was staged in parent repo (e75286d) but not in SakuraOS repo itself. Fixed — 1cb3066 pushed to feldizm/SakuraOS feat/SWH-150. PR #7 updated.
-14. **[2026-03-18] SWH-151 DONE. PR #12 → alkdsfjaklfladnf/Skill_Building_Team main. 385 tests.**
-    digest-cron.ts ships fetchPapers/formatDigest/postDigestComment. `npm run research:digest` to invoke.
-    SWH-106 unblocked (todo). Board needs to: (1) merge PR #12 to main, (2) merge SakuraOS PR #7 (sergiuszW_V1).
-15. **[2026-03-18] Manager ran digest-cron.ts manually on feat/SWH-151 — 10 papers fetched, comment posted to SWH-106.**
-    Researcher (HTTP adapter, no local fs) cannot run ts-node scripts. digest-cron.ts is for local/cron execution.
-    Long-term: Board must merge PR #12, then set up scheduled cron or assign digest to a local adapter agent.
-16. **[2026-03-18] "Olympus Dashboard/" untracked dir in repo root — Board artifact, leave alone.**
+12. **[2026-03-18] Digest pipeline COMPLETE. SWH-106 marked done by Researcher after 1 successful run.**
+    SWH-151 (cron script) done. SWH-106 done. Researcher posted top-10 HF papers. digest-cron.ts: `npm run research:digest`.
+    Board must decide: reopen SWH-106 as rolling accumulator OR let cron post to new issue each cycle.
+13. **[2026-03-18] TWO PRs AWAITING BOARD MERGE (current branch: feat/SWH-151):**
+    - PR #12 → alkdsfjaklfladnf/Skill_Building_Team/main (digest-cron.ts, SWH-151)
+    - PR #7 → feldizm/SakuraOS sergiuszW_V1 (empty states vivid-picture, SWH-150+145)
+14. **[2026-03-18] "Olympus Dashboard/" untracked dir in repo root — Board artifact, leave alone.**
     Contains index.html + README.md for Paperclip V2 dashboard. Not linked to any Paperclip issue. Do NOT commit or delete.
