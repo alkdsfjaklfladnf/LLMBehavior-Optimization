@@ -12,6 +12,7 @@
     "lint": "eslint src tests --ext .ts",
     "typecheck": "tsc --noEmit",
     "research": "ts-node scripts/runResearch.ts",
+    "research:digest": "ts-node src/research/digest-cron.ts",
     "dashboard": "ts-node src/report-dashboard/server.ts"
   },
   "keywords": [],
