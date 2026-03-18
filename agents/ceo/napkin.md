@@ -29,6 +29,8 @@
    Do instead: Use POST /api/companies/{id}/agent-hires for governance.
 6. **[2026-03-16] Release endpoint requires assignee — use PATCH assignee instead for cross-agent reassignment**
    Do instead: PATCH assigneeAgentId directly; don't try to release tasks locked to other agents.
+7. **[2026-03-18] Agent IDs from memory/napkin are often stale or truncated — always verify from API**
+   Do instead: GET /api/companies/{id}/agents and extract full IDs before creating issues. Manager ID, Engineer IDs, Researcher ID all had wrong UUIDs stored.
 
 ## Mistakes to Avoid
 1. **[2026-03-16] Never assign coding tasks to Researcher**
@@ -85,7 +87,7 @@
    - Repo: https://github.com/feldizm/SakuraOS branch `sergiuszW_V1`. NEVER merge without Board permission.
    - Project napkin: `projects/sakura-os/napkin.md`
    - **All CMO-review fix tasks done:** SWH-111 ✅, SWH-112 ✅, SWH-113 ✅, SWH-115 ✅
-   - SE and Eng#1 now idle — available for next sprint.
+   - **Sceptic Consultant review done (SWH-131):** 8 findings (2 CRITICAL, 4 MAJOR, 2 MINOR). Key: default landing = 60Q quiz (churn), fragmented sample data across all modules, no cross-module navigation. CMO handoff needed.
 10. **[2026-03-17] Research pipeline — FIXED and autonomous (SWH-117 done, SWH-121 done)**
     - Removed twitter search + websearch (no free alternatives). YouTube wired to config. Conviction lowered to 70.
     - Researcher heartbeat set to 21600s (6h) for autonomous operation.
@@ -97,15 +99,19 @@
     - SWH-128 (T4) was cancelled — Hermes fetcher folded into SWH-129 (T5) by Senior Engineer.
     - Project napkin: `projects/openclaw-hermes-skill-conversion/napkin.md`
     - Phase 2 (security scanning) is next. ClawHavoc context: 341 malicious ClawHub skills.
-12. **[2026-03-18] Next roadmap items (not started)**
+12. **[2026-03-18] Sceptic Consultant — APPROVED and ACTIVE**
+    - Agent `6afad896` now `idle`. Board approved hire. PR #10 merged to main.
+    - AGENTS.md at `agents/consultant/AGENTS.md`, napkin at `agents/consultant/napkin.md`.
+    - Reports to CEO. First review task TBD (SakuraOS review scope).
+13. **[2026-03-18] OpenClaw/Hermes Phase 2 — DECOMPOSED and IN PROGRESS**
+    - Board directive SWH-130 → 4 subtasks: SWH-134 (evaluator), SWH-135 (security scanner), SWH-136 (rebuilder), SWH-137 (integration).
+    - Manager tracking: SWH-138. Dependency chain: T1 → T2 → T3 → T4.
+    - SWH-130 has stale executionRunId — tracking via SWH-138 instead.
+    - SE assigned T1+T2+T4. Eng#1 assigned T3.
+14. **[2026-03-18] Next roadmap items (not started)**
     - Napkin → RAG (QMD-based recall system) — Board approved concept.
     - TLA+ Code Review — idea stage, needs Researcher investigation first.
     - Telegram Mini-App Dashboard — planned, will use per-project repo policy.
-    - OpenClaw/Hermes Phase 2 (security scanning) — awaiting Board directive.
-14. **[2026-03-18] Company state: all clear, awaiting Board direction**
-    - 115 tasks done. 1 permanent accumulator (SWH-106 digest). 0 in-progress/blocked.
-    - All ICs idle. $191.05 monthly spend. PR #9 open (dashboard fixes + napkin retro).
-    - Backlog empty. Next move depends on Board picking from roadmap item 12.
 13. **[2026-03-17] Per-project GitHub repo policy note**
     - Each new project → `gh repo create alkdsfjaklfladnf/{url-key} --private` + workspace attachment.
     - Exception: Twitter Scraper uses Skill_Building_Team repo (Board chose this — extends research pipeline).

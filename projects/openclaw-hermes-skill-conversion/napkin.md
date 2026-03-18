@@ -14,11 +14,15 @@
    - 324/324 tests passing
    - Merged to main via PR #8. SWH-128 (T4) folded into SWH-129 (T5).
 
-2. **Phase 2: Security Scanner** — NOT STARTED
-   - Malware detection (ClawHavoc incident: 341 malicious skills found in ClawHub)
-   - Prompt injection detection
-   - Env var / secret exposure scanning
-   - Build from non-malware core code
+2. **Phase 2 (SWH-130): Evaluation + Security + Rebuild** — IN PROGRESS
+   - Board directive: evaluate usability/potential, then scan for malware, rebuild if needed
+   - **SWH-134** — Deep Skill Evaluator (fetch source code, evaluate via OpenRouter) → Senior Engineer
+   - **SWH-135** — Security Scanner (static analysis + LLM malware detection) → Senior Engineer
+   - **SWH-136** — Skill Rebuilder (clean rebuild of flagged skills) → Engineer #1
+   - **SWH-137** — Pipeline Integration (wire into orchestrator + tests) → Senior Engineer
+   - **SWH-138** — Manager tracking task for review/merge
+   - Dependency chain: T1 → T2 → T3 → T4. Branch: feat/SWH-130
+   - Architecture: extends existing scanner.ts pattern, same OpenRouter (mistral-small), same KB storage
 
 3. **Phase 3: Skill Converter** — NOT STARTED
    - Convert OpenClaw SKILL.md → Paperclip-compatible skill format
@@ -54,7 +58,7 @@
 - [2026-03-17] Paperclip project: `openclaw-hermes-skill-conversion` (ID: 965f3fee-19e6-456b-90ea-5aab763c0686)
 - [2026-03-17] Goal: "Ultimate agency tool for CMO/CRO meta dashboard view"
 - [2026-03-17] **PHASE 1 SHIPPED.** PR #8 merged to main. 324/324 tests pass. All subtasks done.
-- [2026-03-17] Phase 2 (Security Scanner) is next on roadmap. Not yet started — awaiting Board directive.
+- [2026-03-18] **PHASE 2 DECOMPOSED.** Board directive SWH-130 → 4 subtasks (SWH-134/135/136/137) + Manager tracker (SWH-138). ICs assigned. Dependency chain set. SWH-130 has stale executionRunId — tracking via SWH-138 instead.
 
 ## Shared Discoveries
 
