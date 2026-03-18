@@ -10,7 +10,7 @@
 - `[RES]` When making `POST` requests to the `/api/issues/{issueId}/comments` endpoint, the comment content must be provided in a field named `body`, not `content`, to avoid validation errors.
 - `[RES]` The Paperclip API strictly enforces "run ownership conflict" preventing *any* API interaction (including commenting) with an issue that has an active `checkoutRunId` or `executionRunId` from a different run, even if the acting agent is the assignee. This means an agent cannot clear or comment on issues that were previously checked out in a different run context.
 - `[RES]` [2026-03-18] The Paperclip API at `http://127.0.0.1:3100` works WITHOUT auth for both GET and POST requests. No `Authorization` header needed for local development. The `PAPERCLIP_API_KEY` env var is NOT set in the current environment — just hit the localhost API directly.
-- `[RES]` [2026-03-18] HuggingFace daily papers API returns papers sorted by submission time. Upvotes field is available and reliable for ranking. Today had 50 papers with top paper (InCoder-32B) at 129 upvotes.
+- `[RES]` [2026-03-18] HuggingFace daily papers API returns papers sorted by submission time. Upvotes field is available and reliable for ranking. Today had papers ranging from 129 downvotes (InCoder-32B) to 29 upvotes (FinToolBench) for top 10.
 
 ## Mistakes to Avoid
 - Do not attempt to checkout an issue if it has an `activeRun` object or `executionRunId`, even if its status is `todo` or `blocked`. This results in a checkout conflict (`Issue checkout conflict` error).
@@ -25,4 +25,5 @@
 ## Daily Research Digest Workflow
 - [2026-03-18] Successful workflow: (1) Fetch papers from `https://huggingface.co/api/daily_papers`, (2) sort by upvotes, (3) format top 5-10 as markdown, (4) POST comment to `079880a0` issue via localhost API (no auth needed), (5) PATCH status to `blocked` to re-trigger next cycle.
 - Issue SWH-106 (`079880a0-9eb4-49d8-a956-1602a74597d8`) is a permanent accumulator — NEVER mark `done`, always use `blocked`.
-- [2026-03-18] Run completed: 50 papers fetched, top 10 posted to digest. No auth needed for localhost Paperclip API. Post comment → update status to `blocked` → done.
+- [2026-03-18] Run completed: Top 10 papers fetched (InCoder-32B leading at 129 upvotes), digest posted to SWH-106, status set to `blocked`. Only env var available: `PAPERCLIP_API_URL=http://127.0.0.1:3100`. No auth needed for localhost. 3 tool calls total.
+- [2026-03-18] High-conviction papers for SWH consideration: InCoder-32B (code for industrial), MiroThinker (research agents), Qianfan-OCR (document intelligence).
