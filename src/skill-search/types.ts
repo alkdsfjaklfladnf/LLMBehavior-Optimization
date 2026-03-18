@@ -52,6 +52,26 @@ export interface SkillKnowledgeBase {
   items: SkillEntry[];
 }
 
+export interface EvaluationStats {
+  byVerdict: Record<"adopt" | "evaluate_further" | "skip", number>;
+  avgScores: {
+    codeQuality: number;
+    documentationQuality: number;
+    practicalUsability: number;
+    swhValuePotential: number;
+  };
+}
+
+export interface SecurityStats {
+  byVerdict: Record<"safe" | "suspicious" | "malicious" | "needs_rebuild", number>;
+  topFlaggedPatterns: Array<{ pattern: string; count: number }>;
+}
+
+export interface RebuildStats {
+  rebuiltCount: number;
+  rebuildPaths: string[];
+}
+
 export interface SkillReport {
   generatedAt: string;
   totalItemsInKb: number;
@@ -59,4 +79,7 @@ export interface SkillReport {
   bySource: Record<SkillEntry["source"], number>;
   byCategory: Record<string, number>;
   topRelevant: SkillEntry[];     // top 10 by swhRelevance
+  evaluationStats?: EvaluationStats;
+  securityStats?: SecurityStats;
+  rebuildStats?: RebuildStats;
 }

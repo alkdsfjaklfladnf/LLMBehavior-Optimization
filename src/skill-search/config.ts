@@ -9,6 +9,10 @@ export const SKILL_KB_PATH = path.join(
 
 export const MAX_SKILL_ITEMS = 5000;
 
+export const EVAL_BATCH_SIZE = 20;
+export const SECURITY_BATCH_SIZE = 20;
+export const REBUILD_BATCH_SIZE = 10;
+
 export const SOURCES = {
   AWESOME_LIST_REPO: "VoltAgent/awesome-openclaw-skills",
   AWESOME_LIST_BRANCH: "main",

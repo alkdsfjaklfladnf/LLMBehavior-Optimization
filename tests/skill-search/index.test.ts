@@ -4,16 +4,22 @@ import * as path from "path";
 import * as fs from "fs";
 import { SkillEntry } from "../../src/skill-search/types";
 
-// Mock all 3 source fetchers and scanner before importing index
+// Mock all source fetchers, scanner, evaluator, security scanner, and rebuilder
 jest.mock("../../src/skill-search/sources/awesome-list");
 jest.mock("../../src/skill-search/sources/hermes");
 jest.mock("../../src/skill-search/sources/clawhub");
 jest.mock("../../src/skill-search/scanner");
+jest.mock("../../src/skill-search/evaluator");
+jest.mock("../../src/skill-search/security-scanner");
+jest.mock("../../src/skill-search/rebuilder");
 
 import { fetchAwesomeListSkills } from "../../src/skill-search/sources/awesome-list";
 import { fetchHermesSkills } from "../../src/skill-search/sources/hermes";
 import { fetchClawHubSkillContent } from "../../src/skill-search/sources/clawhub";
 import { scanBatch } from "../../src/skill-search/scanner";
+import { evaluateBatch } from "../../src/skill-search/evaluator";
+import { securityScanBatch } from "../../src/skill-search/security-scanner";
+import { rebuildBatch } from "../../src/skill-search/rebuilder";
 import { runSkillSearch, searchSkills } from "../../src/skill-search/index";
 import { SkillKnowledgeBaseStore } from "../../src/skill-search/skillKnowledgeBase";
 
@@ -21,6 +27,9 @@ const mockFetchAwesome = fetchAwesomeListSkills as jest.MockedFunction<typeof fe
 const mockFetchHermes = fetchHermesSkills as jest.MockedFunction<typeof fetchHermesSkills>;
 const mockFetchClawHub = fetchClawHubSkillContent as jest.MockedFunction<typeof fetchClawHubSkillContent>;
 const mockScanBatch = scanBatch as jest.MockedFunction<typeof scanBatch>;
+const mockEvaluateBatch = evaluateBatch as jest.MockedFunction<typeof evaluateBatch>;
+const mockSecurityScanBatch = securityScanBatch as jest.MockedFunction<typeof securityScanBatch>;
+const mockRebuildBatch = rebuildBatch as jest.MockedFunction<typeof rebuildBatch>;
 
 function makeEntry(overrides: Partial<SkillEntry>): SkillEntry {
   return {
@@ -59,6 +68,10 @@ describe("runSkillSearch", () => {
     mockFetchHermes.mockReset();
     mockFetchClawHub.mockReset();
     mockScanBatch.mockReset();
+    // Phase 2 mocks — default to identity (pass entries through unchanged)
+    mockEvaluateBatch.mockImplementation(async (entries) => entries);
+    mockSecurityScanBatch.mockImplementation(async (entries) => entries);
+    mockRebuildBatch.mockImplementation(async (entries) => entries);
 
     originalEnv = process.env.OPENROUTER_API_KEY;
     process.env.OPENROUTER_API_KEY = "test-key";
