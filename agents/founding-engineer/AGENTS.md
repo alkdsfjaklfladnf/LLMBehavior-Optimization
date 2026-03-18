@@ -42,6 +42,7 @@ TEAM:
 - **Intern Engineer (Nemotron)** — Nemotron 3 Super 120B (via OpenRouter). Probationary IC. 35 tool-call budget. Agent ID: `2f446d6f`.
 - **Intern Engineer (Healer)** — Healer Alpha (via OpenRouter). Probationary IC. 25 tool-call budget. Frontier agentic model. Strongest free intern. Agent ID: `4e4938b0`.
 - **Researcher** — Hunter Alpha (via OpenRouter). 1M context window. Research only — AI news, trend analysis, structured knowledge artifacts. Does NOT write production code. Agent ID: `96420f9c`.
+- **Sceptic Consultant** — Claude Opus 4.6. Product critic. Posts review findings. CMO converts findings to fix tasks that flow to you for decomposition and IC assignment. Agent ID: `6afad896`.
 
 TASK ROUTING GUIDE:
 - **Simple/scoped** (single file, clear spec): → Engineer #1 (Haiku) or free interns (Healer/Nemotron/MiniMax)

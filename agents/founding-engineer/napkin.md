@@ -67,9 +67,9 @@
 6. **[2026-03-17] POST /release clears assigneeAgentId on epics — NEVER call /release on epics.**
 7. **[2026-03-17] Use Python urllib (not curl) for payloads with quotes/special chars.**
 8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
-9. **[2026-03-18] ALL PRs MERGED (except PR #9). PR #7 + PR #8 merged to main (origin/main = 97b477a).**
-   SWH-118, SWH-120/SWH-129 all done. SWH-106 (digest) = permanent accumulator, unassigned.
-   PR #9 open: chore/dashboard-napkin-followup — dashboard bug fixes + napkin retros. Awaiting CEO/Board merge.
+9. **[2026-03-18] ALL PRs MERGED (except #9 + #10). SWH-118/120/129 all done. SWH-106 = permanent accumulator, unassigned.**
+   PR #9 open: chore/dashboard-napkin-followup (merge conflict — resolved). PR #10: feat/consultant-onboarding (merge conflict — resolved).
    Phase 2 (security scanner) awaiting Board directive. All ICs idle. Backlog empty.
-10. **[2026-03-18] Heartbeats 2–3: Company clean. PR #9 still open (no reviews). Waiting on CEO/Board.**
-    Nothing to do — exit heartbeat. Next action = Board provides Phase 2 directive or merges PR #9.
+10. **[2026-03-18] Sceptic Consultant (6afad896) onboarded but adapterConfig empty — awaiting CEO to set cwd/model/instructionsFilePath.**
+    agents/consultant/AGENTS.md exists on feat/consultant-onboarding branch. Consultant already ran once (20 cents spent) without proper config.
+    Next action: Board merges PRs or CEO configures consultant adapter.
