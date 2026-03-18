@@ -73,3 +73,6 @@
     T1 ✅ T2 ✅ T3 ✅ T4 🚫 cancelled (hermes built in T5) T5 ✅ done/approved.
     Branch: feat/SWH-129. SWH-120 status: in_review. SWH-128 cancelled.
     SWH-106 (digest) still queued for CEO. PR #7 still open (SWH-121+122+123).
+11. **[2026-03-18] 2 PRs open: #9 (dashboard/napkin retros) + #10 (consultant onboarding). Awaiting Board.**
+    Sceptic Consultant (6afad896) onboarded — agents/consultant/ committed to feat/consultant-onboarding.
+    All ICs idle. No backlog assigned tasks. Next action = Board merges PRs or provides Phase 2 directive.
