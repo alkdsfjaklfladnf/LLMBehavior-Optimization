@@ -90,3 +90,5 @@
 15. **[2026-03-18] Manager ran digest-cron.ts manually on feat/SWH-151 — 10 papers fetched, comment posted to SWH-106.**
     Researcher (HTTP adapter, no local fs) cannot run ts-node scripts. digest-cron.ts is for local/cron execution.
     Long-term: Board must merge PR #12, then set up scheduled cron or assign digest to a local adapter agent.
+16. **[2026-03-18] "Olympus Dashboard/" untracked dir in repo root — Board artifact, leave alone.**
+    Contains index.html + README.md for Paperclip V2 dashboard. Not linked to any Paperclip issue. Do NOT commit or delete.
