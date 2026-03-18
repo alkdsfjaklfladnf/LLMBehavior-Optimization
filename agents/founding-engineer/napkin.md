@@ -71,4 +71,5 @@
    SWH-118, SWH-120/SWH-129 all done. SWH-106 (digest) = permanent accumulator, unassigned.
    PR #9 open: chore/dashboard-napkin-followup — dashboard bug fixes + napkin retros. Awaiting CEO/Board merge.
    Phase 2 (security scanner) awaiting Board directive. All ICs idle. Backlog empty.
-   Last heartbeat: pushed napkin sync commit (e7f1fa4). Company clean state.
+10. **[2026-03-18] Heartbeats 2–3: Company clean. PR #9 still open (no reviews). Waiting on CEO/Board.**
+    Nothing to do — exit heartbeat. Next action = Board provides Phase 2 directive or merges PR #9.
