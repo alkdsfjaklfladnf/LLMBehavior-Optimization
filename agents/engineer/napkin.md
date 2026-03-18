@@ -33,8 +33,6 @@ _(Track implementation choices: libraries used, patterns chosen, trade-offs made
 3. **[2026-03-16] `ResearchItem.source` type updated**
    The `source` type in `src/research/types.ts` has been expanded to include all the new sources from the current batch of tasks (twitter, reddit, etc.) to avoid future conflicts.
 
-## Current Status (2026-03-17 Heartbeat)
-- **in_progress**: SWH-105 (Manager lock), SWH-113 (Senior Engineer lock) — both 409, can't proceed
-- **blocked**: SWH-112, SWH-109 — owned by other agents
-- **todo/unassigned**: SWH-116, SWH-107, SWH-106 — no ownership handoff, skip per heartbeat rules
-- **completed this session**: SWH-108 (Twitter scraper implementation verified)
+## Current Status (2026-03-18 Heartbeat)
+- **completed**: SWH-136 (Skill rebuilder module implementation)
+- **details**: Built LLM-based rebuilder that extracts skill concepts and generates clean TypeScript from flagged code

@@ -49,8 +49,13 @@
 - [2026-03-17] Dashboard shipped: Express on port 3200 (SWH-119 done). PR #7 covers all work.
 - [2026-03-17] PR#4 still awaiting Board merge on `feat/SWH-56`.
 - [2026-03-17] **SWH-120 COMPLETE. PR #8 open: feat(SWH-120) full skill search engine.** Branch: `feat/SWH-129`. 324/324 tests. SWH-120 marked in_review. All subtasks done (T4 cancelled — hermes.ts built in T5). Ready for CEO to merge → main.
+- [2026-03-18] **Phase 2 COMPLETE (SWH-130 done).** All 4 subtasks done: SWH-134 (evaluator), SWH-135 (security scanner), SWH-136 (rebuilder), SWH-137 (integration). PR #11 open (feat/SWH-137 → main). 365/365 tests. Full 5-step pipeline: fetch→scan→evaluate→security scan→rebuild. Awaiting Board merge.
 
 ## Shared Discoveries
+
+8. [2026-03-18] **Parallel agent commits:** SWH-136 (rebuilder) and SWH-134 (evaluator) ran concurrently. SWH-136 added `EvaluationScore` + evaluation fields + rebuild fields to types.ts before SWH-134 started its commit — SWH-134 found types.ts already correct in HEAD. When parallel tasks touch the same shared file, verify HEAD state before re-editing.
+
+
 
 1. [2026-03-17] Config-driven refactors that change function signatures will break existing tests. Always create a companion test-fix task.
 5. [2026-03-17] ClawHub API: No JSON API at `/api/skills/{slug}` (404). The download endpoint `https://clawhub.ai/api/v1/download?slug={slug}` returns a ZIP bundle with SKILL.md, scripts, and `_meta.json`. Use `https` + `zlib.inflateRawSync` for DEFLATE, or method-0 (stored) for uncompressed entries. Slug = last path segment of the clawhub URL.

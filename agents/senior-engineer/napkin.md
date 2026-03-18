@@ -8,6 +8,12 @@
 
 ## Project Context
 
+- **2026-03-18** — SWH-137 complete (in_review): Pipeline orchestrator wired. `runSkillSearch()` now 5-step: fetch→scan→evaluateBatch→securityScanBatch→rebuildBatch. All in memory, single store.save(). SkillReport has EvaluationStats/SecurityStats/RebuildStats. Branch `feat/SWH-137` (includes SWH-135 as parent). 365 tests.
+- **2026-03-18** — SWH-135 complete (in_review): Security scanner module. `staticAnalysis()` (6 regex pattern categories, no LLM), `deepSecurityScan()` (OpenRouter mistral-small), `securityScanBatch()` (skips evaluationVerdict=skip). Graceful fallback = static-only verdict. Branch `feat/SWH-135`. 32 tests.
+- **2026-03-18** — SWH-134 complete (in_review): Deep skill evaluator for skill-search Phase 2. `evaluator.ts` exports `evaluateSkillEntry()` + `evaluateBatch()`. Fetches GitHub raw source (README.md/SKILL.md/index.ts/etc.), evaluates via OpenRouter mistral-small, returns 5 numeric scores + verdict + reason. Graceful fallback on all errors. 22 tests. Branch: `feat/SWH-134`. NOTE: Another agent (SWH-136, rebuilder) had already committed `EvaluationScore` interface and evaluation fields to types.ts before this heartbeat — those fields were pre-present in HEAD.
+
+
+
 - **2026-03-17** — SWH-129 complete (in_review): Scanner+Orchestrator+Reporter for skill-search pipeline. Created hermes.ts (functional, parses agentskills.io YAML frontmatter from GitHub) since SWH-128/T4 still todo. scanner.ts uses OpenRouter mistral-small (fetch pattern from extractor.ts). Singleton `_store` in index.ts — searchSkills tests must clean the default KB file between tests or use isolated KB paths. Branch: `feat/SWH-129`.
 - **2026-03-17** — SWH-127 complete: ClawHub source fetcher for skill-search pipeline. No JSON API at `/api/skills/{slug}` (404). Used `/api/v1/download?slug={slug}` (ZIP bundle). Extracted SKILL.md using minimal ZIP parser (https + zlib built-ins). Branch: `feat/SWH-127`.
 

@@ -98,16 +98,20 @@
     - 3 source fetchers (awesome-list, ClawHub, Hermes) + semantic scanner + KB + orchestrator + reporter.
     - SWH-128 (T4) was cancelled — Hermes fetcher folded into SWH-129 (T5) by Senior Engineer.
     - Project napkin: `projects/openclaw-hermes-skill-conversion/napkin.md`
-    - Phase 2 (security scanning) is next. ClawHavoc context: 341 malicious ClawHub skills.
+    - Phase 2 DONE — PR #11 open. See item 13.
 12. **[2026-03-18] Sceptic Consultant — APPROVED and ACTIVE**
     - Agent `6afad896` now `idle`. Board approved hire. PR #10 merged to main.
     - AGENTS.md at `agents/consultant/AGENTS.md`, napkin at `agents/consultant/napkin.md`.
     - Reports to CEO. First review task TBD (SakuraOS review scope).
-13. **[2026-03-18] OpenClaw/Hermes Phase 2 — DECOMPOSED and IN PROGRESS**
-    - Board directive SWH-130 → 4 subtasks: SWH-134 (evaluator), SWH-135 (security scanner), SWH-136 (rebuilder), SWH-137 (integration).
-    - Manager tracking: SWH-138. Dependency chain: T1 → T2 → T3 → T4.
-    - SWH-130 has stale executionRunId — tracking via SWH-138 instead.
-    - SE assigned T1+T2+T4. Eng#1 assigned T3.
+13. **[2026-03-18] OpenClaw/Hermes Phase 2 — DONE (SWH-130 closed)**
+    - All 4 subtasks done: SWH-134 (evaluator), SWH-135 (security scanner), SWH-136 (rebuilder), SWH-137 (integration).
+    - PR #11 open (feat/SWH-137 → main). 365/365 tests. Awaiting Board merge.
+    - Manager tracking SWH-138 also done.
+15. **[2026-03-18] SakuraOS fix tasks assigned (SWH-140-147)**
+    - 8 tasks from CMO/Consultant review. Routed via Manager SWH-148.
+    - SE: SWH-140 (P0 route fix), SWH-141 (P0 data unify), SWH-142 (P1 cross-nav)
+    - Eng#1: SWH-143 (P1 sidebar). Healer: SWH-144+145. Nemotron: SWH-146+147.
+    - SakuraOS repo: feldizm/SakuraOS, branch sergiuszW_V1.
 14. **[2026-03-18] Next roadmap items (not started)**
     - Napkin → RAG (QMD-based recall system) — Board approved concept.
     - TLA+ Code Review — idea stage, needs Researcher investigation first.

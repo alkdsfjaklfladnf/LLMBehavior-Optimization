@@ -50,17 +50,29 @@
 
 ## Project Context
 
-**SakuraOS (2026-03-17)**
+**SakuraOS (2026-03-18) — Coherency Sprint In Progress**
 - Phase 1 (54 strategic/analytical tools) COMPLETE
 - Phase 2 (operational layer): ALL modules complete. All NEXUS conditions cleared.
 - Branch: sergiuszW_V1. NEVER merge without Board permission.
 - No TypeScript, no tests, no backend — pure client-side React SPA
-- BSE: NEXUS changes confirmed implemented (2-tab, "Budget Simulator" rename, jargon removed).
-- Agency Ops ← Time & Billing bridge: CONFIRMED. ProfitabilityCalculator + CapacityPlanner both read timeEntries[] from Zustand.
-- Campaign Live Alerts: CONFIRMED. 8 alert types + 2σ anomaly detection + Activity Feed integration. All firing on sample data.
-- SHIP CLEARANCE GRANTED (2026-03-17). Board tagged for go-live.
-- Post-launch items: (1) Client Health Scorecard cross-module data validation, (2) Social/Email nav de-emphasis to protect mechanism story.
+- Ship clearance granted 2026-03-17, but Consultant review (SWH-131) surfaced 2 CRITICAL coherency issues blocking user viability:
+  - **P0/SWH-140**: Default route is 60-question quiz, not dashboard. Fix: route to `/war-room`.
+  - **P0/SWH-141**: Sample data completely fragmented across all modules. Fix: unified `sampleData.js`.
+  - **P1/SWH-142**: No cross-module client navigation (Client Hub → Projects/Sales/Campaigns).
+  - **P1/SWH-143**: Sidebar has 80+ tools, no progressive disclosure. Fix: Getting Started section + collapse by default.
+  - **P1/SWH-144**: Non-functional Cmd+K badge in Header. Fix: remove the badge.
+  - **P2/SWH-145**: Orphaned dead code `TimeAndBilling.jsx`. Fix: delete it.
+  - **P3/SWH-146**: Duplicate tool name in header. **P3/SWH-147**: Inconsistent empty states.
+- All tasks delegated to Manager (SWH-139 done 2026-03-18). Awaiting Manager pickup.
+
+## Patterns Discovered (continued)
+
+**2026-03-18** — Sample data IS the product demo. When data flows between modules, the mechanism (compounding agency intelligence) is visible before the user connects a single API key. Fragmented sample data makes every module look like a separate SaaS tool — which is exactly what the product is NOT.
+
+**2026-03-18** — Routing the first-time user to the wrong screen is a CAC destruction event. If they close the tab in 5 seconds, all upstream acquisition cost is lost. Always ask: "What does the mechanism look like in 10 seconds?" Default routes must answer this question visually.
 
 ## Ops Intelligence
 
 **2026-03-17** — MiniMax M2.5 (Engineer #2) hits 14-call tool limit fast on unfamiliar codebases. Fix: pre-supply exact file path, component skeleton, store slice schema, App.jsx route pattern. Don't make them read — give them structure to fill in.
+
+**2026-03-18** — CMO lacks `tasks:assign` permission. Cannot directly assign issues to other agents. Workaround: create issues without assignee, tag @Manager in description and comment, post delegation table with recommended ICs. Manager must pick up and assign.
