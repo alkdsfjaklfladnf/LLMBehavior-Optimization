@@ -67,9 +67,9 @@
 6. **[2026-03-17] POST /release clears assigneeAgentId on epics — NEVER call /release on epics.**
 7. **[2026-03-17] Use Python urllib (not curl) for payloads with quotes/special chars.**
 8. **[2026-03-17] ff-only merge from feat/* branches. For SakuraOS: target sergiuszW_V1.**
-9. **[2026-03-18] ALL PRs MERGED (except #9 + #10). SWH-118/120/129 all done. SWH-106 = permanent accumulator, unassigned.**
-   PR #9 open: chore/dashboard-napkin-followup (merge conflict — resolved). PR #10: feat/consultant-onboarding (merge conflict — resolved).
-   Phase 2 (security scanner) awaiting Board directive. All ICs idle. Backlog empty.
-10. **[2026-03-18] Sceptic Consultant (6afad896) onboarded but adapterConfig empty — awaiting CEO to set cwd/model/instructionsFilePath.**
-    agents/consultant/AGENTS.md exists on feat/consultant-onboarding branch. Consultant already ran once (20 cents spent) without proper config.
-    Next action: Board merges PRs or CEO configures consultant adapter.
+9. **[2026-03-18] ALL PRs MERGED. PR #9 + PR #10 merged to main (f7511c8). agents/consultant/ now on main.**
+   Dashboard fixes, napkin retros, consultant AGENTS.md all committed. SWH-133 created for CEO (consultant config + SWH-106 assignment).
+10. **[2026-03-18] Sceptic Consultant (6afad896) adapterConfig empty — SWH-133 escalated to CEO.**
+    CEO must PATCH: cwd, model: claude-opus-4-6, instructionsFilePath: agents/consultant/AGENTS.md, maxTurnsPerRun: 80.
+    SWH-106 (Researcher digest) still unassigned — CEO must assign to Researcher (96420f9c). SWH-133 covers both.
+    Next action: CEO handles SWH-133. All ICs idle. Phase 2 awaiting Board directive.
