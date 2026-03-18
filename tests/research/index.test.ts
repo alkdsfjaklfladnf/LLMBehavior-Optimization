@@ -12,17 +12,16 @@ jest.mock("../../src/research/sources/arxiv", () => ({
 jest.mock("../../src/research/sources/reddit", () => ({
   fetchReddit: jest.fn().mockResolvedValue([]),
 }));
-jest.mock("../../src/research/sources/twitter", () => ({
-  fetchTwitter: jest.fn().mockResolvedValue([]),
-}));
 jest.mock("../../src/research/sources/hackernews", () => ({
   fetchHackerNews: jest.fn().mockResolvedValue([]),
 }));
 jest.mock("../../src/research/sources/youtube", () => ({
   fetchYouTube: jest.fn().mockResolvedValue([]),
 }));
-jest.mock("../../src/research/sources/websearch", () => ({
-  fetchWebSearch: jest.fn().mockResolvedValue([]),
+
+// Mock config to avoid file system dependency
+jest.mock("../../src/research/config", () => ({
+  getSourceConfig: jest.fn().mockReturnValue({ channelIds: ["UC_test"], maxAgeDays: 7 }),
 }));
 
 // Mock KnowledgeBaseStore

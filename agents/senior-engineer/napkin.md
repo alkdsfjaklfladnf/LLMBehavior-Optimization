@@ -8,6 +8,8 @@
 
 ## Project Context
 
+- **2026-03-17** — SWH-121 complete: research pipeline free-only mode. Removed twitter (bird CLI unavailable) and websearch (needs paid JINA_API_KEY) from `runResearch()`. Fixed YouTube: reads `channelIds`/`maxAgeDays` from search-config.json via `getSourceConfig("youtube")` instead of hardcoded `@lexfridman`. Lowered Tier 2 conviction threshold 90→70. Branch: `feat/SWH-121`. search-config.json changes on disk only (gitignored).
+
 - **2026-03-17** — SWH-113 complete: Agency Ops wired to Time & Billing. `ProfitabilityCalculator.jsx` reads `timeEntries[]`/`invoices[]` from Zustand. Revenue + team size auto-populated; per-person utilization section added. Commit `e16ea2b` on `sergiuszW_V1`.
 
 - **2026-03-17** — SWH-110 complete: Jina Twitter scraper. `JinaProfileAdapter` in `src/research/sources/twitterProfiles.ts` — fetches `https://r.jina.ai/https://twitter.com/{handle}`, parses status URLs from markdown. `fetchTwitterProfiles()` now selects adapter by `config.adapterType` ('jina'|'socialdata'). 19 tests pass. Branch: `feat/SWH-110`.

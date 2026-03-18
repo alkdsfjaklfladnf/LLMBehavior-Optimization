@@ -1,36 +1,30 @@
 import fs from 'fs';
 import path from 'path';
-
-// Mock the Anthropic SDK before any imports
-jest.mock('@anthropic-ai/sdk', () => {
-  return {
-    __esModule: true,
-    default: jest.fn().mockImplementation(() => ({
-      messages: {
-        create: jest.fn(),
-      },
-    })),
-  };
-});
-
-import Anthropic from '@anthropic-ai/sdk';
 import { extractSkills } from '../../src/skills/extractor';
 
-const MockAnthropic = Anthropic as jest.MockedClass<typeof Anthropic>;
+// Mock global fetch
+const mockFetch = jest.fn();
+global.fetch = mockFetch as unknown as typeof fetch;
+
+function mockOpenRouterResponse(text: string) {
+  return {
+    ok: true,
+    json: async () => ({
+      choices: [{ message: { content: text } }],
+    }),
+  };
+}
 
 describe('extractSkills', () => {
-  let mockCreate: jest.Mock;
-
   const testTranscriptDir = path.join(__dirname, 'tmp-extractor');
   const testAgentSkillsDir = path.join(process.cwd(), 'agents', 'test-agent-extractor', 'skills');
 
   beforeAll(() => {
-    // Capture the mocked create function from the Anthropic instance created at module load
-    mockCreate = MockAnthropic.mock.results[0].value.messages.create;
+    process.env.OPENROUTER_API_KEY = 'test-key';
   });
 
   beforeEach(() => {
-    mockCreate.mockReset();
+    mockFetch.mockReset();
     // Clean up transcript dir
     if (fs.existsSync(testTranscriptDir)) {
       fs.readdirSync(testTranscriptDir).forEach(f => fs.unlinkSync(path.join(testTranscriptDir, f)));
@@ -76,9 +70,7 @@ describe('extractSkills', () => {
     const transcriptPath = path.join(testTranscriptDir, 'transcript.jsonl');
     writeTranscript(transcriptPath, sampleMessages());
 
-    mockCreate.mockResolvedValueOnce({
-      content: [{ type: 'text', text: 'NO_NEW_SKILLS' }],
-    });
+    mockFetch.mockResolvedValueOnce(mockOpenRouterResponse('NO_NEW_SKILLS'));
 
     const result = await extractSkills({ agentName: 'test-agent-extractor', transcriptPath });
 
@@ -89,7 +81,7 @@ describe('extractSkills', () => {
     const transcriptPath = path.join(testTranscriptDir, 'transcript.jsonl');
     writeTranscript(transcriptPath, sampleMessages());
 
-    const haikuResponse = `===SKILL===
+    const skillResponse = `===SKILL===
 name: debug-with-read-tool
 trigger: When debugging a file error, use the Read tool first before guessing
 ---
@@ -100,9 +92,7 @@ trigger: When debugging a file error, use the Read tool first before guessing
 - Always check file existence first
 ===END===`;
 
-    mockCreate.mockResolvedValueOnce({
-      content: [{ type: 'text', text: haikuResponse }],
-    });
+    mockFetch.mockResolvedValueOnce(mockOpenRouterResponse(skillResponse));
 
     const result = await extractSkills({ agentName: 'test-agent-extractor', transcriptPath });
 
@@ -139,7 +129,7 @@ usageCount: 3
 `;
     fs.writeFileSync(path.join(testAgentSkillsDir, 'existing-skill.md'), existingSkillContent, 'utf-8');
 
-    const haikuResponse = `===SKILL===
+    const skillResponse = `===SKILL===
 name: existing-skill
 trigger: When something already known happens
 ---
@@ -149,9 +139,7 @@ trigger: When something already known happens
 - Already exists
 ===END===`;
 
-    mockCreate.mockResolvedValueOnce({
-      content: [{ type: 'text', text: haikuResponse }],
-    });
+    mockFetch.mockResolvedValueOnce(mockOpenRouterResponse(skillResponse));
 
     const result = await extractSkills({ agentName: 'test-agent-extractor', transcriptPath });
 
@@ -164,7 +152,7 @@ trigger: When something already known happens
     writeTranscript(transcriptPath, sampleMessages());
 
     // One malformed block (no --- separator) and one valid block
-    const haikuResponse = `===SKILL===
+    const skillResponse = `===SKILL===
 name: bad-skill
 trigger: missing separator here
 NO_SEPARATOR_PRESENT
@@ -180,9 +168,7 @@ trigger: When something good happens
 - None
 ===END===`;
 
-    mockCreate.mockResolvedValueOnce({
-      content: [{ type: 'text', text: haikuResponse }],
-    });
+    mockFetch.mockResolvedValueOnce(mockOpenRouterResponse(skillResponse));
 
     const result = await extractSkills({ agentName: 'test-agent-extractor', transcriptPath });
 
@@ -198,6 +184,6 @@ trigger: When something good happens
     });
 
     expect(result).toEqual({ extracted: [], skipped: [] });
-    expect(mockCreate).not.toHaveBeenCalled();
+    expect(mockFetch).not.toHaveBeenCalled();
   });
 });

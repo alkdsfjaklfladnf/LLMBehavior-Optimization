@@ -120,9 +120,9 @@ export async function analyzeItem(item: ResearchItem): Promise<DeepAnalysis | nu
       return null;
     }
 
-    // Reject items with conviction < 90
-    if (analysis.conviction < 90) {
-      console.log(`[deepAnalysis] Item ${item.id} rejected with conviction ${analysis.conviction} (< 90)`);
+    // Reject items with conviction < 70
+    if (analysis.conviction < 70) {
+      console.log(`[deepAnalysis] Item ${item.id} rejected with conviction ${analysis.conviction} (< 70)`);
       return null;
     }
 

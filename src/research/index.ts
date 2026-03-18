@@ -2,10 +2,9 @@ import { ResearchItem, ResearchReport, ALL_CATEGORIES, Category } from "./types"
 import { fetchHuggingFacePapers } from "./sources/huggingface";
 import { fetchArxivPapers } from "./sources/arxiv";
 import { fetchReddit } from "./sources/reddit";
-import { fetchTwitter } from "./sources/twitter";
 import { fetchHackerNews } from "./sources/hackernews";
 import { fetchYouTube } from "./sources/youtube";
-import { fetchWebSearch } from "./sources/websearch";
+import { getSourceConfig } from "./config";
 import { KnowledgeBaseStore } from "./knowledgeBase";
 import { scoreRelevance } from "./categorizer";
 import { analyzeHighScoreItems } from "./deepAnalysis";
@@ -24,11 +23,9 @@ export interface RunResearchOptions {
 const ALL_SOURCES = [
   "huggingface_papers",
   "arxiv",
-  "twitter",
   "reddit",
   "hackernews",
   "youtube",
-  "websearch",
 ] as const;
 
 /**
@@ -42,22 +39,19 @@ export async function runResearch(
   const log = opts.silent ? () => {} : console.log.bind(console);
 
   log("[research] Fetching HuggingFace papers...");
+  const youtubeConfig = getSourceConfig<{ channelIds: string[]; maxAgeDays: number }>("youtube");
   const [
     hfItems,
     arxivItems,
     redditItems,
-    twitterItems,
     hackernewsItems,
     youtubeItems,
-    websearchItems,
   ] = await Promise.allSettled([
     fetchHuggingFacePapers(),
     fetchArxivPapers(),
     fetchReddit(),
-    fetchTwitter(),
     fetchHackerNews(),
-    fetchYouTube(["@lexfridman"]),
-    fetchWebSearch(["AI news", "LLM developments"]),
+    fetchYouTube(youtubeConfig.channelIds, youtubeConfig.maxAgeDays * 24),
   ]);
 
   const allNew: ResearchItem[] = [];
@@ -83,13 +77,6 @@ export async function runResearch(
     console.error("[research] Reddit fetch failed:", redditItems.reason);
   }
 
-  if (twitterItems.status === "fulfilled") {
-    log(`[research] Twitter: ${twitterItems.value.length} items fetched`);
-    allNew.push(...twitterItems.value);
-  } else {
-    console.error("[research] Twitter fetch failed:", twitterItems.reason);
-  }
-
   if (hackernewsItems.status === "fulfilled") {
     log(`[research] Hackernews: ${hackernewsItems.value.length} items fetched`);
     allNew.push(...hackernewsItems.value);
@@ -102,13 +89,6 @@ export async function runResearch(
     allNew.push(...youtubeItems.value);
   } else {
     console.error("[research] YouTube fetch failed:", youtubeItems.reason);
-  }
-
-  if (websearchItems.status === "fulfilled") {
-    log(`[research] Websearch: ${websearchItems.value.length} items fetched`);
-    allNew.push(...websearchItems.value);
-  } else {
-    console.error("[research] Websearch fetch failed:", websearchItems.reason);
   }
 
   // Tier 1: Score all items by SWH stack proximity
