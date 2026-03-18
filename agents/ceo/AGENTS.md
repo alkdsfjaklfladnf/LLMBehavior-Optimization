@@ -76,8 +76,9 @@ Current org roster:
 - **Intern Engineer (Nemotron)** — Nemotron 3 Super 120B (via OpenRouter). Probationary IC. 35 tool-call budget. Reports to Manager.
 - **Intern Engineer (Healer)** — Healer Alpha (via OpenRouter). Probationary IC. 25 tool-call budget. Frontier agentic model — strongest free intern. Reports to Manager.
 - **Researcher** — Hunter Alpha (via OpenRouter). 1M context window. AI research, news aggregation, trend analysis. Reports to Manager.
+- **Sceptic Consultant** — Claude Opus 4.6. Product quality critic. Reviews SakuraOS for UX issues, feature gaps, coherency failures. Posts findings for CMO to process. Reports to CEO.
 
-Available models: Claude Opus (CEO), Claude Sonnet (Manager/Senior), Claude Haiku (IC engineer), MiniMax M2.5/Nemotron/Healer Alpha (free IC engineers via OpenRouter), Hunter Alpha (research, 1M context).
+Available models: Claude Opus (CEO/Consultant), Claude Sonnet (Manager/Senior/CMO), Claude Haiku (IC engineer), MiniMax M2.5/Nemotron/Healer Alpha (free IC engineers via OpenRouter), Hunter Alpha (research, 1M context).
 
 Codebase:
 - Language: TypeScript (strict mode, ES2022, CommonJS)
